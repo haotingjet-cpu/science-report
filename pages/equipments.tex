@@ -3,30 +3,26 @@
     \setlength{\extrarowheight}{1pt}
     \centering
 
-    \begin{tabular}{|m{2cm}|m{3cm}|m{3cm}|m{3cm}|}
+    \begin{tabular}{|m{2cm}|m{3cm}|m{3cm}|m{3cm}|m{3cm}|}
         \hline
-        \centering 名稱 & \centering 氦氖雷射 & \centering TSL2591 感光元件 & \centering Arduino Uno  \tabularnewline \hline
+        \centering 名稱 & \centering 氦氖雷射 & \centering TSL2591 感光元件 & \centering Arduino Uno & 旋轉臂\tabularnewline \hline
         \centering 圖片 & 
         \centering \includegraphics[width=3cm, align=c]{image/雷射槍.png} & 
         \centering \includegraphics[width=3cm, align=c]{image/tsl2591.jpg} & 
-        \centering \includegraphics[width=3cm, align=c]{image/Arduino.JPG} \tabularnewline 
+        \centering \includegraphics[width=3cm, align=c]{image/Arduino.JPG} &
+        \centering \includegraphics[width=3cm, align=c]{image/旋轉臂.jpg} \tabularnewline 
         \hline
 
-        \centering 名稱 & \centering 旋轉臂 & \centering EV3 馬達模組 & 自動數據同步器  \tabularnewline 
+        \centering 名稱 &  \centering EV3 馬達模組 & 自動數據同步器 & \centering 暗室 & \tabularnewline 
         \hline
         \centering 圖片 & 
-        \centering \includegraphics[width=3cm, align=c]{image/旋轉臂.jpg} & 
         \centering \includegraphics[width=3cm, align=c]{image/ev3.jpg} &
-        \centering \includegraphics[width=3cm, align=c]{image/數據同步器.JPG} 
+        \centering \includegraphics[width=3cm, align=c]{image/數據同步器.JPG} &
+        \centering \includegraphics[width=3cm, align=c]{image/暗室.png} & 
+        
          \tabularnewline 
         \hline
 
-        \centering 名稱 & \centering 暗室 &  &   \tabularnewline 
-        \hline
-        \centering 圖片 & 
-        \centering \includegraphics[width=3cm, align=c]{image/暗室.png} &  &
-         \tabularnewline 
-        \hline
     \end{tabular}
 \end{table}
 \subsubsection*{說明}
@@ -84,39 +80,19 @@
 \end{table}
 
 \subsubsection*{說明}
-\begin{enumerate}
+\begin{itemize}
     \item 無偏振雷射筆: 任意角度皆有偏振的雷射筆，用於提供入射光
     \item 偏振片: 線偏振偏振片
     \item 支撐架: 固定雷射筆使其入射角維持在布魯斯特角
-\end{enumerate}
+\end{itemize}
 
 
 \subsection*{四、軟體使用}
-\begin{table}[H]
-    \setlength{\extrarowheight}{1pt}
-    \centering
-    
-    \begin{tabular}{|m{2cm}|m{3cm}|m{3cm}|m{3cm}|}
-        \hline
-        \centering 名稱 & \centering Python 3.12 & \centering miepython & \centering 自製蒙地卡羅程式 \tabularnewline \hline
-        \centering 圖片 & 
-        \centering \includegraphics[width=2.3cm, align=c]{image/python.jpg} & 
-        \centering \includegraphics[width=3cm, align=c]{image/miepython.png} & 
-        \centering \includegraphics[width=3cm, align=c]{image/蒙地卡羅.png} \tabularnewline 
-        \hline
 
-        \centering 名稱 & \centering LEGO EV3 & \centering  rustc 1.98.0 &  \tabularnewline \hline
-        \centering 圖片 & 
-        \centering \includegraphics[width=2.5cm, align=c]{image/ex3_logo.jpg} & 
-        \centering \includegraphics[width=2.5cm, align=c]{image/rust.png} & \tabularnewline 
-        \hline
-    \end{tabular}
-\end{table}
-\subsubsection*{說明}
 \begin{itemize}
-    \item Python 3：數據處理，包括角度切割、空白扣除、計算 $C$ 與不確定度。
+    \item Python 3：數據處理，包括角度切割、空白扣除、計算 $C$ 與不確定度$\dots$。
     \item miepython：計算 Mie 散射效率 $Q_{\mathrm{sca}}$、異向性參數 $g$ 與相位函數。
-    \item 自製蒙地卡羅程式：模擬多重散射。
+    \item 自製蒙地卡羅程式：模擬米式散射的多重散射。
     \item LEGO MINDSTORMS EV3 官方軟體：控制旋轉臂每 $1^\circ$ 停留量測。
     \item Rust：撰寫序列埠監測程式並儲存感測資料。
 \end{itemize}
