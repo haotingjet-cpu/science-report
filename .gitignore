@@ -13,3 +13,5 @@
 *.lof
 *.lot
 Assets
+build/*
+!build/*.pdf

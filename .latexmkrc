@@ -1,0 +1,10 @@
+#
+$pdf_mode = 4;
+
+$lualatex = 'lualatex -shell-escape -file-line-error -halt-on-error -interaction=nonstopmode -synctex=1 %O %S';
+
+$bibtex_use = 2;
+
+$out_dir = 'build';
+
+$clean_ext = 'synctex.gz synctex.gz(busy) run.xml tex.bak bbl bcf fdb_latexmk fls nav snm vrb';
