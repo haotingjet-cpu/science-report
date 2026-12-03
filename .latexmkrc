@@ -6,5 +6,6 @@ $lualatex = 'lualatex -shell-escape -file-line-error -halt-on-error -interaction
 $bibtex_use = 2;
 
 $out_dir = 'build';
+$biber = 'biber %O %S 2>&1 | grep -v "CONFIG_OPTSCOPE_BIBLATEX"';
 
 $clean_ext = 'synctex.gz synctex.gz(busy) run.xml tex.bak bbl bcf fdb_latexmk fls nav snm vrb';
