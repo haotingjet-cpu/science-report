@@ -54,12 +54,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 其中$F_{11}=\frac{1}{2}(|S_1|^2+|S_2|^2),\ F_{12}=\frac{1}{2}(|S_2|^2-|S_1|^2),\ F_{33}=\frac{1}{2}(S_1S_2^* + S_1^*S_2),\ F_{34}=\frac{i}{2}(S_1S_2^* - S_1^*S_2)$
 
 \subsubsection*{光子散射後的斯托克向量}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\textwidth]{image/模擬示意圖.jpg}
-    \caption{碰撞示意圖}
-\end{figure}
-如圖所示，$E_1$是$S_1$存在的平面而$E_2$是$S_1,\ S_2$的散射面，因穆勒矩陣定義在散射面上，所以必然有旋轉矩陣$R(\psi)$的存在，因此光子帶斯托克向量經過粒子散射後的結果為\parencite{ramellaRoman2005ThreeMC}：
+如圖\ref{fig:crack}所示，$E_1$是$S_1$存在的平面而$E_2$是$S_1,\ S_2$的散射面，因穆勒矩陣定義在散射面上，所以必然有旋轉矩陣$R(\psi)$的存在，因此光子帶斯托克向量經過粒子散射後的結果為\parencite{ramellaRoman2005ThreeMC}：
 \begin{equation}
     S_2(\theta)=M(\theta)R(\psi)S_1 \label{eq:monte_}
 \end{equation}
@@ -68,8 +63,14 @@ $g$ 越接近 $1$，散射光越集中於前向。
     R(\psi)=\begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & \cos(2\psi) & \sin(2\psi) & 0 \\ 0 & -\sin(2\psi)  & \cos(2\psi) & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
 \end{equation}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{image/模擬示意圖.jpg}
+    \caption{碰撞示意圖}\label{fig:crack}
+\end{figure}
+
 \subsection*{四、光學厚度}
-光學厚度 (optical thickness) $\tau$ 表示光穿過樣品時平均被散射的次數：
+光學厚度 (optical thickness) $\tau$ 表示光穿過樣品時平均被散射的次數\parencite{bohren1983Absorption}：
 \[
 \tau = N Q_{sca} \pi r^2 L
 \]
@@ -81,7 +82,7 @@ $L=1\,\mathrm{cm}$ 為比色槽光徑。$\tau\ll1$ 時大多數光子最多只�
 需要的距離越長，因此在同一個 $\tau$ 下，大顆粒的角度分布應該被壓平得比
 較慢。這就是本研究預期 $C(\tau)$ 會因粒徑而不同的物理依據。
 
-\subsection*{五、粒子自由路徑}
+\subsection*{五、單粒子溶液的平均自由徑}
 \input{pages/theory/free_path.tex}
 
 \subsection*{六、獨立散射條件}
@@ -125,37 +126,37 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
 \end{table}
 
 \subsection*{九、布魯斯特角}
-當入射光以布魯斯特角作為入射角射向一介質面後，反射光會呈現垂直於入射面的單向偏振。
+當入射光以布魯斯特角射向介質界面時，反射光為偏振方向垂直於入射面的線偏振光。
 
 \subsection*{(一) 布魯斯特角角度大小}
-理論指出，在布魯斯特角下，反射光與折射光垂直。帶入斯乃爾定律，令入射角為$\theta_1$，折射角為$\theta_2$
+理論指出，在布魯斯特角下，反射光與折射光互相垂直。代入斯乃爾定律，令入射角為 $\theta_1$、折射角為 $\theta_2$：
 \begin{align}
     n_1\sin\left(\theta_1\right)&= n_2\sin\left(\theta_2\right)\\
     &= n_2\sin\left(90^\circ-\theta_1\right)
 \end{align}
-整理上式可得知
+整理上式可得
 \begin{equation}
     \tan\left(\theta_1\right) = \frac{n_2}{n_1}
 \end{equation}
 
 \subsection*{(二) 證明此角度下的偏振狀態}
-若入射光為線偏振，則可拆解出垂直入射面\((s)\)與平行入射面$(p)$的兩個波，對$p$方向的偏振波使用菲涅耳方程\parencite{born1999Principles,hecht2017Optics}可知其反射係數$(r_{p})$
+若入射光為線偏振光，則可分解為垂直入射面 $(s)$ 與平行入射面 $(p)$ 的兩個分量；對 $p$ 偏振分量使用菲涅耳方程\parencite{born1999Principles,hecht2017Optics}，可知其反射係數 $r_{p}$ 為
 \begin{equation}
     r_{p}=\frac{n_{2}\cos \theta _{1}-n_{1}\cos \theta _{2}}{n_{2}\cos \theta _{1}+n_{1}\cos \theta _{2}}
 \end{equation}
-帶入布魯斯特角$\theta_2 = 90^\circ-\theta_1$，可得出
+代入布魯斯特角條件 $\theta_2 = 90^\circ-\theta_1$，可得
 \begin{equation}
     r_{p} = 0
 \end{equation}
-由此可知平行於入射面的偏振會被完全消除。
-對$s$方向的偏振波使用菲涅耳方程：
+由此可知，反射光中平行於入射面的偏振成分被完全消除。
+對 $s$ 偏振分量使用菲涅耳方程\parencite{fresnel1821teintes}：
 \begin{equation}
 r_{s}=\frac{n_{1}\cos \theta _{1}-n_{2}\cos \theta _{2}}{n_{1}\cos \theta _{1}+n_{2}\cos \theta _{2}} 
 \end{equation}
 \begin{equation}
     r_s \neq 0
 \end{equation}
-因此垂直於入射面的偏振不會被消除。
+因此，反射光中垂直於入射面的偏振成分不會被消除。
 
 \subsection*{十、校準雷射偏振角度}
 \input{pages/method/calibration.tex}
