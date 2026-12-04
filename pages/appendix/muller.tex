@@ -39,7 +39,11 @@
         F_{33} &= \mathrm{Re}\left( S_2 S_1^* \right), \qquad & F_{34} &= \mathrm{Im}\left( S_2 S_1^* \right) .
     \end{aligned}
 \end{equation}
-$\mathbf{F}$ 即球的穆勒矩陣，只有四個獨立元素。非偏振光入射時，散射強度正比於 $F_{11}(\theta)$，因此 $F_{11}(\theta)/\int F_{11}\,d\Omega$ 可作為蒙地卡羅模擬抽樣散射角的相位函數。
+$\mathbf{F}$ 即球的穆勒矩陣，只有四個獨立元素。非偏振光入射時，散射強度正比於 $F_{11}(\theta)$，其正規化相位函數為
+\begin{equation}
+    p(\theta) = \frac{F_{11}(\theta)}{\int F_{11}\,d\Omega},
+\end{equation}
+可作為蒙地卡羅模擬抽樣散射角的依據。
 
 穆勒矩陣只在散射面座標下具有式\eqref{eq:mueller}的形式。若入射光的斯托克斯向量 $\mathbf{S}_{lab}$ 以實驗室參考軸表示，須先旋轉到散射面再乘 $\mathbf{F}$：
 \begin{equation}
