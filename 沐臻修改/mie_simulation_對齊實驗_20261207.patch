@@ -1,0 +1,1402 @@
+diff --git a/README.md b/README.md
+index 5a399bb..0bfcf03 100644
+--- a/README.md
++++ b/README.md
+@@ -14,15 +14,18 @@ infinite circular cylinder.
+ From the repository root:
+ 
+ ```powershell
+-cargo run -p simulation --release
++cargo run -p simulation --release -- --size 2.16 --tau 1 --photons 3e8 --seed 11 --out result.csv
+ ```
+ 
+-The simulation parameters are in `simulation/src/simulat_const.rs`. The current
+-configuration requests 500,000,000,000 photons; reduce `PHOTON_CONST` when
+-running a short test.
++`--size`（`0.492` 或 `2.16`）與 `--tau` 必填；`--photons`（預設 3e7）、`--seed`（預設 1）、
++`--out`（預設 `rust_result.csv`）、`--table_out`（輸出散射矩陣表）、`--no_progress` 選填。
++輸出 CSV 為每入射光子落在各臂角（1°）的強度。幾何、偏振與樣品已對齊 10/24 實驗，
++說明見 [`docs/align-experiment.md`](docs/align-experiment.md)。
+ 
+-Run the workspace tests with:
++畫圖＋存 hdf5（需要系統裝 HDF5）：加 `--features plot`。
++
++Run the tests with:
+ 
+ ```powershell
+-cargo test --workspace
++cargo test -p simulation --release
+ ```
+\ No newline at end of file
+diff --git a/docs/align-experiment.md b/docs/align-experiment.md
+new file mode 100644
+index 0000000..cd30143
+--- /dev/null
++++ b/docs/align-experiment.md
+@@ -0,0 +1,28 @@
++# 對齊 10/24 實驗的修改（2026-12，沐臻請 Claude 修改）
++
++目的：讓 Rust MC 與說明書方法章描述、以及報告用的 Python MC 同一個物理模型，當交叉驗證。
++
++## 座標
++光束沿 +x；水平面 x–y（轉臂所在平面）；鉛直 z。
++
++## 修改項目
++| 項目 | 原本 | 現在 |
++|---|---|---|
++| 入射位置 | 管中心一點 | 半徑 0.5 mm 圓形光束內均勻取點，從入射壁內側出發 |
++| 入射偏振 | 非偏振 (1,0,0,0) | 垂直偏振 (1,−1,0,0)；參考平面法向量 z、平行軸 y，Q = I水平 − I垂直 |
++| 管壁 | 水→n=1.45 單一界面、s/p 平均、碰壁不改偏振 | 水(1.332)→PMMA(1.489, 1.25 mm)→空氣；壁內多次反射不相干相加；參考座標轉到入射面，穿透機率 ½[Tp(1+Q)+Ts(1−Q)]；反射依 Rp、Rs 更新斯托克斯（忽略反射相位） |
++| 收光 | 出射方向與 +x 的夾角，所有方位角加總 | 光穿出管壁（含壁內橫移、折射到空氣）直線飛到半徑 110 mm 的轉臂；高度 ±4 mm 內且水平入射角 < atan(3/11)=15.3° 才記；臂角 1° 一格 |
++| 截斷 | 無 | 鉛直超出 ±150 mm 或事件數 > 3000 即停止追蹤 |
++| 輪盤 | 權重 ≤ 1e-3 時存活機率 1/6、×6 | 存活機率 0.1、×10（同說明書流程圖） |
++| 粒子 | 2000 nm、n=1.587、莫耳濃度算 μ | PS n=1.585；0.492 µm（CV 2.1%）、2.16 µm（CV 3.1%）高斯分布 21 點；μs = τ × (C̄sca/Csca(d0)) / 10 mm |
++| 散射角表 | 0.2° 一格 | 0.05° 一格 |
++| 亂數 | 不固定 | 每 10 萬顆光子一組、用 (種子, 組號) 固定種子，可重現 |
++| 輸出 | hdf5＋png（需要 HDF5） | CSV；hdf5＋png 改為 `--features plot` |
++
++散射本身（`collision.rs`：θ 依 S11 抽、ψ 均勻、權重乘散射強度比）沒有改。
++
++## 驗證（2026-12-07）
++- 單元測試 22 個（`cargo test -p simulation --release`）。
++- Mie 表與 miepython 比：S11 相對差 < 3×10⁻⁶，S12、S33、S34（除以 S11）差 < 3×10⁻¹⁰。
++- 與 Python MC（報告用，6 種子 × 3e7）比：Rust 6 種子 × 3e8，2 粒徑 × 6 個 τ，
++  C = I(30°)/I(125°) 相差 −0.8% 至 +1.6%（皆在統計誤差內）；15–60°、60–120°、120–165° 強度比 0.998–1.007。
+diff --git a/run.ps1 b/run.ps1
+index ee4225f..d1379c3 100644
+--- a/run.ps1
++++ b/run.ps1
+@@ -23,7 +23,7 @@ $Password = $env:EMAIL_PASS
+ 
+ # 🚀 3. Rust 專案編譯與模擬執行
+ Write-Host "開始編譯 Rust 專案..." -ForegroundColor Cyan
+-cargo build --release
++cargo build --release --features plot
+ 
+ # 使用 $PSScriptRoot 確保路徑絕對精準
+ $ExePath = Join-Path $PSScriptRoot "target\release\simulation.exe"
+@@ -31,7 +31,7 @@ $ExePath = Join-Path $PSScriptRoot "target\release\simulation.exe"
+ if (Test-Path $ExePath) {
+     Write-Host "開始執行米氏散射模擬..." -ForegroundColor Cyan
+     # 執行並捕獲輸出，轉為單一字串
+-    $SmulateString = [string]((& $ExePath --no_progress ) -join "`n")
++    $SmulateString = [string]((& $ExePath --size 2.16 --tau 1 --no_progress ) -join "`n")
+ } else {
+     $SmulateString = "錯誤：找不到米氏散射模擬執行檔，此為預設文字。"
+ }
+diff --git a/simulation/Cargo.toml b/simulation/Cargo.toml
+index 10e73d2..92c519c 100644
+--- a/simulation/Cargo.toml
++++ b/simulation/Cargo.toml
+@@ -7,4 +7,8 @@ edition = "2024"
+ num-complex = "0.4.6"
+ rand = "0.10.2"
+ vector = { path = "../vector"}
+-write = {path = "../write"}
++write = { path = "../write", optional = true }
++
++[features]
++# 畫圖＋存 hdf5（需要系統裝 HDF5）；預設不開，只輸出 CSV
++plot = ["dep:write"]
+diff --git a/simulation/src/main.rs b/simulation/src/main.rs
+index fd07dc2..30731c7 100644
+--- a/simulation/src/main.rs
++++ b/simulation/src/main.rs
+@@ -7,24 +7,93 @@ use std::io::{self, Write};
+ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::{thread, time};
+ 
+-use crate::{get_cdf::get_cdf_fn, simulat_const::*};
++use rand::SeedableRng;
++use rand::rngs::StdRng;
++
++use crate::{get_cdf::get_cdf_fn, mie::polydisperse::Sample, photon::Photon, simulat_const::*};
++
++type Histogram = photon::ArmHistogram;
++
++/// 命令列參數
++/// 必填：--size 0.492|2.16（樣品）、--tau τ（標稱光學厚度）
++/// 選填：--photons N（預設 PHOTON_CONST）、--seed S（預設 1）、--out 檔名（預設 rust_result.csv）、
++///       --table_out 檔名（輸出散射矩陣表，檢查用）、--no_progress
++struct RunArgs {
++    sample: Sample,
++    tau: f64,
++    photons: usize,
++    seed: u64,
++    out: String,
++    table_out: Option<String>,
++}
+ 
+-type Histogram = [[f64; FREQUENCY_IDX]; 2];
++fn parse_args(args: &[String]) -> Result<RunArgs, Box<dyn Error>> {
++    let mut sample = None;
++    let mut tau = None;
++    let mut run = RunArgs {
++        sample: SAMPLES[0],
++        tau: 0.0,
++        photons: PHOTON_CONST,
++        seed: 1,
++        out: "rust_result.csv".to_owned(),
++        table_out: None,
++    };
++    let mut it = args.iter();
++    while let Some(arg) = it.next() {
++        match arg.as_str() {
++            "--size" => {
++                let name = it.next().ok_or("--size 後面要接 0.492 或 2.16")?;
++                sample = Some(
++                    *SAMPLES
++                        .iter()
++                        .find(|s| s.name == name)
++                        .ok_or(format!("沒有這個粒徑：{name}（可用 0.492、2.16）"))?,
++                );
++            }
++            "--tau" => tau = Some(it.next().ok_or("--tau 後面要接數字")?.parse::<f64>()?),
++            "--table_out" => run.table_out = Some(it.next().ok_or("--table_out 後面要接檔名")?.clone()),
++            "--photons" => run.photons = it.next().ok_or("--photons 後面要接數字")?.parse::<f64>()? as usize,
++            "--seed" => run.seed = it.next().ok_or("--seed 後面要接數字")?.parse()?,
++            "--out" => run.out = it.next().ok_or("--out 後面要接檔名")?.clone(),
++            "--no_progress" => {}
++            other => return Err(format!("不認得的參數：{other}").into()),
++        }
++    }
++    if run.photons == 0 {
++        return Err("光子數不可為 0".into());
++    }
++    run.sample = sample.ok_or("缺少 --size（0.492 或 2.16）")?;
++    run.tau = tau.ok_or("缺少 --tau")?;
++    Ok(run)
++}
++
++/// 每個 chunk 用自己的種子（seed 放高 32 位、chunk 編號放低 32 位）→ 結果不受執行緒排程影響
++fn chunk_rng(seed: u64, chunk_id: usize) -> StdRng {
++    StdRng::seed_from_u64((seed << 32) | (chunk_id as u64 & 0xFFFF_FFFF))
++}
+ 
+ fn main() -> Result<(), Box<dyn Error>> {
+-    // write::draw_from_hdf5("result/2000/l.hdf5")?;
+-    // return Ok(());
+-    let show_progress = !no_progress_requested(std::env::args().skip(1));
+-    let polyethylene = POLYETHYLENE;
+-    let bulkcoef = mie::get_mu::find_solution_mu_sta()?;
+-
+-    println!("mu_t : {}", bulkcoef.mu_t);
+-    println!("自由路徑長 : {}", 1.0 / bulkcoef.mu_t);
+-    println!("光子數 : {}", PHOTON_CONST);
++    let args: Vec<String> = std::env::args().skip(1).collect();
++    let show_progress = !no_progress_requested(&args);
++    let run = parse_args(&args)?;
++    let n_photons = run.photons;
++    let bulkcoef = run.sample.bulk_from_tau(run.tau)?;
++    let mul_theta = run.sample.mueller_table()?;
++    let g = mie::polydisperse::asymmetry_g(&mul_theta);
++
++    println!("樣品 : {:?}", run.sample);
++    println!("tau : {}", run.tau);
++    println!("mu_s (1/mm) : {}", bulkcoef.mu_s * 1e6);
++    println!("自由路徑長 (mm) : {}", 1e-6 / bulkcoef.mu_t);
++    println!("g : {g}");
++    println!("光子數 : {}", n_photons);
++    println!("種子 : {}", run.seed);
+     println!("執行緒數量 : {}", WORKER_COUNT);
+     println!("每個 CHUNK : {}", CUT);
+ 
+-    let mul_theta = polyethylene.get_theta_vs_mueller_matrix()?;
++    if let Some(path) = &run.table_out {
++        write_table(path, &mul_theta)?;
++    }
+ 
+     let cdf = get_cdf_fn(&mul_theta);
+ 
+@@ -43,21 +112,22 @@ fn main() -> Result<(), Box<dyn Error>> {
+             let mul_theta = &mul_theta;
+             let cdf = &cdf;
+             handles.push(scope.spawn(move || -> Result<Histogram, &'static str> {
+-                let mut rng = rand::rng();
+-                let mut theta_log = [[0.0; FREQUENCY_IDX]; 2];
++                let mut theta_log = [[0.0; ARM_BIN_COUNT]; 2];
+ 
+                 loop {
+                     if worker_failed.load(Ordering::Relaxed) {
+                         break;
+                     }
+                     let chunk_id = next_chunk.fetch_add(1, Ordering::Relaxed);
+-                    let Some(photons_in_chunk) = photons_in_chunk(chunk_id, PHOTON_CONST, CUT)
++                    let Some(photons_in_chunk) = photons_in_chunk(chunk_id, n_photons, CUT)
+                     else {
+                         break;
+                     };
++                    let mut rng = chunk_rng(run.seed, chunk_id);
+                     for _ in 0..photons_in_chunk {
++                        let photon = Photon::launch(&mut rng);
+                         if let Err(error) =
+-                            PHOTON.simulate(&mut rng, &mut theta_log, bulkcoef, mul_theta, cdf)
++                            photon.simulate(&mut rng, &mut theta_log, bulkcoef, mul_theta, cdf)
+                         {
+                             worker_failed.store(true, Ordering::Relaxed);
+                             return Err(error);
+@@ -69,18 +139,18 @@ fn main() -> Result<(), Box<dyn Error>> {
+             }));
+         }
+ 
+-        let progress_interval = PHOTON_CONST.div_ceil(1000).max(1);
++        let progress_interval = n_photons.div_ceil(1000).max(1);
+         let mut last_progress = 0;
+         loop {
+-            let current = completed.load(Ordering::Relaxed).min(PHOTON_CONST);
++            let current = completed.load(Ordering::Relaxed).min(n_photons);
+             if show_progress
+                 && (current.saturating_sub(last_progress) >= progress_interval
+-                    || current == PHOTON_CONST)
++                    || current == n_photons)
+             {
+-                update_progress(current, now)?;
++                update_progress(current, n_photons, now)?;
+                 last_progress = current;
+             }
+-            if current == PHOTON_CONST
++            if current == n_photons
+                 || worker_failed.load(Ordering::Relaxed)
+                 || handles.iter().all(|handle| handle.is_finished())
+             {
+@@ -89,7 +159,7 @@ fn main() -> Result<(), Box<dyn Error>> {
+             thread::sleep(time::Duration::from_millis(1));
+         }
+ 
+-        let mut theta_log = [[0.0; FREQUENCY_IDX]; 2];
++        let mut theta_log = [[0.0; ARM_BIN_COUNT]; 2];
+         let mut worker_error = None;
+         for handle in handles {
+             match handle.join() {
+@@ -112,23 +182,76 @@ fn main() -> Result<(), Box<dyn Error>> {
+     println!();
+ 
+     println!("總耗時 : {:?}", now.elapsed());
+-    println!("{:?}", polyethylene);
+-    let ballistic = to_intensity_per_sr(&theta_log[0], PHOTON_CONST);
+-    let scattered = to_intensity_per_sr(&theta_log[1], PHOTON_CONST);
+-
+-    if let Err(e) = write::storage_hdf5(&ballistic, &scattered) {
+-        println!("hdf5 儲存失敗");
++    let ballistic = per_photon(&theta_log[0], n_photons);
++    let scattered = per_photon(&theta_log[1], n_photons);
++    write_csv(&run, &bulkcoef, &ballistic, &scattered)?;
++    println!("已輸出 {}", run.out);
++
++    #[cfg(feature = "plot")]
++    {
++        if let Err(e) = write::storage_hdf5(&ballistic, &scattered) {
++            println!("hdf5 儲存失敗");
++            if show_progress {
++                println!("{e:?}");
++            }
++        }
++        let word = write::draw(&ballistic, &scattered, "latest_result.png")?;
+         if show_progress {
+-            println!("{e:?}");
++            println!("{}", word);
+         }
+     }
++    Ok(())
++}
+ 
+-    let word = write::draw(&ballistic, &scattered, "latest_result.png")?;
++/// 每個入射光子落在各臂角格（1°）的強度，與 Python 程式的 I 同單位
++fn per_photon(counts: &[f64], n_photons: usize) -> Vec<f64> {
++    counts.iter().map(|&c| c / n_photons as f64).collect()
++}
+ 
+-    if show_progress {
+-        println!("{}", word);
++/// 散射矩陣表（檢查用）：θ（度）、S11（正規化成 ∫S11 dΩ = 1）、S12/S11、S33/S11、S34/S11
++fn write_table(path: &str, table: &[photon::MuellerMatrix]) -> io::Result<()> {
++    let d = std::f64::consts::PI / table.len() as f64;
++    let norm: f64 = table
++        .iter()
++        .enumerate()
++        .map(|(i, m)| m[0][0] * ((i as f64 + 0.5) * d).sin() * d * 2.0 * std::f64::consts::PI)
++        .sum();
++    let mut f = io::BufWriter::new(std::fs::File::create(path)?);
++    writeln!(f, "theta_deg,s11,s12_over_s11,s33_over_s11,s34_over_s11")?;
++    for (i, m) in table.iter().enumerate() {
++        let s11 = m[0][0];
++        writeln!(
++            f,
++            "{},{:e},{:e},{:e},{:e}",
++            ((i as f64 + 0.5) * d).to_degrees(),
++            s11 / norm,
++            m[0][1] / s11,
++            m[2][2] / s11,
++            m[2][3] / s11
++        )?;
+     }
+-    Ok(())
++    f.flush()
++}
++
++fn write_csv(
++    run: &RunArgs,
++    bulkcoef: &mie::get_mu::BulkCoefficients,
++    ballistic: &[f64],
++    scattered: &[f64],
++) -> io::Result<()> {
++    let mut f = io::BufWriter::new(std::fs::File::create(&run.out)?);
++    writeln!(
++        f,
++        "# size={} d0_nm={} cv={} n_particle={} tau={}",
++        run.sample.name, run.sample.d0_nm, run.sample.cv, run.sample.n_particle, run.tau
++    )?;
++    writeln!(f, "# photons={} seed={}", run.photons, run.seed)?;
++    writeln!(f, "# mu_s_per_mm={} mu_t_per_mm={}", bulkcoef.mu_s * 1e6, bulkcoef.mu_t * 1e6)?;
++    writeln!(f, "arm_angle_deg,I,I_ballistic,I_scattered")?;
++    for (i, (b, s)) in ballistic.iter().zip(scattered).enumerate() {
++        writeln!(f, "{},{:e},{:e},{:e}", i, b + s, b, s)?;
++    }
++    f.flush()
+ }
+ 
+ fn add(final_log: &mut Histogram, log: Histogram) {
+@@ -147,32 +270,19 @@ fn photons_in_chunk(chunk_id: usize, total: usize, chunk_size: usize) -> Option<
+     (start < total).then(|| chunk_size.min(total - start))
+ }
+ 
+-fn to_intensity_per_sr(counts: &[f64], n_photons: usize) -> Vec<f64> {
+-    let d = std::f64::consts::PI / counts.len() as f64;
+-    counts
+-        .iter()
+-        .enumerate()
+-        .map(|(i, &count)| {
+-            let omega =
+-                2.0 * std::f64::consts::PI * ((i as f64 * d).cos() - ((i + 1) as f64 * d).cos());
+-            count / (n_photons as f64 * omega)
+-        })
+-        .collect()
+-}
+-
+-fn update_progress(tim: usize, started_at: time::Instant) -> io::Result<()> {
++fn update_progress(tim: usize, total: usize, started_at: time::Instant) -> io::Result<()> {
+     let elapsed = started_at.elapsed();
+-    let eta = estimate_remaining_time(tim, PHOTON_CONST, elapsed)
++    let eta = estimate_remaining_time(tim, total, elapsed)
+         .map(format_duration)
+         .unwrap_or_else(|| "estimating".to_owned());
+-    let filled = (tim.saturating_mul(50) / PHOTON_CONST).min(50);
++    let filled = (tim.saturating_mul(50) / total).min(50);
+     print!(
+         "\r[{}:{}] | [{}{}] | [{:.1} %] | [{}]",
+-        simulat_const::PHOTON_CONST,
++        total,
+         tim,
+         "#".repeat(filled),
+         ".".repeat(50 - filled),
+-        tim as f32 * 100.0 / simulat_const::PHOTON_CONST as f32,
++        tim as f32 * 100.0 / total as f32,
+         eta,
+     );
+ 
+@@ -206,32 +316,34 @@ fn format_duration(duration: time::Duration) -> String {
+ #[cfg(test)]
+ mod tests {
+     use super::{
+-        Histogram, add, estimate_remaining_time, format_duration, no_progress_requested,
+-        photons_in_chunk, to_intensity_per_sr,
++        Histogram, add, chunk_rng, estimate_remaining_time, format_duration,
++        no_progress_requested, parse_args, photons_in_chunk,
+     };
+-    use std::f64::consts::PI;
++    use rand::RngExt;
+     use std::time::Duration;
+ 
+     #[test]
+-    fn solid_angle_normalization_recovers_constant_intensity() {
+-        let n_photons = 100;
+-        let bin_count = 20;
+-        let step = PI / bin_count as f64;
+-        let intensity = 2.5;
+-        let counts: Vec<f64> = (0..bin_count)
+-            .map(|i| {
+-                let solid_angle =
+-                    2.0 * PI * ((i as f64 * step).cos() - ((i + 1) as f64 * step).cos());
+-                n_photons as f64 * solid_angle * intensity
+-            })
+-            .collect();
++    fn args_are_parsed() {
++        let v = |x: &[&str]| x.iter().map(|s| s.to_string()).collect::<Vec<_>>();
++        let a = v(&["--size", "2.16", "--tau", "4", "--photons", "3e7", "--seed", "11", "--out", "x.csv"]);
++        let run = parse_args(&a).unwrap();
++        assert_eq!((run.photons, run.seed, run.out.as_str()), (30_000_000, 11, "x.csv"));
++        assert_eq!((run.sample.name, run.tau), ("2.16", 4.0));
++        assert!(parse_args(&v(&["--bogus"])).is_err());
++        assert!(parse_args(&v(&["--tau", "1"])).is_err()); // 缺 --size
++        assert!(parse_args(&v(&["--size", "1.0", "--tau", "1"])).is_err()); // 沒有這個粒徑
++        assert!(parse_args(&v(&["--size", "0.492"])).is_err()); // 缺 --tau
++    }
+ 
+-        let normalized = to_intensity_per_sr(&counts, n_photons);
+-        assert!(
+-            normalized
+-                .iter()
+-                .all(|value| (value - intensity).abs() < 1e-12)
+-        );
++    #[test]
++    fn chunk_rng_is_reproducible_and_differs_between_chunks() {
++        let a: f64 = chunk_rng(11, 3).random();
++        let b: f64 = chunk_rng(11, 3).random();
++        let c: f64 = chunk_rng(11, 4).random();
++        let d: f64 = chunk_rng(12, 3).random();
++        assert_eq!(a, b);
++        assert_ne!(a, c);
++        assert_ne!(a, d);
+     }
+ 
+     #[test]
+@@ -253,19 +365,19 @@ mod tests {
+ 
+     #[test]
+     fn histogram_merge_adds_every_category_and_bin() {
+-        let mut total = [[0.0; super::FREQUENCY_IDX]; 2];
+-        let mut worker = [[0.0; super::FREQUENCY_IDX]; 2];
++        let mut total = [[0.0; super::ARM_BIN_COUNT]; 2];
++        let mut worker = [[0.0; super::ARM_BIN_COUNT]; 2];
+         worker[0][0] = 1.0;
+-        worker[0][super::FREQUENCY_IDX - 1] = 2.0;
++        worker[0][super::ARM_BIN_COUNT - 1] = 2.0;
+         worker[1][0] = 3.0;
+-        worker[1][super::FREQUENCY_IDX - 1] = 4.0;
++        worker[1][super::ARM_BIN_COUNT - 1] = 4.0;
+ 
+         add(&mut total, worker);
+ 
+         assert_eq!(total[0][0], 1.0);
+-        assert_eq!(total[0][super::FREQUENCY_IDX - 1], 2.0);
++        assert_eq!(total[0][super::ARM_BIN_COUNT - 1], 2.0);
+         assert_eq!(total[1][0], 3.0);
+-        assert_eq!(total[1][super::FREQUENCY_IDX - 1], 4.0);
++        assert_eq!(total[1][super::ARM_BIN_COUNT - 1], 4.0);
+         let _: Histogram = total;
+     }
+ 
+diff --git a/simulation/src/mie.rs b/simulation/src/mie.rs
+index eb0319d..2394b28 100644
+--- a/simulation/src/mie.rs
++++ b/simulation/src/mie.rs
+@@ -12,6 +12,7 @@ pub(crate) mod mie_ab;
+ pub(crate) mod mie_pi_tau;
+ pub(crate) mod mie_q;
+ pub(crate) mod mie_s1_s2;
++pub(crate) mod polydisperse;
+ pub(crate) mod rayleigh;
+ pub(crate) mod struct_def;
+ 
+diff --git a/simulation/src/mie/get_mu.rs b/simulation/src/mie/get_mu.rs
+index 85cd743..1e8a20e 100644
+--- a/simulation/src/mie/get_mu.rs
++++ b/simulation/src/mie/get_mu.rs
+@@ -1,5 +1,5 @@
+-use crate::mie::PI;
+-use crate::simulat_const::{AVOGADRO, POLYETHYLENE};
++use crate::mie::{PI, Particle};
++use crate::simulat_const::AVOGADRO;
+ use std::error::Error;
+ 
+ pub(crate) struct BulkCoefficients {
+@@ -22,9 +22,10 @@ fn validate_particle_volume_fraction(
+     Ok(())
+ }
+ 
+-pub(crate) fn get_sigm_sta() -> Result<(f64, f64, f64), Box<dyn Error>> {
+-    let r = POLYETHYLENE.diameter_nm / 2.0;
+-    let effi = super::mie_q::auto_mie_q(None)?;
++/// 單一粒子的 (散射截面, 消光截面, 吸收截面)，單位 nm²
++pub(crate) fn get_sigm_sta(particle: &Particle) -> Result<(f64, f64, f64), Box<dyn Error>> {
++    let r = particle.diameter_nm / 2.0;
++    let effi = super::mie_q::auto_mie_q(particle, None)?;
+     let area = PI * r * r;
+     let sigma_s = area * effi.qsca;
+     let sigma_t = area * effi.qext;
+@@ -32,10 +33,12 @@ pub(crate) fn get_sigm_sta() -> Result<(f64, f64, f64), Box<dyn Error>> {
+     Ok((sigma_s, sigma_t, sigma_a))
+ }
+ 
+-pub(crate) fn find_solution_mu_sta() -> Result<BulkCoefficients, Box<dyn Error>> {
+-    let particle_density_per_nm3 = POLYETHYLENE.molarity_mol_nm3 * AVOGADRO;
+-    validate_particle_volume_fraction(particle_density_per_nm3, POLYETHYLENE.diameter_nm)?;
+-    let sigm_1 = get_sigm_sta()?;
++/// 舊做法：由莫耳濃度算 μ（單一粒徑）。現在主程式改用 polydisperse::Sample::bulk_from_tau，這裡保留備用
++#[allow(dead_code)]
++pub(crate) fn find_solution_mu_sta(particle: &Particle) -> Result<BulkCoefficients, Box<dyn Error>> {
++    let particle_density_per_nm3 = particle.molarity_mol_nm3 * AVOGADRO;
++    validate_particle_volume_fraction(particle_density_per_nm3, particle.diameter_nm)?;
++    let sigm_1 = get_sigm_sta(particle)?;
+     let mu_s = particle_density_per_nm3 * sigm_1.0;
+     let mu_t = particle_density_per_nm3 * sigm_1.1;
+     let mu_a = particle_density_per_nm3 * sigm_1.2;
+diff --git a/simulation/src/mie/mie_q.rs b/simulation/src/mie/mie_q.rs
+index 6a9f065..0a702aa 100644
+--- a/simulation/src/mie/mie_q.rs
++++ b/simulation/src/mie/mie_q.rs
+@@ -2,7 +2,6 @@ use crate::mie::little_func;
+ use crate::mie::mie_ab;
+ use crate::mie::rayleigh;
+ use crate::mie::struct_def::{self, Efficiencies};
+-use crate::simulat_const::*;
+ use num_complex::Complex;
+ use std::error::Error;
+ 
+@@ -65,12 +64,15 @@ fn mie_q(m: Complex<f64>, x: f64) -> Result<Efficiencies, Box<dyn Error>> {
+     Ok(effi)
+ }
+ 
+-pub fn auto_mie_q(crossover: Option<f64>) -> Result<Efficiencies, Box<dyn Error>> {
++pub(crate) fn auto_mie_q(
++    particle: &super::Particle,
++    crossover: Option<f64>,
++) -> Result<Efficiencies, Box<dyn Error>> {
+     let crossover = crossover.unwrap_or(0.05);
+-    let (m, x) = super::mie_parameters(&POLYETHYLENE)?;
++    let (m, x) = super::mie_parameters(particle)?;
+ 
+     if x < crossover {
+-        return rayleigh::rayleigh_mie_q();
++        return rayleigh::rayleigh_mie_q(particle);
+     } else {
+         return mie_q(m, x);
+     }
+diff --git a/simulation/src/mie/polydisperse.rs b/simulation/src/mie/polydisperse.rs
+new file mode 100644
+index 0000000..02deed0
+--- /dev/null
++++ b/simulation/src/mie/polydisperse.rs
+@@ -0,0 +1,134 @@
++//! 多分散樣品（粒徑呈高斯分布）的 Mueller 矩陣表與散射係數
++//! 與 Python mie_table 同一做法：粒徑 d = d0(1 + cv·z)，z 取 −3…3 共 21 點，權重 ∝ exp(−z²/2)
++
++use crate::mie::get_mu::{BulkCoefficients, get_sigm_sta};
++use crate::mie::{PI, Particle};
++use crate::photon::MuellerMatrix;
++use crate::simulat_const::{FREQUENCY_IDX, RADIUS_NM};
++use num_complex::Complex;
++use std::error::Error;
++
++pub(crate) const SIZE_POINTS: usize = 21;
++
++/// 一種樣品：標稱直徑、粒徑變異係數（CV）、粒子折射率
++#[derive(Debug, Clone, Copy)]
++pub(crate) struct Sample {
++    pub(crate) name: &'static str,
++    pub(crate) d0_nm: f64,
++    pub(crate) cv: f64,
++    pub(crate) n_particle: f64,
++}
++
++impl Sample {
++    /// 21 個粒徑與正規化權重（總和 1）
++    pub(crate) fn size_grid(&self) -> Vec<(Particle, f64)> {
++        let z: Vec<f64> = (0..SIZE_POINTS)
++            .map(|i| -3.0 + 6.0 * i as f64 / (SIZE_POINTS - 1) as f64)
++            .collect();
++        let raw: Vec<f64> = z.iter().map(|z| (-0.5 * z * z).exp()).collect();
++        let total: f64 = raw.iter().sum();
++        z.iter()
++            .zip(raw)
++            .map(|(z, w)| (self.particle(self.d0_nm * (1.0 + self.cv * z)), w / total))
++            .collect()
++    }
++
++    fn particle(&self, diameter_nm: f64) -> Particle {
++        Particle {
++            m: Complex::new(self.n_particle, 0.0),
++            diameter_nm,
++            molarity_mol_nm3: 0.0,
++        }
++    }
++
++    /// 多分散 Mueller 矩陣表（FREQUENCY 格）
++    /// mie_s1_s2 給的是未正規化的 S1、S2（Bohren & Huffman），S11 已正比於各粒徑的散射截面，
++    /// 所以只乘高斯權重，就等於「依散射截面加權」的混合相位函數（尺度不影響抽樣與權重比）
++    pub(crate) fn mueller_table(&self) -> Result<Vec<MuellerMatrix>, Box<dyn Error>> {
++        let mut table: Option<Vec<MuellerMatrix>> = None;
++        for (particle, w) in self.size_grid() {
++            let one = particle.get_theta_vs_mueller_matrix()?;
++            table = Some(match table {
++                None => one.into_iter().map(|m| m * w).collect(),
++                Some(acc) => acc.into_iter().zip(one).map(|(a, m)| a + m * w).collect(),
++            });
++        }
++        let table = table.ok_or("粒徑格點為空")?;
++        debug_assert_eq!(table.len(), FREQUENCY_IDX);
++        Ok(table)
++    }
++
++    /// (平均散射截面 / 標稱粒徑散射截面, 平均消光截面 / 平均散射截面)
++    pub(crate) fn cross_section_ratios(&self) -> Result<(f64, f64), Box<dyn Error>> {
++        let (mut c_sca, mut c_ext) = (0.0, 0.0);
++        for (particle, w) in self.size_grid() {
++            let (s, t, _) = get_sigm_sta(&particle)?;
++            c_sca += w * s;
++            c_ext += w * t;
++        }
++        let (c0, _, _) = get_sigm_sta(&self.particle(self.d0_nm))?;
++        Ok((c_sca / c0, c_ext / c_sca))
++    }
++
++    /// 由標稱光學厚度 τ（以內寬 10 mm 計）求體積係數，與 Python 相同：μs = τ × (C̄sca / Csca(d0)) / 10 mm
++    pub(crate) fn bulk_from_tau(&self, tau: f64) -> Result<BulkCoefficients, Box<dyn Error>> {
++        if !(tau > 0.0 && tau.is_finite()) {
++            return Err("τ 必須是正數".into());
++        }
++        let (ratio, ext_over_sca) = self.cross_section_ratios()?;
++        let mu_s = tau * ratio / (2.0 * RADIUS_NM);
++        let mu_t = mu_s * ext_over_sca;
++        Ok(BulkCoefficients {
++            mu_s,
++            mu_t,
++            _mu_a: mu_t - mu_s,
++        })
++    }
++}
++
++/// 不對稱因子 g = ⟨cosθ⟩（用 Mueller 表的 S11 算，給輸出檢查用）
++pub(crate) fn asymmetry_g(table: &[MuellerMatrix]) -> f64 {
++    let d = PI / table.len() as f64;
++    let (mut num, mut den) = (0.0, 0.0);
++    for (i, m) in table.iter().enumerate() {
++        let th = (i as f64 + 0.5) * d;
++        let w = m[0][0] * th.sin();
++        num += w * th.cos();
++        den += w;
++    }
++    num / den
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::simulat_const::SAMPLES;
++
++    #[test]
++    fn size_grid_weights_sum_to_one_and_are_symmetric() {
++        let g = SAMPLES[0].size_grid();
++        assert_eq!(g.len(), SIZE_POINTS);
++        let s: f64 = g.iter().map(|(_, w)| w).sum();
++        assert!((s - 1.0).abs() < 1e-12);
++        assert!((g[0].1 - g[SIZE_POINTS - 1].1).abs() < 1e-15);
++        assert!((g[10].0.diameter_nm - SAMPLES[0].d0_nm).abs() < 1e-9);
++        assert!((g[0].0.diameter_nm - SAMPLES[0].d0_nm * (1.0 - 3.0 * SAMPLES[0].cv)).abs() < 1e-9);
++    }
++
++    #[test]
++    fn polystyrene_does_not_absorb() {
++        for s in SAMPLES {
++            let b = s.bulk_from_tau(2.0).unwrap();
++            assert!((b.mu_t - b.mu_s).abs() < 1e-12 * b.mu_s);
++        }
++    }
++
++    #[test]
++    fn tau_scales_mu_linearly() {
++        let s = SAMPLES[1];
++        let a = s.bulk_from_tau(1.0).unwrap().mu_s;
++        let b = s.bulk_from_tau(8.0).unwrap().mu_s;
++        assert!((b / a - 8.0).abs() < 1e-12);
++        assert!(s.bulk_from_tau(0.0).is_err());
++    }
++}
+diff --git a/simulation/src/mie/rayleigh.rs b/simulation/src/mie/rayleigh.rs
+index 56e90c8..943e35f 100644
+--- a/simulation/src/mie/rayleigh.rs
++++ b/simulation/src/mie/rayleigh.rs
+@@ -1,11 +1,10 @@
+-use crate::mie::mie_parameters;
++use crate::mie::{Particle, mie_parameters};
+ use crate::mie::struct_def::{self, Efficiencies};
+-use crate::simulat_const::POLYETHYLENE;
+ use num_complex::Complex;
+ use std::error::Error;
+ 
+-pub(crate) fn rayleigh_mie_q() -> Result<Efficiencies, Box<dyn Error>> {
+-    let (m, x) = mie_parameters(&POLYETHYLENE)?;
++pub(crate) fn rayleigh_mie_q(particle: &Particle) -> Result<Efficiencies, Box<dyn Error>> {
++    let (m, x) = mie_parameters(particle)?;
+ 
+     let ll = (m.powi(2) - Complex::new(1.0, 0.0)) / (m.powi(2) + Complex::new(2.0, 0.0));
+     let ll_abs_sq = ll.norm_sqr();
+diff --git a/simulation/src/photon.rs b/simulation/src/photon.rs
+index 253fceb..ec3d7ec 100644
+--- a/simulation/src/photon.rs
++++ b/simulation/src/photon.rs
+@@ -33,6 +33,9 @@ pub(crate) fn get_mueller_matrix_with_s1s2(s1: Complex<f64>, s2: Complex<f64>) -
+ 
+ pub(crate) type DirecVec = Vec3<f64>;
+ 
++/// 轉臂角度直方圖：[0] 未散射直接穿出、[1] 至少散射一次；每格 1°（0–180°）
++pub(crate) type ArmHistogram = [[f64; ARM_BIN_COUNT]; 2];
++
+ #[repr(align(32))]
+ pub(crate) struct Photon {
+     pub(crate) stokes_vector: StokesVector,
+@@ -41,9 +44,20 @@ pub(crate) struct Photon {
+     pub(crate) last_plane_normal_v: DirecVec,
+     pub(crate) w: f64,
+     pub(crate) scattered: bool,
++    pub(crate) steps: u32,
+ }
+ 
+ impl Photon {
++    /// 入射：半徑 BEAM_RADIUS_NM 的圓形光束內均勻取一點，從入射壁內側（x = −RADIUS_NM）沿 +x 出發
++    pub(crate) fn launch(rng: &mut impl rand::RngExt) -> Self {
++        let r = BEAM_RADIUS_NM * rng.random::<f64>().sqrt();
++        let a = 2.0 * std::f64::consts::PI * rng.random::<f64>();
++        Photon {
++            start_location: Vec3::new(-RADIUS_NM, r * a.cos(), r * a.sin()),
++            ..PHOTON
++        }
++    }
++
+     pub(crate) fn alive_check(&mut self, rng: &mut impl rand::RngExt) -> bool {
+         // 判斷 W 是否低於死亡線
+         if self.w <= LIMIT_W_LINE {
+@@ -63,13 +77,13 @@ impl Photon {
+     pub(crate) fn simulate(
+         mut self,
+         rng: &mut impl rand::RngExt,
+-        theta_log: &mut [[f64; FREQUENCY_IDX]; 2],
++        histogram: &mut ArmHistogram,
+         bulkcoef: &BulkCoefficients,
+         mul_theta: &[MuellerMatrix],
+         cdf: &[f64],
+     ) -> Result<(), &'static str> {
+         loop {
+-            match self.move_a_path(theta_log, rng, bulkcoef.mu_t) {
++            match self.move_a_path(histogram, rng, bulkcoef.mu_t) {
+                 Some(t) => {
+                     t.collision_event(rng, bulkcoef, mul_theta, cdf)?;
+                     if !t.alive_check(rng) {
+diff --git a/simulation/src/photon/boundary.rs b/simulation/src/photon/boundary.rs
+index 956612f..8aa13d8 100644
+--- a/simulation/src/photon/boundary.rs
++++ b/simulation/src/photon/boundary.rs
+@@ -1,35 +1,19 @@
+-use std::f64::consts::PI;
+-
+ use crate::{
+-    photon::{self, Photon},
++    photon::{self, ArmHistogram, Photon},
+     simulat_const::*,
+ };
+-use rand::RngExt;
+ use vector::{Dot, Norm, Vec3};
+ 
++/// 容器幾何（只管形狀；管壁的光學在下面的自由函式）
+ /// * ### path_end_is_in_container : 判斷路徑終點是否仍在容器中
+-/// * ### is_tir :  判斷是否為全反射
+-/// * ### get_fresnel_r : 得出 fresnel 反射係數, 如果 is_tir 為 true (全反射)，反射率為 1
+-/// * ### is_reflection : 藉反射係數與隨機數隨機是否反射
+ /// * ### caculate_intersection : 確保路徑不完全在內部後計算, 會直接對位置和剩餘路徑做更新，所以沒回傳
+-/// * ### get_normal : 得出單位向量
+-/// * ### get_refraction_vec : 得出折射後向量, 回傳必須是單位向量
++/// * ### get_normal : 得出向內的單位法向量
+ pub(crate) trait Container {
+     fn path_end_is_in_container(start: &Vec3<f64>, path: &Vec3<f64>) -> bool;
+ 
+-    fn is_tir(theta_i_cos: f64) -> bool;
+-
+-    fn get_fresnel_r(theta_i_cos: f64) -> f64;
+-
+-    fn is_reflection(rng: &mut impl RngExt, theta_i_cos: f64) -> bool;
+-
+     fn caculate_intersection(start: &mut Vec3<f64>, path: &mut Vec3<f64>);
+ 
+     fn get_normal(location: Vec3<f64>) -> Vec3<f64>;
+-
+-    fn get_refraction_vec(path: Vec3<f64>, normal: Vec3<f64>) -> Vec3<f64>;
+-
+-    fn log(theta_log: &mut [[f64; FREQUENCY_IDX]; 2], v: Vec3<f64>, photon: &mut Photon);
+ }
+ 
+ /// # 外殼為無限延伸圓柱體
+@@ -47,41 +31,6 @@ impl Container for Cylinder {
+         false
+     }
+ 
+-    #[inline]
+-    fn is_tir(theta_i_cos: f64) -> bool {
+-        let sin_i_2 = 1.0 - theta_i_cos * theta_i_cos;
+-        sin_i_2 > THETA_C_SIN_2
+-    }
+-
+-    #[inline]
+-    fn get_fresnel_r(theta_i_cos: f64) -> f64 {
+-        if Self::is_tir(theta_i_cos) {
+-            return 1.0;
+-        }
+-
+-        let theta_t_cos = (1.0 - THETA_C_SIN_2_REC * (1.0 - theta_i_cos * theta_i_cos)).sqrt();
+-
+-        let rs_sqrt =
+-            (theta_i_cos - THETA_C_SIN * theta_t_cos) / (theta_i_cos + THETA_C_SIN * theta_t_cos);
+-        let rs = rs_sqrt * rs_sqrt;
+-
+-        let rp_sqrt =
+-            (THETA_C_SIN * theta_i_cos - theta_t_cos) / (THETA_C_SIN * theta_i_cos + theta_t_cos);
+-
+-        let rp = rp_sqrt * rp_sqrt;
+-
+-        let r = (rs + rp) * 0.5;
+-
+-        r
+-    }
+-
+-    #[inline]
+-    fn is_reflection(rng: &mut impl RngExt, theta_i_cos: f64) -> bool {
+-        let r = Self::get_fresnel_r(theta_i_cos);
+-        let zeta: f64 = rng.random();
+-        zeta < r
+-    }
+-
+     fn caculate_intersection(start: &mut Vec3<f64>, path: &mut Vec3<f64>) {
+         let a = path[0] * path[0] + path[1] * path[1];
+ 
+@@ -113,39 +62,11 @@ impl Container for Cylinder {
+         let r = (location[0] * location[0] + location[1] * location[1]).sqrt();
+         Vec3::new(-location[0] / r, -location[1] / r, 0.0)
+     }
+-
+-    fn get_refraction_vec(path: Vec3<f64>, normal: Vec3<f64>) -> Vec3<f64> {
+-        let path = path / path.norm();
+-
+-        let r = THETA_C_SIN_REC;
+-        let r_sq = THETA_C_SIN_2_REC;
+-
+-        let dot = path.dot(normal);
+-
+-        let (n, cos_theta) = if dot < 0.0 {
+-            (normal, -dot)
+-        } else {
+-            (normal * -1.0, dot)
+-        };
+-
+-        let k = 1.0 - r_sq * (1.0 - cos_theta * cos_theta);
+-        let path_2 = path * r + n * (r * cos_theta - k.sqrt());
+-
+-        // 回傳必然是單位向量
+-        path_2
+-    }
+-
+-    fn log(theta_log: &mut [[f64; FREQUENCY_IDX]; 2], v: Vec3<f64>, photon: &mut Photon) {
+-        let theta = v[0].clamp(-1.0, 1.0).acos();
+-        let theta = ((theta / PI * FREQUENCY as f64).floor() as usize).min(FREQUENCY_IDX - 1);
+-        theta_log[photon.scattered as usize][theta] +=
+-            photon.w * photon::get_i(&photon.stokes_vector);
+-    }
+ }
+ 
+ /// 長方體容器
+ /// 長和寬皆為為 ` 2.0 * crate::simulat_const::RADIUS_NM`
+-/// 高度無限長
++/// 高度無限長（鉛直方向由 KILL_HEIGHT_NM 截斷）
+ pub(crate) struct Cuboid;
+ 
+ impl Container for Cuboid {
+@@ -155,33 +76,6 @@ impl Container for Cuboid {
+         end[0].abs() <= RADIUS_NM && end[1].abs() <= RADIUS_NM
+     }
+ 
+-    #[inline]
+-    fn is_tir(theta_i_cos: f64) -> bool {
+-        let sin_i_2 = 1.0 - theta_i_cos * theta_i_cos;
+-        sin_i_2 > THETA_C_SIN_2
+-    }
+-
+-    #[inline]
+-    fn get_fresnel_r(theta_i_cos: f64) -> f64 {
+-        if Self::is_tir(theta_i_cos) {
+-            return 1.0;
+-        }
+-
+-        let theta_t_cos = (1.0 - THETA_C_SIN_2_REC * (1.0 - theta_i_cos * theta_i_cos)).sqrt();
+-        let rs = ((theta_i_cos - THETA_C_SIN * theta_t_cos)
+-            / (theta_i_cos + THETA_C_SIN * theta_t_cos))
+-            .powi(2);
+-        let rp = ((THETA_C_SIN * theta_i_cos - theta_t_cos)
+-            / (THETA_C_SIN * theta_i_cos + theta_t_cos))
+-            .powi(2);
+-        (rs + rp) * 0.5
+-    }
+-
+-    #[inline]
+-    fn is_reflection(rng: &mut impl RngExt, theta_i_cos: f64) -> bool {
+-        rng.random::<f64>() < Self::get_fresnel_r(theta_i_cos)
+-    }
+-
+     fn caculate_intersection(start: &mut Vec3<f64>, path: &mut Vec3<f64>) {
+         let mut intersection_t = f64::INFINITY;
+ 
+@@ -216,35 +110,102 @@ impl Container for Cuboid {
+             Vec3::new(0.0, -location[1].signum(), 0.0)
+         }
+     }
++}
+ 
+-    fn get_refraction_vec(path: Vec3<f64>, normal: Vec3<f64>) -> Vec3<f64> {
+-        let path = path / path.norm();
+-        let ratio = THETA_C_SIN_REC;
+-        let ratio_sq = THETA_C_SIN_2_REC;
+-        let dot = path.dot(normal);
+-
+-        let (normal_toward_incident, cos_theta_i) = if dot < 0.0 {
+-            (normal, -dot)
+-        } else {
+-            (normal * -1.0, dot)
+-        };
++/// 單一界面 n1 → n2 的菲涅耳反射率 (Rs, Rp)；全反射時皆為 1
++fn fresnel_rs_rp(n1: f64, n2: f64, cos_i: f64) -> (f64, f64) {
++    let sin_t_2 = (n1 / n2).powi(2) * (1.0 - cos_i * cos_i);
++    if sin_t_2 >= 1.0 {
++        return (1.0, 1.0);
++    }
++    let cos_t = (1.0 - sin_t_2).sqrt();
++    let rs = ((n1 * cos_i - n2 * cos_t) / (n1 * cos_i + n2 * cos_t)).powi(2);
++    let rp = ((n1 * cos_t - n2 * cos_i) / (n1 * cos_t + n2 * cos_i)).powi(2);
++    (rs, rp)
++}
+ 
+-        let cos_theta_t_sq = 1.0 - ratio_sq * (1.0 - cos_theta_i * cos_theta_i);
+-        path * ratio + normal_toward_incident * (ratio * cos_theta_i - cos_theta_t_sq.sqrt())
++/// 管壁（水 → PMMA → 空氣）的穿透率 (Ts, Tp)
++/// 壁內多次反射以強度相加（不相干）：T = (1−R1)(1−R2)/(1−R1·R2)
++/// cos_w：光在水中對管壁法線的入射角 cos；在 PMMA–空氣面全反射時回傳 (0, 0)
++pub(crate) fn slab_ts_tp(cos_w: f64) -> (f64, f64) {
++    let sin_w_2 = 1.0 - cos_w * cos_w;
++    if N_MEDIUM * N_MEDIUM * sin_w_2 >= 1.0 {
++        return (0.0, 0.0);
+     }
++    let cos_g = (1.0 - (N_MEDIUM / N_WALL).powi(2) * sin_w_2)
++        .clamp(0.0, 1.0)
++        .sqrt();
++    let (r1s, r1p) = fresnel_rs_rp(N_MEDIUM, N_WALL, cos_w);
++    let (r2s, r2p) = fresnel_rs_rp(N_WALL, N_AIR, cos_g);
++    let ts = (1.0 - r1s) * (1.0 - r2s) / (1.0 - r1s * r2s);
++    let tp = (1.0 - r1p) * (1.0 - r2p) / (1.0 - r1p * r2p);
++    (ts, tp)
++}
++
++/// 穿出管壁：回傳 (空氣中的出射點, 空氣中的單位方向)
++/// 出射點含光在 PMMA 內的橫移；outward 為向外單位法向量
++pub(crate) fn exit_through_wall(
++    position: Vec3<f64>,
++    direction: Vec3<f64>,
++    outward: Vec3<f64>,
++) -> (Vec3<f64>, Vec3<f64>) {
++    let un = direction.dot(outward);
++    let vt = direction - outward * un;
++    let vt_g = vt * (N_MEDIUM / N_WALL);
++    let vn_g = (1.0 - vt_g.dot(vt_g)).clamp(1e-12, 1.0).sqrt();
++    let exit_point = position + vt_g * (WALL_THICK_NM / vn_g) + outward * WALL_THICK_NM;
++    let vt_a = vt * (N_MEDIUM / N_AIR);
++    let air_direction =
++        (vt_a + outward * (1.0 - vt_a.dot(vt_a)).max(0.0).sqrt()).normalize();
++    (exit_point, air_direction)
++}
++
++/// 轉臂上的感測器：光在空氣中直線飛到半徑 ARM_RADIUS_NM 的圓（水平面）
++/// 收光條件：打到點高度 |z| < 4 mm，且水平入射角 < 15.3°
++/// 記到臂角 atan2(|y|, x)（四捨五入到 1°），加上 w·I
++pub(crate) fn log_arm(
++    histogram: &mut ArmHistogram,
++    exit_point: Vec3<f64>,
++    air_direction: Vec3<f64>,
++    photon: &Photon,
++) {
++    let Some(arm_angle_deg) = arm_hit_angle_deg(exit_point, air_direction) else {
++        return;
++    };
++    let bin = (arm_angle_deg.round() as usize).min(ARM_BIN_COUNT - 1);
++    histogram[photon.scattered as usize][bin] += photon.w * photon::get_i(&photon.stokes_vector);
++}
+ 
+-    fn log(theta_log: &mut [[f64; FREQUENCY_IDX]; 2], direction: Vec3<f64>, photon: &mut Photon) {
+-        let theta = direction[0].clamp(-1.0, 1.0).acos();
+-        let bin = ((theta / PI * FREQUENCY as f64).floor() as usize).min(FREQUENCY_IDX - 1);
+-        theta_log[photon.scattered as usize][bin] +=
+-            photon.w * photon::get_i(&photon.stokes_vector);
++/// 被感測器收到就回傳臂角（度），否則 None
++fn arm_hit_angle_deg(p0: Vec3<f64>, va: Vec3<f64>) -> Option<f64> {
++    let a = va[0] * va[0] + va[1] * va[1];
++    if a <= 1e-14 {
++        return None;
++    }
++    let b = 2.0 * (p0[0] * va[0] + p0[1] * va[1]);
++    let c = p0[0] * p0[0] + p0[1] * p0[1] - ARM_RADIUS_NM * ARM_RADIUS_NM;
++    let disc = b * b - 4.0 * a * c;
++    if disc < 0.0 {
++        return None;
++    }
++    let t = (-b + disc.sqrt()) / (2.0 * a);
++    let z_hit = p0[2] + t * va[2];
++    if z_hit.abs() >= SENSOR_HALF_HEIGHT_NM {
++        return None;
++    }
++    let x_hit = p0[0] + t * va[0];
++    let y_hit = p0[1] + t * va[1];
++    let cos_in = (va[0] * x_hit + va[1] * y_hit) / (ARM_RADIUS_NM * a.sqrt());
++    if cos_in <= ACCEPT_COS {
++        return None;
+     }
++    Some(y_hit.abs().atan2(x_hit).to_degrees())
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::{Container, Cuboid};
+-    use crate::simulat_const::RADIUS_NM;
++    use super::{Container, Cuboid, arm_hit_angle_deg, exit_through_wall, slab_ts_tp};
++    use crate::simulat_const::*;
+     use vector::{Norm, Vec3};
+ 
+     #[test]
+@@ -280,4 +241,50 @@ mod tests {
+         assert_eq!(normal, Vec3::new(-1.0, 0.0, 0.0));
+         assert!((normal.norm() - 1.0).abs() < f64::EPSILON);
+     }
++
++    #[test]
++    fn accept_cos_matches_atan_3_over_11() {
++        assert!((ACCEPT_COS - (3.0_f64 / 11.0).atan().cos()).abs() < 1e-15);
++    }
++
++    #[test]
++    fn slab_transmission_matches_hand_values() {
++        // 正入射：水→PMMA→空氣，Python slab_TsTp(1.0) 同值
++        let r1 = ((N_MEDIUM - N_WALL) / (N_MEDIUM + N_WALL)).powi(2);
++        let r2 = ((N_WALL - 1.0) / (N_WALL + 1.0)).powi(2);
++        let t = (1.0 - r1) * (1.0 - r2) / (1.0 - r1 * r2);
++        let (ts, tp) = slab_ts_tp(1.0);
++        assert!((ts - t).abs() < 1e-12 && (tp - t).abs() < 1e-12);
++        // 水中入射角超過 asin(1/1.332)=48.6° → PMMA–空氣面全反射
++        let (ts, tp) = slab_ts_tp(50.0_f64.to_radians().cos());
++        assert_eq!((ts, tp), (0.0, 0.0));
++        // 斜入射時 p 偏振穿透較多
++        let (ts, tp) = slab_ts_tp(40.0_f64.to_radians().cos());
++        assert!(tp > ts && ts > 0.0);
++    }
++
++    #[test]
++    fn normal_exit_goes_straight_and_hits_arm_at_zero_degrees() {
++        let pos = Vec3::new(RADIUS_NM, 0.0, 0.0);
++        let dir = Vec3::new(1.0, 0.0, 0.0);
++        let (p0, va) = exit_through_wall(pos, dir, Vec3::new(1.0, 0.0, 0.0));
++        assert!((p0[0] - (RADIUS_NM + WALL_THICK_NM)).abs() < 1e-6);
++        assert!((va[0] - 1.0).abs() < 1e-12);
++        let ang = arm_hit_angle_deg(p0, va).unwrap();
++        assert!(ang.abs() < 1e-9);
++    }
++
++    #[test]
++    fn side_exit_at_90_degrees_and_height_cut() {
++        let pos = Vec3::new(0.0, RADIUS_NM, 0.0);
++        let dir = Vec3::new(0.0, 1.0, 0.0);
++        let (p0, va) = exit_through_wall(pos, dir, Vec3::new(0.0, 1.0, 0.0));
++        let ang = arm_hit_angle_deg(p0, va).unwrap();
++        assert!((ang - 90.0).abs() < 1e-9);
++        // 往上偏 3°：110 mm 外高度約 5.6 mm，超過 ±4 mm → 收不到
++        let tilt = 3.0_f64.to_radians();
++        let dir = Vec3::new(0.0, tilt.cos(), tilt.sin());
++        let (p0, va) = exit_through_wall(pos, dir, Vec3::new(0.0, 1.0, 0.0));
++        assert!(arm_hit_angle_deg(p0, va).is_none());
++    }
+ }
+diff --git a/simulation/src/photon/path.rs b/simulation/src/photon/path.rs
+index ce2ffaf..fd36867 100644
+--- a/simulation/src/photon/path.rs
++++ b/simulation/src/photon/path.rs
+@@ -1,8 +1,8 @@
+-use super::boundary::{Container, Cuboid};
+-use crate::photon::Photon;
+-use crate::simulat_const::{FREQUENCY_IDX, RADIUS_NM};
++use super::boundary::{Container, Cuboid, exit_through_wall, log_arm, slab_ts_tp};
++use crate::photon::{ArmHistogram, Photon};
++use crate::simulat_const::{KILL_HEIGHT_NM, MAX_STEPS, RADIUS_NM};
+ use rand::RngExt;
+-use vector::{Dot, Norm, Vec3};
++use vector::{Cross, Dot, Norm, Vec3, Vec4};
+ 
+ impl Photon {
+     fn get_mean_free_path(&self, rng: &mut impl RngExt, mu_t: f64) -> Vec3<f64> {
+@@ -11,37 +11,181 @@ impl Photon {
+         self.direction * s
+     }
+ 
++    /// 把斯托克斯向量的參考座標換成「法向量 = new_normal」的平面
++    /// （平行軸由 last_plane_normal_v × direction 換成 new_normal × direction）
++    /// Q' = Q cos2ψ + U sin2ψ，U' = −Q sin2ψ + U cos2ψ（與 collision.rs 的 r_psi 同一約定）
++    pub(crate) fn rotate_reference_to(&mut self, new_normal: Vec3<f64>) {
++        let d = self.direction.normalize();
++        let n = self.last_plane_normal_v.normalize();
++        let parallel_old = n.cross(d);
++        let parallel_new = new_normal.normalize().cross(d);
++        let c = parallel_new.dot(parallel_old);
++        let s = parallel_new.dot(n);
++        let (cos_2p, sin_2p) = (c * c - s * s, 2.0 * s * c);
++        let sv = self.stokes_vector;
++        self.stokes_vector = Vec4::new(
++            sv[0],
++            sv[1] * cos_2p + sv[2] * sin_2p,
++            -sv[1] * sin_2p + sv[2] * cos_2p,
++            sv[3],
++        );
++        self.last_plane_normal_v = new_normal.normalize();
++    }
++
++    /// 碰壁：參考座標換到入射面（平行軸 = p 方向），
++    /// 穿透機率 T = ½[Tp(1+Q) + Ts(1−Q)]；回傳 true = 穿出
++    /// 反射時斯托克斯照 Rp、Rs 更新：I_p = ½(1+Q)Rp、I_s = ½(1−Q)Rs，U、V 乘 √(Rp·Rs)（忽略反射相位）
++    fn wall_event(&mut self, rng: &mut impl RngExt, inward_normal: Vec3<f64>) -> bool {
++        let incoming = self.direction.normalize();
++        let outward = inward_normal * -1.0;
++        // s 方向（垂直入射面）；正入射時入射面不定，沿用原參考平面
++        let s_dir = incoming.cross(outward);
++        let s_dir = if s_dir.norm() < 1e-9 {
++            self.last_plane_normal_v
++        } else {
++            s_dir
++        };
++        self.rotate_reference_to(s_dir);
++
++        let cos_i = incoming.dot(inward_normal).abs().clamp(0.0, 1.0);
++        let (ts, tp) = slab_ts_tp(cos_i);
++        let q = self.stokes_vector[1];
++        let transmit = 0.5 * (tp * (1.0 + q) + ts * (1.0 - q));
++        if rng.random::<f64>() < transmit {
++            return true;
++        }
++
++        let (rs, rp) = (1.0 - ts, 1.0 - tp);
++        let ip = 0.5 * (1.0 + q) * rp;
++        let is = 0.5 * (1.0 - q) * rs;
++        let k = (rp * rs).sqrt();
++        let total = (ip + is).max(1e-300);
++        let sv = self.stokes_vector;
++        self.stokes_vector = Vec4::new(1.0, (ip - is) / total, sv[2] * k / total, sv[3] * k / total);
++        self.direction = incoming - inward_normal * 2.0 * incoming.dot(inward_normal);
++        // 反射後 s 方向不變 → 參考平面法向量仍是 s_dir（已在 rotate_reference_to 設好）
++        false
++    }
++
++    /// 走一段自由路徑。
++    /// * 終點仍在管內 → 回傳 Some（接著做散射）
++    /// * 途中碰壁 → 依管壁 s/p 穿透率隨機決定穿出或反射；穿出就記到轉臂感測器並結束（None），
++    ///   反射則沿剩下的路徑繼續走
++    /// * 事件數超過 MAX_STEPS，或鉛直方向超出 ±KILL_HEIGHT_NM → 結束（None）
+     pub(crate) fn move_a_path(
+         &mut self,
+-        theta_log: &mut [[f64; FREQUENCY_IDX]; 2],
++        histogram: &mut ArmHistogram,
+         rng: &mut impl RngExt,
+         mu_t: f64,
+     ) -> Option<&mut Self> {
+         let mut path = self.get_mean_free_path(rng, mu_t);
+         loop {
++            if self.steps >= MAX_STEPS {
++                return None;
++            }
++            self.steps += 1;
+             if Cuboid::path_end_is_in_container(&self.start_location, &path) {
+                 self.start_location = self.start_location + path;
+-                return Some(self);
+-            } else {
+-                Cuboid::caculate_intersection(&mut self.start_location, &mut path);
+-                let normal = Cuboid::get_normal(self.start_location);
+-                let incoming_direction = self.direction.normalize();
+-                let theta_i_cos = incoming_direction.dot(normal).abs().clamp(0.0, 1.0);
+-                self.start_location = self.start_location + normal * (RADIUS_NM * 1e-9);
+-
+-                if Cuboid::is_reflection(rng, theta_i_cos) {
+-                    path = path - normal * 2.0 * (path.dot(normal));
+-                    self.direction =
+-                        incoming_direction - normal * 2.0 * incoming_direction.dot(normal);
+-
+-                    let n = self.last_plane_normal_v;
+-                    self.last_plane_normal_v =
+-                        (n - self.direction * n.dot(self.direction)).normalize();
+-                } else {
+-                    let path_2 = Cuboid::get_refraction_vec(incoming_direction, normal);
+-                    Cuboid::log(theta_log, path_2, self);
++                if self.start_location[2].abs() >= KILL_HEIGHT_NM {
+                     return None;
+                 }
++                return Some(self);
++            }
++
++            Cuboid::caculate_intersection(&mut self.start_location, &mut path);
++            let normal = Cuboid::get_normal(self.start_location);
++            let incoming_direction = self.direction.normalize();
++
++            if self.wall_event(rng, normal) {
++                let (exit_point, air_direction) =
++                    exit_through_wall(self.start_location, incoming_direction, normal * -1.0);
++                log_arm(histogram, exit_point, air_direction, self);
++                return None;
++            }
++
++            self.start_location = self.start_location + normal * (RADIUS_NM * 1e-9);
++            path = path - normal * 2.0 * (path.dot(normal));
++
++            if self.start_location[2].abs() >= KILL_HEIGHT_NM {
++                return None;
++            }
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use crate::photon::boundary::slab_ts_tp;
++    use crate::simulat_const::PHOTON;
++    use rand::SeedableRng;
++    use rand::rngs::StdRng;
++    use vector::{Vec3, Vec4};
++
++    fn close(a: f64, b: f64) -> bool {
++        (a - b).abs() < 1e-12
++    }
++
++    #[test]
++    fn initial_photon_is_vertically_polarized() {
++        // 參考平面法向量換成 y（水平）→ 平行軸 = y × x = −z（鉛直）→ 垂直偏振應為 Q = +1
++        let mut p = PHOTON;
++        p.rotate_reference_to(Vec3::new(0.0, 1.0, 0.0));
++        let s = p.stokes_vector;
++        assert!(close(s[1], 1.0) && close(s[2], 0.0));
++    }
++
++    #[test]
++    fn rotation_by_45_degrees_moves_q_into_u() {
++        let mut p = PHOTON; // Q = −1
++        let r = std::f64::consts::FRAC_1_SQRT_2;
++        p.rotate_reference_to(Vec3::new(0.0, -r, r));
++        let s = p.stokes_vector;
++        assert!(close(s[1], 0.0) && close(s[2].abs(), 1.0));
++    }
++
++    /// 垂直偏振的光斜射側壁（入射面為水平面）→ 對管壁是 s 偏振，穿透機率應為 Ts
++    #[test]
++    fn vertical_light_on_side_wall_is_s_polarized() {
++        let ang = 40.0_f64.to_radians();
++        let (ts, tp) = slab_ts_tp(ang.cos());
++        let inward = Vec3::new(0.0, -1.0, 0.0); // 打到 y = +R 的側壁
++        let mut rng = StdRng::seed_from_u64(1);
++        let n = 200_000;
++        let mut out = 0;
++        let mut q_after_reflection = Vec::new();
++        for _ in 0..n {
++            let mut p = PHOTON;
++            p.direction = Vec3::new(ang.sin(), ang.cos(), 0.0);
++            p.last_plane_normal_v = Vec3::new(0.0, 0.0, 1.0);
++            p.stokes_vector = Vec4::new(1.0, -1.0, 0.0, 0.0);
++            if p.wall_event(&mut rng, inward) {
++                out += 1;
++            } else {
++                q_after_reflection.push(p.stokes_vector[1]);
++            }
++        }
++        let frac = out as f64 / n as f64;
++        let sigma = (ts * (1.0 - ts) / n as f64).sqrt();
++        assert!((frac - ts).abs() < 5.0 * sigma, "穿透 {frac} vs Ts {ts}（Tp {tp}）");
++        // 純 s 偏振反射後仍是純 s 偏振（在入射面座標 Q = −1）
++        assert!(q_after_reflection.iter().all(|&q| close(q, -1.0)));
++    }
++
++    /// 非偏振光斜射管壁反射後，偏振偏向 s（Q = (Rp−Rs)/(Rp+Rs) < 0）
++    #[test]
++    fn unpolarized_reflection_becomes_s_rich() {
++        let ang = 40.0_f64.to_radians();
++        let (ts, tp) = slab_ts_tp(ang.cos());
++        let (rs, rp) = (1.0 - ts, 1.0 - tp);
++        let mut rng = StdRng::seed_from_u64(2);
++        loop {
++            let mut p = PHOTON;
++            p.direction = Vec3::new(ang.sin(), ang.cos(), 0.0);
++            p.stokes_vector = Vec4::new(1.0, 0.0, 0.0, 0.0);
++            if !p.wall_event(&mut rng, Vec3::new(0.0, -1.0, 0.0)) {
++                assert!(close(p.stokes_vector[1], (rp - rs) / (rp + rs)));
++                assert!(close(p.direction[1], -ang.cos()));
++                break;
+             }
+         }
+     }
+diff --git a/simulation/src/simulat_const.rs b/simulation/src/simulat_const.rs
+index 4f64ec0..36184f1 100644
+--- a/simulation/src/simulat_const.rs
++++ b/simulation/src/simulat_const.rs
+@@ -1,42 +1,52 @@
+-use crate::{mie, photon};
+-use num_complex::Complex;
++use crate::{mie::polydisperse::Sample, photon};
+ use vector::{Vec3, Vec4};
+ 
+ // ===== 模擬可修改填參數 ===============================
+-pub(crate) const POLYETHYLENE: mie::Particle = mie::Particle {
+-    m: Complex::new(1.587, 0.0),
+-    diameter_nm: 2000.0,
+-    molarity_mol_nm3: 1.6605e-40, // mol/nm^3
+-};
++// 樣品：聚苯乙烯微球（PS，632.8 nm 折射率 1.585），粒徑高斯分布（CV 依廠商規格）
++// 用 --size 0.492 或 --size 2.16 選
++pub(crate) const SAMPLES: [Sample; 2] = [
++    Sample { name: "0.492", d0_nm: 492.0, cv: 0.021, n_particle: 1.585 },
++    Sample { name: "2.16", d0_nm: 2160.0, cv: 0.031, n_particle: 1.585 },
++];
+ 
++// 入射：垂直偏振（電場沿 z）。參考平面法向量 last_plane_normal_v = z，平行軸 = z × x = y（水平），
++// Q = I_水平 − I_垂直，所以垂直偏振 = (1, −1, 0, 0)
+ pub(crate) const PHOTON: photon::Photon = photon::Photon {
+-    stokes_vector: Vec4::new(1.0, 0.0, 0.0, 0.0),
++    stokes_vector: Vec4::new(1.0, -1.0, 0.0, 0.0),
+     direction: Vec3::new(1.0, 0.0, 0.0),
+     start_location: Vec3::new(0.0, 0.0, 0.0),
+     last_plane_normal_v: Vec3::new(0.0, 0.0, 1.0),
+     w: 1.0,
+     scattered: false,
++    steps: 0,
+ };
+ 
+-pub(crate) const RADIUS_NM: f64 = 5e6;
+-pub(crate) const N_MEDIUM: f64 = 1.332;
+-pub(crate) const N_BOUNDARY: f64 = 1.45;
++// 座標：光束沿 +x，水平面為 x–y，鉛直為 z（與 10/24 實驗裝置對應）
++pub(crate) const RADIUS_NM: f64 = 5e6; // 樣品管內半寬 5 mm（內寬 10 mm）
++pub(crate) const N_MEDIUM: f64 = 1.332; // 水
++pub(crate) const N_WALL: f64 = 1.489; // 管壁 PMMA
++pub(crate) const N_AIR: f64 = 1.0;
++pub(crate) const WALL_THICK_NM: f64 = 1.25e6; // 管壁厚 1.25 mm
+ pub(crate) const WAVELENGH_NM: f64 = 632.8;
+ 
++pub(crate) const BEAM_RADIUS_NM: f64 = 0.5e6; // 光束半徑 0.5 mm，從入射壁內側進入
++pub(crate) const ARM_RADIUS_NM: f64 = 110e6; // 轉臂半徑 110 mm
++pub(crate) const SENSOR_HALF_HEIGHT_NM: f64 = 4e6; // 感測器收光高度 ±4 mm
++pub(crate) const ACCEPT_COS: f64 = 0.964_763_821_237_732_2; // 收光半角 atan(3/11)=15.3° 的 cos = 11/√130
++pub(crate) const KILL_HEIGHT_NM: f64 = 150e6; // 鉛直方向跑出 ±150 mm 就不追
++pub(crate) const MAX_STEPS: u32 = 3000; // 每顆光子最多 3000 次事件（散射或碰壁）
++pub(crate) const ARM_BIN_COUNT: usize = 181; // 臂角 0–180°，1° 一格（四捨五入）
++
+ pub(crate) const LIMIT_W_LINE: f64 = 1e-3;
+-pub(crate) const M: f64 = 6.0;
++pub(crate) const M: f64 = 10.0; // 輪盤：存活機率 1/M = 0.1，存活者權重 ×10（同報告流程圖）
+ 
+-pub(crate) const PHOTON_CONST: usize = 5000000000000;
+-pub(crate) const FREQUENCY: i64 = 180 * 5;
++pub(crate) const PHOTON_CONST: usize = 30_000_000; // 預設光子數（可用 --photons 改）
++pub(crate) const FREQUENCY: i64 = 180 * 20; // 散射角表 0.05° 一格（2.16 µm 前向峰較尖）
+ pub(crate) const CUT: usize = 100000;
+ pub(crate) const WORKER_COUNT: usize = 15;
+ 
+ pub(crate) const AVOGADRO: f64 = 6.02214076e23;
+ // ===== 加速計算用參數，由推倒來不可改 ===================
+-pub(crate) const THETA_C_SIN: f64 = N_BOUNDARY / N_MEDIUM;
+-pub(crate) const THETA_C_SIN_REC: f64 = THETA_C_SIN.recip();
+-pub(crate) const THETA_C_SIN_2: f64 = THETA_C_SIN * THETA_C_SIN;
+-pub(crate) const THETA_C_SIN_2_REC: f64 = THETA_C_SIN_2.recip();
+ pub(crate) const FREQUENCY_IDX: usize = FREQUENCY as usize;
+ 
+ // ===== 編譯期參數特性確保 =============================
