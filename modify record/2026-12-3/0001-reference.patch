@@ -1,0 +1,99 @@
+From 5af530d8fdded082225b082e1fea5426209f96ab Mon Sep 17 00:00:00 2001
+From: haotingjet-cpu <haotingjet@gmail.com>
+Date: Fri, 27 Nov 2026 10:41:04 +0800
+Subject: [PATCH] =?UTF-8?q?=E5=B0=87=20reference=20=E6=A0=BC=E5=BC=8F?=
+ =?UTF-8?q?=E6=94=B9=E5=9B=9E=E8=A6=81=E6=B1=82=E6=A0=BC=E5=BC=8F?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ build.sh                     |  0
+ pack.sh                      |  0
+ pages/method/calibration.tex | 16 ++++++++--------
+ references.bib               | 14 +++++++-------
+ report.pdf                   |  3 ---
+ 5 files changed, 15 insertions(+), 18 deletions(-)
+ mode change 100755 => 100644 build.sh
+ mode change 100755 => 100644 pack.sh
+ delete mode 100644 report.pdf
+
+diff --git a/build.sh b/build.sh
+old mode 100755
+new mode 100644
+diff --git a/pack.sh b/pack.sh
+old mode 100755
+new mode 100644
+diff --git a/pages/method/calibration.tex b/pages/method/calibration.tex
+index 4d6e5e3..eac9747 100644
+--- a/pages/method/calibration.tex
++++ b/pages/method/calibration.tex
+@@ -1,9 +1,9 @@
+-由於米式散射的散射結果受偏振的影響較大，因此有必要先校準使用雷射槍的偏振角度。
+-
+-\subsection*{(一) 實驗方法}
+-\begin{itemize}
+-    \item[1.] 計算水的布魯斯特角
+-    \item[2.] 使用支架固定雷射筆射向水面，並使入射角為布魯斯特角
+-    \item[3.] 旋轉偏振片，使反射光無法透過偏振片，並記錄偏振片偏振角度
+-    \item[4.] 讓雷射槍雷射射向偏振片，旋轉偏振片直到無光透出，即可測得雷射槍偏振角
++由於米式散射的散射結果受偏振的影響較大，因此有必要先校準使用雷射槍的偏振角度。
++
++\subsection*{(一) 實驗方法}
++\begin{itemize}
++    \item[1.] 計算水的布魯斯特角
++    \item[2.] 使用支架固定雷射筆射向水面，並使入射角為布魯斯特角
++    \item[3.] 旋轉偏振片，使反射光無法透過偏振片，並記錄偏振片偏振角度
++    \item[4.] 讓雷射槍雷射射向偏振片，旋轉偏振片直到無光透出，即可測得雷射槍偏振角
+ \end{itemize}
+\ No newline at end of file
+diff --git a/references.bib b/references.bib
+index 26c5fe6..badccaa 100644
+--- a/references.bib
++++ b/references.bib
+@@ -63,13 +63,13 @@
+ }
+ 
+ @article{https://doi.org/10.1002/andp.18521620505,
+-author = {Beer, August},
+-title = {{Bestimmung der Absorption des rothen Lichts in farbigen Flüssigkeiten}},
+-journal = {Annalen {der} Physik},
++author = {Beer},
++title = {Bestimmung der Absorption des rothen Lichts in farbigen Flüssigkeiten},
++journal = {Annalen der Physik},
+ volume = {162},
+ number = {5},
+ pages = {78-88},
+-doi = {10.1002/andp.18521620505},
++doi = {https://doi.org/10.1002/andp.18521620505},
+ url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.18521620505},
+ eprint = {https://onlinelibrary.wiley.com/doi/pdf/10.1002/andp.18521620505},
+ year = {1852}
+@@ -87,12 +87,12 @@ year = {1852}
+ 
+ @article{https://doi.org/10.1002/andp.19083300302,
+ author = {Mie, Gustav},
+-title = {{Beiträge zur Optik trüber Medien, speziell kolloidaler Metallösungen}},
+-journal = {Annalen {der} Physik},
++title = {Beiträge zur Optik trüber Medien, speziell kolloidaler Metallösungen},
++journal = {Annalen der Physik},
+ volume = {330},
+ number = {3},
+ pages = {377-445},
+-doi = {10.1002/andp.19083300302},
++doi = {https://doi.org/10.1002/andp.19083300302},
+ url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/andp.19083300302},
+ eprint = {https://onlinelibrary.wiley.com/doi/pdf/10.1002/andp.19083300302},
+ year = {1908}
+diff --git a/report.pdf b/report.pdf
+deleted file mode 100644
+index df6c015..0000000
+--- a/report.pdf
++++ /dev/null
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:aae2b853cf29e166f9b2d2487e0743782402ce2e4a3eaa914d3100ac082815d0
+-size 72284587
+-- 
+2.56.1.windows.1
+
