@@ -51,3 +51,62 @@
   * 中、日文文獻依筆劃多寡排列。
   * 西文文獻依英文字母順序排列。
   * 若中西文並列，則先列出中日文文獻，後列出西文文獻。
+
+## 6. 專案結構
+```
+.
+├──  modify record
+│   ├── 2026-11-26
+│   └── 2026-12-3
+├── AGENTS.md
+├── Assets
+├── _minted-report
+├── build
+│   ├── report.aux
+│   ├── report.bbl
+│   ├── report.bcf
+│   ├── report.blg
+│   ├── report.fdb_latexmk
+│   ├── report.fls
+│   ├── report.log
+│   ├── report.out
+│   ├── report.pdf
+│   ├── report.pyg
+│   ├── report.run.xml
+│   └── report.synctex.gz
+├── build.sh
+├── docs
+├── fonts
+├── image
+├── pack.sh
+├── pages
+│   ├── abstract.tex
+│   ├── appendix
+│   │   ├── mie_scatter.tex
+│   │   ├── mie_scatter_ai.tex
+│   │   └── muller.tex
+│   ├── appendix.tex
+│   ├── conclusion_ai.tex
+│   ├── discussion_ai.tex
+│   ├── equipments.tex
+│   ├── method
+│   │   ├── calibration.tex
+│   │   ├── mie_measure.tex
+│   │   └── monte_carlo.tex
+│   ├── preface.tex
+│   ├── references_ai.tex
+│   ├── results_ai.tex
+│   ├── theory
+│   │   └── free_path.tex
+│   ├── theory.tex
+│   └── title_page.tex
+├── references.bib
+├── report.tex
+├── tmp
+├── todo.md
+├── 周進度.md
+└── 沐臻修改
+    ├── README.md
+    ├── mie_simulation_對齊實驗_20261207.patch
+    └── science-report_程式驗證與AI聲明_20261207.patch
+```
