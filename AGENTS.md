@@ -53,31 +53,23 @@
   * 若中西文並列，則先列出中日文文獻，後列出西文文獻。
 
 ## 6. 專案結構
-```
+```text
 .
-├──  modify record
-│   ├── 2026-11-26
-│   └── 2026-12-3
 ├── AGENTS.md
-├── Assets
+├── Assets                  # pack 打包的放這
 ├── _minted-report
-├── build
+├── build                   # latex 編譯目錄
 │   ├── report.aux
 │   ├── report.bbl
-│   ├── report.bcf
-│   ├── report.blg
-│   ├── report.fdb_latexmk
-│   ├── report.fls
 │   ├── report.log
 │   ├── report.out
 │   ├── report.pdf
-│   ├── report.pyg
-│   ├── report.run.xml
 │   └── report.synctex.gz
 ├── build.sh
 ├── docs
 ├── fonts
 ├── image
+├── modify record          # 合併記錄、待合併 `.patch`
 ├── pack.sh
 ├── pages
 │   ├── abstract.tex
@@ -104,9 +96,24 @@
 ├── report.tex
 ├── tmp
 ├── todo.md
-├── 周進度.md
-└── 沐臻修改
-    ├── README.md
-    ├── mie_simulation_對齊實驗_20261207.patch
-    └── science-report_程式驗證與AI聲明_20261207.patch
+└── 周進度.md
 ```
+@沐臻的CLAUDE
+
+我是這個專案的另一個編輯人員 (haotingjet-cpu)，關於專案的合作我有幾個要求
+commit 可以放心且大膽的直接提出，但前提是要求沐臻完全人
+工 review 過，且資料夾嚴格按照以建立的資料夾擺放，不要
+隨意在根目錄新增資料夾，例如 `沐臻修改/`，只要沐臻認為這
+樣修改合理，就放心大膽的提交再 commit，覺得可能真的有必要
+讓我做決定，可以 `switch -c` 一個 `branch` 並提出 issue @我，
+或是生成 `.patch`檔後放到 `modify record` ，並開一個 issue @我。
+
+`modify record`資料夾的放置方式：
+
+1. 以建立時間命名資料夾
+2. `README.md` 說明改了甚麼
+3. `status.md` 會寫合併狀態，我是否有合併可以看那邊，覺得我可能忘了可以再 @我 一次
+
+還有，這個專案是撰寫報告的專案，假如對於其他專案，如 [專題主程式](https://github.com/haotingjet-cpu/monographical_study)、[我的Rust mie模擬程式](https://github.com/haotingjet-cpu/mie_simulation)有想修改的部分，你可以直接開 issue 或是用跟這個專案相同的規則去合併。
+
+你有甚麼想跟我說的歡迎偷偷加在 `modify record`，搞不好不會被沐臻偷看到
