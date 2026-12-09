@@ -1,0 +1,68 @@
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+\usepackage{luatexja}
+\usepackage{luatexja-fontspec}
+\setmainjfont[AutoFakeBold=2.5]{PMingLiU}
+
+\usetheme{PaloAlto}
+\usecolortheme{whale}
+\beamertemplatenavigationsymbolsempty
+
+\title[簡短標題]{使用 LuaLaTeX 與 Beamer 製作專業簡報}
+\subtitle{高效排版與數學公式展示}
+\author{演講者姓名}
+\institute{所屬單位 / 實驗室}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage%
+\end{frame}
+
+\end{document}
+
+\begin{frame}{大綱}
+    \tableofcontents
+\end{frame}
+
+\section{基本排版與區塊}
+
+\begin{frame}{條列式與重點區塊}
+    Beamer 適合結構化的技術與學術報告：
+    \begin{itemize}
+        \item 第一點：原生支援系統字型，無需轉檔。
+        \item 第二點：無縫整合 \LaTeX{} 數學環境，如 $E = mc^2$。
+    \end{itemize}
+
+    \begin{block}{一般提示區塊 (Block)}
+        用於強調定理、定義或核心概念。
+    \end{block}
+
+    \begin{alertblock}{警告區塊 (Alert Block)}
+        用於提醒潛在錯誤或關鍵限制條件。
+    \end{alertblock}
+\end{frame}
+
+\section{雙欄排版與動畫}
+
+\begin{frame}{雙欄佈局與逐項顯示}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{左側欄位}
+            \begin{enumerate}
+                \item<1-> 第一步：建立架構（第 1 步出現）
+                \item<2-> 第二步：填入數據（第 2 步出現）
+                \item<3-> 第三步：編譯輸出（第 3 步出現）
+            \end{enumerate}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \textbf{右側欄位}
+            \only<2->{
+                當點擊到第二步時，此段文字或圖片才會顯示。
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
