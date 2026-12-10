@@ -48,7 +48,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 \end{align}
 穆勒矩陣為瓊斯矩陣\parencite{jones1941NewCalculus}經過克羅內克積後的結果\parencite{azzam1977Ellipsometry}
 \begin{align}
-    \mathbf{M} &= \mathbf{A} \left(\mathbf{J}\otimes\mathbf{J}^*\right) \mathbf{A}^{-1}\\
+    \mathbf{F} &= \mathbf{A} \left(\mathbf{J}\otimes\mathbf{J}^*\right) \mathbf{A}^{-1}\\
                &=\begin{bmatrix} F_{11}(\theta) & F_{12}(\theta) & 0 & 0 \\ F_{12}(\theta) & F_{11}(\theta) & 0 & 0 \\ 0 & 0 & F_{33}(\theta) & F_{34}(\theta) \\ 0 & 0 & -F_{34}(\theta) & F_{33}(\theta) \end{bmatrix}
 \end{align}
 其中$F_{11}=\frac{1}{2}(|S_1|^2+|S_2|^2),\ F_{12}=\frac{1}{2}(|S_2|^2-|S_1|^2),\ F_{33}=\frac{1}{2}(S_1S_2^* + S_1^*S_2),\ F_{34}=\frac{i}{2}(S_1S_2^* - S_1^*S_2)$
@@ -56,7 +56,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 \subsubsection*{光子散射後的斯托克向量}
 如圖\ref{fig:crack}所示，$E_1$是$S_1$存在的平面而$E_2$是$S_1,\ S_2$的散射面，因穆勒矩陣定義在散射面上，所以必然有旋轉矩陣$R(\psi)$的存在，因此光子帶斯托克向量經過粒子散射後的結果為\parencite{ramellaRoman2005ThreeMC}：
 \begin{equation}
-    S_2(\theta)=M(\theta)R(\psi)S_1 \label{eq:monte_}
+    S_2(\theta)=F(\theta)R(\psi)S_1 \label{eq:monte_}
 \end{equation}
 其中，$R(\psi)$為旋轉矩陣
 \begin{equation}

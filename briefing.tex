@@ -209,31 +209,136 @@
 \subsubsection{校準雷射槍偏振狀態}
 
 \begin{frame}{校準雷射槍偏振狀態}
-    
+    \begin{columns}[T]
+        \begin{column}{0.60\textwidth}
+            \small
+            \begin{enumerate}
+                \item 求出水與空氣的折射率求布魯斯特角$(\theta_B)$，讓雷射以相對水面約 $90^\circ-\theta_B$ 入射。
+                \item 將待校準偏振片置於反射光路，旋轉至光線消光；此時偏振片透光軸平行入射面，完成校準。
+                \item 將偏振片移至雷射前，再旋轉至消光；雷射偏振方向與偏振片透光軸垂直。
+            \end{enumerate}
+            \begin{block}{校準結果}
+                雷射為垂直線偏振，依本研究定義，入射斯托克斯向量為
+                $\mathbf{S}={[I,\,1,\,0,\,0]}^T$。
+            \end{block}
+        \end{column}
+        \begin{column}{0.35\textwidth}
+            \centering
+            \includegraphics[width=0.8\textwidth]{image/角度測量 器材擺設.jpg}
+
+            \includegraphics[width=0.8\textwidth]{image/角度測量 實驗照.jpg}
+
+            \vspace{0.3em}
+            {\scriptsize 布魯斯特角偏振校準的架設與實驗照片}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsubsection{配置待測溶液}
 
 \begin{frame}{配置待測溶液}
-    
+    \small
+    兩種聚苯乙烯微球母液的質量濃度皆為 $25\,\mathrm{mg/mL}$。
+    每管樣品總體積為 $4{,}000\,\mu\mathrm{L}$，以微量吸管取母液並加入去離子水，
+    配製六種目標光學厚度；另以純水作為空白。
+
+    \vspace{0.6em}
+    \centering
+    \begin{tabular}{c|rrrrrr}
+        \hline
+        目標光學厚度 $\tau$ & 0.5 & 1 & 2 & 4 & 6 & 8 \\
+        \hline
+        $0.492\,\mu\mathrm{m}$ 母液（$\mu\mathrm{L}$） & 3.9 & 7.9 & 15.7 & 31.5 & 47.2 & 63.0 \\
+        $2.16\,\mu\mathrm{m}$ 母液（$\mu\mathrm{L}$） & 4.1 & 8.1 & 16.2 & 32.5 & 48.7 & 65.0 \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.8em}
+    \begin{block}{配製原則}
+        先量取表列母液體積，再以去離子水補至 $4{,}000\,\mu\mathrm{L}$；
+        每種粒徑各配製 $\tau=0.5,\,1,\,2,\,4,\,6,\,8$ 六種樣品。
+    \end{block}
 \end{frame}
 
 \subsubsection{架設測量裝置}
 
 \begin{frame}{架設測量裝置}
+    \begin{columns}[T]
+        \begin{column}{0.57\textwidth}
+            \centering
+            \includegraphics[width=0.48\linewidth]{image/structure.jpg}
+            \includegraphics[width=0.48\linewidth]{image/structure_image.jpg}
 
+            \vspace{0.3em}
+            {\scriptsize 多角度散射量測裝置實照與示意圖}
+        \end{column}
+        \begin{column}{0.40\textwidth}
+            \small
+            \begin{itemize}
+                \item 氦氖雷射照射比色槽中的微球懸浮液。
+                \item EV3 馬達帶動旋轉臂，TSL2591 感測器沿散射角方向量測光強。
+                \item Arduino 讀取感測器，經序列埠傳送量測資料。
+                \item 以暗室遮蔽環境光，並將樣品槽固定於標記位置。
+            \end{itemize}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsubsection{進行測量}
 
 \begin{frame}{進行測量}
-    
+    \begin{columns}[T]
+        \begin{column}{0.40\textwidth}
+            \centering
+            \includegraphics[height=0.58\textheight,keepaspectratio]{image/暗室.jpg}
+
+            \vspace{0.2em}
+            {\scriptsize 暗室中的量測裝置}
+        \end{column}
+        \begin{column}{0.57\textwidth}
+            \small
+            \begin{enumerate}
+                \item 將樣品比色槽放在固定位置，調整旋轉臂，使直射光照到感測器，並將此位置設為 $0^\circ$。
+                \item 關閉雷射量測背景與暗讀值；暗室環境亮度低於 $0.001\,\mathrm{lux}$。
+                \item 開啟雷射，旋轉臂由 $0^\circ$ 至 $140^\circ$，每次轉動 $1^\circ$，停留約 $2$ 秒。
+                \item 每個樣品量測兩輪（每輪量至 $140^\circ$ 後返回原位），約需 $12$ 分鐘；比對返回時的讀值，確認旋轉臂回到原位。
+            \end{enumerate}
+            \begin{block}{量測設定}
+                每角度實測步進週期約 $2.45$ 秒；比色槽略向前傾，避免反射光直接返回雷射。
+            \end{block}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsubsection{數據處理}
 
 \begin{frame}{數據處理}
-    
+    \small
+    \begin{columns}[T]
+        \begin{column}{0.60\textwidth}
+            \textbf{讀值整理}
+            \begin{enumerate}
+                \item 以 Rust 監測 Arduino 序列埠並存成 CSV。
+                \item 排除不完整、飽和、增益切換後第一筆及偏離中位數超過 $4$ 倍穩健標準差的讀值。
+                \item 依曝光時間與步進週期切分角度格；只保留旋轉臂靜止期間的完整曝光，每格取中位數並校正角度零點。
+                \item 將 HIGH 增益讀值乘以 $7.48$ 換算為 MAX 等效讀值；$30^\circ$、$125^\circ$ 讀值皆為 MAX。
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.35\textwidth}
+            \textbf{空白扣除與指標}
+            \[
+                I_{\mathrm{net}}(\theta)
+                =I_{\mathrm{sample}}(\theta)-I_{\mathrm{blank}}(\theta)
+            \]\[
+                C=\frac{I_{\mathrm{net}}(30^\circ)}
+                {I_{\mathrm{net}}(125^\circ)}
+            \]
+            每輪分別計算 $C$，再取兩輪平均。合成不確定度由兩輪差異、空白選擇及角度零點 $\pm0.5^\circ$ 的影響平方和開根號求得。
+        \end{column}
+    \end{columns}
+
+    \vspace{0.4em}
+    {\scriptsize 不確定度尚未包含裝置反光等系統誤差。}
 \end{frame}
 
 \end{document}
