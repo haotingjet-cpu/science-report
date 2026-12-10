@@ -17,3 +17,5 @@ _minted-report
 modify record
 image/tmp
 fonts
+build/*
+docs/*

@@ -378,53 +378,75 @@
 \begin{frame}{模擬重現趨勢，但前向角度仍有差異}
     \small
     將實驗與模擬的角度分布各自除以 $I(125^\circ)$，比較分布形狀：
-
-    \vspace{0.2em}
-    \centering
-    \includegraphics[width=0.94\textwidth,height=0.55\textheight,keepaspectratio]{image/result_shape.jpg}
-
-    \begin{itemize}
-        \item $\tau\geq4$ 時，約 $90^\circ$ 至 $95^\circ$ 以上的形狀比大致落在 $1\pm0.1$；差異主要集中於前向角。
-        \item 12 組條件的實驗 $C$ 均高於模擬，約高 $13\%$ 至 $43\%$。
-    \end{itemize}
+    \begin{columns}[T]
+        \begin{column}{0.58\textwidth}
+            \vspace{0.2em}
+            \centering
+            \includegraphics[width=\textwidth,keepaspectratio]{image/result_shape.jpg}
+        \end{column}
+        \begin{column}{0.40\textwidth}
+            \begin{itemize}
+                \item $\tau\geq4$ 時，約 $90^\circ$ 至 $95^\circ$ 以上的形狀比大致落在 $1\pm0.1$；差異主要集中於前向角。
+                \item 12 組條件的實驗 $C$ 均高於模擬，約高 $13\%$ 至 $43\%$。
+            \end{itemize}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \subsection{結果討論}
 
 \begin{frame}{多重散射使前向峰逐漸消退}
-    \begin{columns}[T]
-        \begin{column}{0.48\textwidth}
-            \small
-            \begin{block}{$C$ 為何隨 $\tau$ 下降？}
-                $\tau$ 小時，多數光子只散射一次，前向的 $30^\circ$ 強度遠高於 $125^\circ$，因此 $C$ 大。
-                $\tau$ 增加後，多次散射逐漸削弱光子的原有前進方向，前向峰被壓平，$C$ 隨之下降。
+    \small
+    光學厚度增加，代表光子在樣品中經歷更多次散射：
+
+    \vspace{1.2em}
+    \begin{columns}[c]
+        \begin{column}{0.28\textwidth}
+            \begin{block}{低 $\tau$}
+                單次散射為主\\[0.4em]
+                $I(30^\circ)\gg I(125^\circ)$
             \end{block}
-            $2.16\,\mu\mathrm{m}$ 微球的異向性參數 $g=0.907$，高於
-            $0.492\,\mu\mathrm{m}$ 微球的 $g=0.818$；較大的 $g$ 對應較強的前向散射，
-            因而其 $C$ 下降較慢。
         \end{column}
-        \begin{column}{0.49\textwidth}
+        \begin{column}{0.04\textwidth}
             \centering
-            \small
-            $\ln C$ 對 $\tau$ 的線性擬合斜率
-
-            \vspace{0.3em}
-            \begin{tabular}{c|cc}
-                \hline
-                粒徑 ($\mu\mathrm{m}$) & 實驗斜率 & 模擬斜率 \\
-                \hline
-                0.492 & $-0.254\pm0.019$ & $-0.275\pm0.024$ \\
-                2.16 & $-0.224\pm0.007$ & $-0.236\pm0.015$ \\
-                \hline
-            \end{tabular}
-
-            \vspace{0.6em}
-            \begin{alertblock}{解讀}
-                大粒徑的下降速率約慢 $13\%$ 至 $16\%$；粒徑差異不能只由 $g$ 解釋，
-                散射相位函數的其他角度特徵也有影響。
-            \end{alertblock}
+            \Large $\longrightarrow$
+        \end{column}
+        \begin{column}{0.28\textwidth}
+            \begin{block}{多重散射}
+                前進方向逐漸失去\\[0.4em]
+                前向峰降低
+            \end{block}
+        \end{column}
+        \begin{column}{0.04\textwidth}
+            \centering
+            \Large $\longrightarrow$
+        \end{column}
+        \begin{column}{0.28\textwidth}
+            \begin{block}{角度分布趨平}
+                前後向強度差縮小\\[0.4em]
+                $C$ 下降
+            \end{block}
         \end{column}
     \end{columns}
+\end{frame}
+
+\begin{frame}{粒徑影響 $C$ 的下降速率}
+    \centering
+    \small
+    \begin{tabular}{c|c|c|c}
+        \hline
+        粒徑 ($\mu\mathrm{m}$) & $g$ & 實驗斜率 & 模擬斜率 \\
+        \hline
+        0.492 & 0.818 & $-0.254\pm0.019$ & $-0.275\pm0.024$ \\
+        2.16 & 0.907 & $-0.224\pm0.007$ & $-0.236\pm0.015$ \\
+        \hline
+    \end{tabular}
+
+    \vspace{1em}
+    \begin{block}{重點}
+        大粒徑的 $C$ 下降較慢，與較高的 $g$ 一致；
+        下降速率差約 $13\%$ 至 $16\%$，仍受完整散射角度分布影響。
+    \end{block}
 \end{frame}
 
 \begin{frame}{實驗值高於模擬：可能來源與限制}
@@ -452,29 +474,28 @@
     \end{columns}
 \end{frame}
 
-\subsection{結論與後續工作}
+\section{結論}
+
+\begin{frame}{結論}
+    \begin{itemize}
+        \item 建立低成本多角度散射量測系統，同一樣品兩輪量測的 $C$ 差異多在 $4\%$ 以內。
+        \item 在 $\tau=0.5$ 至 $8$ 間，$C$ 隨 $\tau$ 增加而下降；相同 $\tau$ 下，較大微球的 $C$ 較高。
+        \item 兩角強度比保有粒徑資訊，但實驗與模擬仍有差異，且單一 $C$ 不足以同時辨識粒徑與濃度。
+    \end{itemize}
+\end{frame}
+
+\section{結論與後續工作}
 
 \begin{frame}{研究結論與後續工作}
-    \begin{columns}[T]
-        \begin{column}{0.49\textwidth}
-            \begin{block}{研究結論}
-                \begin{itemize}
-                    \item 建立低成本多角度散射量測系統，同一樣品兩輪量測的 $C$ 差異多在 $4\%$ 以內。
-                    \item 在 $\tau=0.5$ 至 $8$ 間，$C$ 隨 $\tau$ 增加而下降；相同 $\tau$ 下，較大微球的 $C$ 較高。
-                    \item 兩角強度比保有粒徑資訊，但實驗與模擬仍有差異，且單一 $C$ 不足以同時辨識粒徑與濃度。
-                \end{itemize}
-            \end{block}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \begin{block}{後續工作}
-                \begin{itemize}
-                    \item 多管重複配製與量測，檢驗配製誤差及樣品放置時間的影響。
-                    \item 遮黑裝置零件，並量測實際樣品濃度與比色槽壁反射，釐清實驗與模擬差異。
-                    \item 結合多組角度比或單角度強度，評估同時估算粒徑與濃度的可行性。
-                \end{itemize}
-            \end{block}
-        \end{column}
-    \end{columns}
+
+\begin{block}{後續工作}
+    \begin{itemize}
+        \item 多管重複配製與量測，檢驗配製誤差及樣品放置時間的影響。
+        \item 遮黑裝置零件，並量測實際樣品濃度與比色槽壁反射，釐清實驗與模擬差異。
+        \item 結合多組角度比或單角度強度，評估同時估算粒徑與濃度的可行性。
+    \end{itemize}
+\end{block}
+
 \end{frame}
 
 \end{document}

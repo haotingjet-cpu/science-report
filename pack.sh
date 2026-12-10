@@ -122,6 +122,8 @@ if [ "$count" -eq 0 ]; then
 fi
 
 # xargs 若分批呼叫 zip，zip 會把檔案追加到同一個壓縮檔
-xargs -0 zip -q "$out" -- < "$filtered"
+xargs -0 zip -9 -q "$out" -- < "$filtered"
 
 echo "已建立: $out（共 $count 個檔案）"
+
+unzip -v 科展.zip | awk '/^[[:space:]]*[0-9]/ && $NF != "files"' | sort -k3 -nr | head -n 15

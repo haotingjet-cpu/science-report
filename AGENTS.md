@@ -108,7 +108,7 @@
 └── 周進度.md
 ```
 
-# 給 ai 的說明
+# READ THIS
 ## 可用的 skill
 - [em-project-review](.agents/skills/em-project-review/SKILL.md)
   - REVIEW 這份報告用
