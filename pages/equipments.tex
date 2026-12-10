@@ -8,7 +8,7 @@
         \centering 名稱 & \centering 氦氖雷射 & \centering TSL2591 感光元件 & \centering Arduino Uno & 旋轉臂\tabularnewline \hline
         \centering 圖片 & 
         \centering \includegraphics[width=2.9cm, align=c]{image/雷射槍.jpg} & 
-        \centering \includegraphics[width=2.9cm, align=c]{image/tsl2591.jpg} & 
+        \centering \includegraphics[width=2.9cm, align=c]{image/tsl2591.jpg} &
         \centering \includegraphics[width=2.9cm, align=c]{image/Arduino.JPG} &
         \centering \includegraphics[width=2.9cm, align=c]{image/旋轉臂.jpg} \tabularnewline 
         \hline 
@@ -27,7 +27,7 @@
 \end{table}
 \subsubsection*{說明}
 \begin{itemize}
-    \item 氦氖雷射（He-Ne laser）：波長 $632.8\,\mathrm{nm}$、功率 $5\,\mathrm{mW}$，作為光源。
+    \item 氦氖雷射（He-Ne laser）：波長 $632.8\,\mathrm{nm}$，作為光源。
     \item TSL2591 數位光感測模組（Adafruit）：收光面積 $0.28\,\mathrm{mm}^2$，使用全光譜 CH0 與紅外線 CH1，並以 CH0 減 CH1 作為散射強度。
     \item Arduino Uno 微控制器：讀取感測器並將資料傳至電腦。
     \item 旋轉臂：以 LEGO Education MINDSTORMS EV3 零件組裝並由 EV3 馬達驅動，實測半徑 $110\,\mathrm{mm}$；感測器裝於臂端，每 $1^\circ$ 停留量測，臂角（arm angle）範圍為 $0^\circ$ 至 $140^\circ$。
