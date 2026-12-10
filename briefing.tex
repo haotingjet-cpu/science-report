@@ -138,31 +138,44 @@
 \end{frame}
 
 \begin{frame}{使用穆勒矩陣}
-    \[\mathbf{S}_{\text{散射後}}(\theta) = \mathbf{R}(\psi')\mathbf{M}(\theta)\mathbf{R}(\psi)\mathbf{S}_{\text{入射}}\]
-    \vspace{0.3em}
-    \textbf{參考面旋轉矩陣}（旋轉角 $\psi$）
-    \[
-        \mathbf{R}(\psi) =
-        \begin{pmatrix}
-            1 & 0 & 0 & 0 \\
-            0 & \cos 2\psi & \sin 2\psi & 0 \\
-            0 & -\sin 2\psi & \cos 2\psi & 0 \\
-            0 & 0 & 0 & 1
-        \end{pmatrix}
-    \]
-    \vspace{0.3em}
-    \begin{itemize}
-        \item $\mathbf{R}(\psi)$：把 $\mathbf{S}_{\text{入射}}$ 轉到\textbf{散射面}
-        \item $\mathbf{M}(\theta)$：在散射面內做米氏散射（只吃極角 $\theta$）
-        \item $\mathbf{R}(\psi')$：多次散射或接偵測器時，再轉回下一個參考面
-    \end{itemize}
-\end{frame}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \[\mathbf{S}_{\text{散射後}}(\theta) = \mathbf{M}(\theta)\mathbf{R}(\psi)\mathbf{S}_{\text{入射}}\]
+            \vspace{0.3em}
+            \textbf{參考面旋轉矩陣}（旋轉角 $\psi$）
+            \[
+                \mathbf{R}(\psi) =
+                {\small
+                \setlength{\arraycolsep}{3.5pt}
+                \renewcommand{\arraystretch}{0.85}
+                \begin{pmatrix}
+                    1 & 0 & 0 & 0 \\
+                    0 & \cos 2\psi & \sin 2\psi & 0 \\
+                    0 & -\sin 2\psi & \cos 2\psi & 0 \\
+                    0 & 0 & 0 & 1
+                \end{pmatrix}}
+            \]
 
+            \vspace{0.3em}
+            \begin{itemize}
+                \item $\mathbf{R}(\psi)$：把 $\mathbf{S}_{\text{入射}}$ 轉到\textbf{散射面}
+                \item $\mathbf{M}(\theta)$：在散射面內做米氏散射
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \includegraphics[width=\textwidth]{image/模擬示意圖.jpg}
+            
+        \end{column}
+    \end{columns}
+\end{frame}
 
 \section{研究方法}
 
-\begin{frame}{蒙地卡羅法}
-    蒙地卡羅法是使用程式作為理論的驗證。
+\subsection{蒙地卡羅模擬}
+
+\begin{frame}{蒙地卡羅模擬}
+    蒙地卡羅模擬是使用程式作為理論的驗證。
 
 \vspace{0.6em}
     首先，模擬光子射入方形比色管，先用\textbf{自由路徑分布}決定下次移動距離，
@@ -175,8 +188,52 @@
     扣除部分權重，如果權重低於某閥值則隨機定是否繼續模擬否則結束。
 
 \end{frame}
-\begin{frame}{蒙地卡羅法流程圖}
+\begin{frame}{蒙地卡羅模擬流程圖}
     \includegraphics[height=0.9\textheight]{image/流程圖.png}
+\end{frame}
+
+\subsection{米氏散射測量}
+
+\begin{frame}{米氏散射測量步驟}
+    用途：作為蒙地卡羅模擬在現實中的實驗驗證
+    \vspace{1em}
+    \begin{enumerate}
+        \item 校準雷射槍偏振狀態
+        \item 配置待測溶液
+        \item 架設測量裝置
+        \item 進行測量
+        \item 數據處理
+    \end{enumerate}
+\end{frame}
+
+\subsubsection{校準雷射槍偏振狀態}
+
+\begin{frame}{校準雷射槍偏振狀態}
+    
+\end{frame}
+
+\subsubsection{配置待測溶液}
+
+\begin{frame}{配置待測溶液}
+    
+\end{frame}
+
+\subsubsection{架設測量裝置}
+
+\begin{frame}{架設測量裝置}
+
+\end{frame}
+
+\subsubsection{進行測量}
+
+\begin{frame}{進行測量}
+    
+\end{frame}
+
+\subsubsection{數據處理}
+
+\begin{frame}{數據處理}
+    
 \end{frame}
 
 \end{document}
