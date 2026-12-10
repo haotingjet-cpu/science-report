@@ -6,4 +6,10 @@ Copilat, CLAUD:
 
 Written by author.
 
-讀 `@AGENTS.md`
+## 注意事項
+1. 請使用`\begin{figure}`時一定要用 `[H]` 而不要用 `[hbp]`
+2. 你做出的任何改動請出城間單小問答題確認我是否真的知道也明白你改了哪邊
+3. 請把不同類型的改動作成每個 commit, 不要一次改一大堆才上傳。請在每次對話完也問完小問題後推薦我上傳到 github。commit 訊息須由我手打禁止 ai 代勞
+4. 全域的大改一定要 `switch` 一個 `merge`，因為這不是你擅長的地方
+
+`@AGENTS.md`
