@@ -64,6 +64,27 @@
 
 \section{研究理論}
 
+\begin{frame}{Fresnel 方程}
+    \textbf{適用條件}：平面波入射光滑平面介面（非磁性，$n_1\sin\theta_i = n_2\sin\theta_t$）
+
+    \vspace{0.4em}
+    \textbf{振幅反射係數}
+    \begin{align*}
+        r_s &= \frac{n_1\cos\theta_i - n_2\cos\theta_t}{n_1\cos\theta_i + n_2\cos\theta_t}, &
+        t_s &= \frac{2n_1\cos\theta_i}{n_1\cos\theta_i + n_2\cos\theta_t} \\
+        r_p &= \frac{n_2\cos\theta_i - n_1\cos\theta_t}{n_2\cos\theta_i + n_1\cos\theta_t}, &
+        t_p &= \frac{2n_1\cos\theta_i}{n_2\cos\theta_i + n_1\cos\theta_t}
+    \end{align*}
+    {\small 功率反射率 $R = |r|^2$，穿透率 $T = 1 - R$（無吸收時）}
+
+    \vspace{0.4em}
+    \begin{itemize}
+        \item \textbf{Brewster 角}：$\tan\theta_B = n_2/n_1 \Rightarrow r_p = 0$
+        \item \textbf{全反射}：$n_1 > n_2$ 且 $\sin\theta_i \ge n_2/n_1 \Rightarrow R = 1$
+    \end{itemize}
+\end{frame}
+
+
 \begin{frame}{米氏散射}
     \textbf{簡述}：光線進入球形粒徑與波長相近的粒子會散射
 
@@ -71,13 +92,70 @@
     \textbf{適用條件}：均質球形粒子，$x = \dfrac{2\pi r}{\lambda} \gtrsim 1$
 
     \vspace{0.4em}
-    \textbf{散射振幅} (Bohren & Huffman,1983)
+    \textbf{散射振幅} (Bohren \& Huffman,1983)
     \begin{align*}
         S_1(\theta) &= \sum_{n=1}^{\infty} \frac{2n+1}{n(n+1)} \left( a_n \pi_n + b_n \tau_n \right) \\
         S_2(\theta) &= \sum_{n=1}^{\infty} \frac{2n+1}{n(n+1)} \left( a_n \tau_n + b_n \pi_n \right)
     \end{align*}
     {\small $a_n, b_n$：米氏係數（由 $x$ 與相對折射率 $m$ 決定）；$\pi_n, \tau_n$：散射角 $\theta$ 函數}
 
+\end{frame}
+
+\begin{frame}{斯托克斯向量}
+    光子所具有的偏振狀態與光強，可以使用斯托克斯向量表示。
+    \[\mathbf{S} = {\left[I, Q, U, V\right]}^T\]
+    \begin{itemize}
+        \item $I$：總光強（$I_\parallel + I_\perp$）
+        \item $Q$：水平／垂直線偏振差（$I_\parallel - I_\perp$）
+        \item $U$：$+45^\circ / -45^\circ$ 線偏振差（$I_{+45^\circ} - I_{-45^\circ}$）
+        \item $V$：右旋／左旋圓偏振差（$I_R - I_L$）
+    \end{itemize}
+
+    \vspace{0.4em}
+    {\small 偏振度 $\mathrm{DoP} = \dfrac{\sqrt{Q^2 + U^2 + V^2}}{I} \le 1$（等號為完全偏振）}
+\end{frame}
+
+\begin{frame}{穆勒矩陣}
+    散射前後光子的斯托克斯向量由 $4\times 4$ 穆勒矩陣 $\mathbf{M}(\theta)$ 連結：
+    \[\mathbf{M} =
+    \begin{pmatrix}
+        S_{11} & S_{12} & 0 & 0 \\
+        S_{12} & S_{11} & 0 & 0 \\
+        0 & 0 & S_{33} & S_{34} \\
+        0 & 0 & -S_{34} & S_{33}
+    \end{pmatrix}\]
+    {\small
+    $S_{11} = \tfrac{1}{2}\!\left(|S_2|^2 + |S_1|^2\right)$，
+    $S_{12} = \tfrac{1}{2}\!\left(|S_2|^2 - |S_1|^2\right)$，
+    $S_{33} = \mathrm{Re}\!\left(S_2 S_1^*\right)$，
+    $S_{34} = \mathrm{Im}\!\left(S_2 S_1^*\right)$}
+
+    \vspace{0.4em}
+    \begin{itemize}
+        \item $S_{11}$：非偏振入射的散射相函數
+        \item $-S_{12}/S_{11}$：線偏振度（對稱性讓右上、左下區塊全為 $0$）
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{使用穆勒矩陣}
+    \[\mathbf{S}_{\text{散射後}}(\theta) = \mathbf{R}(\psi')\mathbf{M}(\theta)\mathbf{R}(\psi)\mathbf{S}_{\text{入射}}\]
+    \vspace{0.3em}
+    \textbf{參考面旋轉矩陣}（旋轉角 $\psi$）
+    \[
+        \mathbf{R}(\psi) =
+        \begin{pmatrix}
+            1 & 0 & 0 & 0 \\
+            0 & \cos 2\psi & \sin 2\psi & 0 \\
+            0 & -\sin 2\psi & \cos 2\psi & 0 \\
+            0 & 0 & 0 & 1
+        \end{pmatrix}
+    \]
+    \vspace{0.3em}
+    \begin{itemize}
+        \item $\mathbf{R}(\psi)$：把 $\mathbf{S}_{\text{入射}}$ 轉到\textbf{散射面}
+        \item $\mathbf{M}(\theta)$：在散射面內做米氏散射（只吃極角 $\theta$）
+        \item $\mathbf{R}(\psi')$：多次散射或接偵測器時，再轉回下一個參考面
+    \end{itemize}
 \end{frame}
 
 
