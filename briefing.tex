@@ -40,7 +40,7 @@
 \end{frame}
 
 \begin{frame}{目錄}
-    \tableofcontents
+    \tableofcontents[subsubsectionstyle=hide, subsectionstyle=hide]
 \end{frame}
 
 \section{研究動機}
@@ -264,15 +264,16 @@
 
 \begin{frame}{架設測量裝置}
     \begin{columns}[T]
-        \begin{column}{0.57\textwidth}
+        \begin{column}{0.40\textwidth}
             \centering
-            \includegraphics[width=0.48\linewidth]{image/structure.jpg}
-            \includegraphics[width=0.48\linewidth]{image/structure_image.jpg}
+            \includegraphics[width=\textwidth]{image/structure.jpg}
+
+            \includegraphics[width=\textwidth]{image/structure_image.jpg}
 
             \vspace{0.3em}
             {\scriptsize 多角度散射量測裝置實照與示意圖}
         \end{column}
-        \begin{column}{0.40\textwidth}
+        \begin{column}{0.58\textwidth}
             \small
             \begin{itemize}
                 \item 氦氖雷射照射比色槽中的微球懸浮液。
@@ -288,23 +289,23 @@
 
 \begin{frame}{進行測量}
     \begin{columns}[T]
-        \begin{column}{0.40\textwidth}
+        \begin{column}{0.28\textwidth}
             \centering
-            \includegraphics[height=0.58\textheight,keepaspectratio]{image/暗室.jpg}
+            \includegraphics[width=\textwidth]{image/暗室.jpg}
 
             \vspace{0.2em}
             {\scriptsize 暗室中的量測裝置}
         \end{column}
-        \begin{column}{0.57\textwidth}
+        \begin{column}{0.70\textwidth}
             \small
             \begin{enumerate}
                 \item 將樣品比色槽放在固定位置，調整旋轉臂，使直射光照到感測器，並將此位置設為 $0^\circ$。
-                \item 關閉雷射量測背景與暗讀值；暗室環境亮度低於 $0.001\,\mathrm{lux}$。
+                \item 確認無光時暗室環境亮度低於 $0.001\,\mathrm{lux}$。
                 \item 開啟雷射，旋轉臂由 $0^\circ$ 至 $140^\circ$，每次轉動 $1^\circ$，停留約 $2$ 秒。
-                \item 每個樣品量測兩輪（每輪量至 $140^\circ$ 後返回原位），約需 $12$ 分鐘；比對返回時的讀值，確認旋轉臂回到原位。
+                \item 每個樣品量測兩輪；比對返回時的讀值，確認旋轉臂回到原位。
             \end{enumerate}
             \begin{block}{量測設定}
-                每角度實測步進週期約 $2.45$ 秒；比色槽略向前傾，避免反射光直接返回雷射。
+                比色槽略向前傾，避免反射光直接返回雷射。
             \end{block}
         \end{column}
     \end{columns}
@@ -339,6 +340,141 @@
 
     \vspace{0.4em}
     {\scriptsize 不確定度尚未包含裝置反光等系統誤差。}
+\end{frame}
+
+\section{結果討論}
+
+\subsection{實驗結果}
+
+\begin{frame}{兩角強度比隨光學厚度變化}
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \centering
+            \includegraphics[width=\textwidth,keepaspectratio]{image/result_C_tau.jpg}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            {\small\[C=\frac{I(30^\circ)}{I(125^\circ)}\]}
+            \begin{itemize}
+                \item $\tau$ 從 $0.5$ 增至 $8$，兩種粒徑的 $C$ 都下降。
+                \item $0.492\,\mu\mathrm{m}$：$12.06 \to 1.92$；$2.16\,\mu\mathrm{m}$：$21.71 \to 3.81$。
+                \item 相同 $\tau$ 下，較大微球的 $C$ 約為較小微球的 $1.6$ 至 $2.4$ 倍。
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{實驗光學厚度與散射角度分布}
+    \small
+    隨 $\tau$ 增加，前向散射峰降低、約 $90^\circ$ 的低谷逐漸填平，角度分布趨於平坦。
+    $\tau=8$ 時，$0.492\,\mu\mathrm{m}$ 微球已接近平坦；$2.16\,\mu\mathrm{m}$ 微球仍保有前向峰。
+
+    \vspace{0.3em}
+    \centering
+    \includegraphics[height=0.7\textheight,keepaspectratio]{image/result_Itheta.jpg}
+\end{frame}
+
+\subsection{實驗與模擬比較}
+
+\begin{frame}{模擬重現趨勢，但前向角度仍有差異}
+    \small
+    將實驗與模擬的角度分布各自除以 $I(125^\circ)$，比較分布形狀：
+
+    \vspace{0.2em}
+    \centering
+    \includegraphics[width=0.94\textwidth,height=0.55\textheight,keepaspectratio]{image/result_shape.jpg}
+
+    \begin{itemize}
+        \item $\tau\geq4$ 時，約 $90^\circ$ 至 $95^\circ$ 以上的形狀比大致落在 $1\pm0.1$；差異主要集中於前向角。
+        \item 12 組條件的實驗 $C$ 均高於模擬，約高 $13\%$ 至 $43\%$。
+    \end{itemize}
+\end{frame}
+
+\subsection{結果討論}
+
+\begin{frame}{多重散射使前向峰逐漸消退}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \small
+            \begin{block}{$C$ 為何隨 $\tau$ 下降？}
+                $\tau$ 小時，多數光子只散射一次，前向的 $30^\circ$ 強度遠高於 $125^\circ$，因此 $C$ 大。
+                $\tau$ 增加後，多次散射逐漸削弱光子的原有前進方向，前向峰被壓平，$C$ 隨之下降。
+            \end{block}
+            $2.16\,\mu\mathrm{m}$ 微球的異向性參數 $g=0.907$，高於
+            $0.492\,\mu\mathrm{m}$ 微球的 $g=0.818$；較大的 $g$ 對應較強的前向散射，
+            因而其 $C$ 下降較慢。
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \centering
+            \small
+            $\ln C$ 對 $\tau$ 的線性擬合斜率
+
+            \vspace{0.3em}
+            \begin{tabular}{c|cc}
+                \hline
+                粒徑 ($\mu\mathrm{m}$) & 實驗斜率 & 模擬斜率 \\
+                \hline
+                0.492 & $-0.254\pm0.019$ & $-0.275\pm0.024$ \\
+                2.16 & $-0.224\pm0.007$ & $-0.236\pm0.015$ \\
+                \hline
+            \end{tabular}
+
+            \vspace{0.6em}
+            \begin{alertblock}{解讀}
+                大粒徑的下降速率約慢 $13\%$ 至 $16\%$；粒徑差異不能只由 $g$ 解釋，
+                散射相位函數的其他角度特徵也有影響。
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{實驗值高於模擬：可能來源與限制}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \small
+            \textbf{觀察到的差異}
+            \begin{itemize}
+                \item $\tau\leq1$ 時，實驗 $C$ 比模擬高約 $13\%$ 至 $24\%$。
+                \item $\tau\geq2$ 時，高約 $18\%$ 至 $43\%$。
+                \item 高 $\tau$ 時，形狀差異偏向前向角；但低 $\tau$ 也有整體強度偏移。
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \small
+            \textbf{可能因素（尚待驗證）}
+            \begin{itemize}
+                \item 比色槽周圍零件或感測器線材反射散射光，可能抬高小角度讀值。
+                \item 標稱與實際光學厚度、比色槽壁反射，以及樣品放置時間也可能造成差異。
+            \end{itemize}
+            \begin{alertblock}{指標的限制}
+                單一 $C$ 無法同時唯一決定粒徑與濃度；12 個樣品中有 9 個出現不同粒徑與光學厚度卻得到相同 $C$ 的情形。
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\subsection{結論與後續工作}
+
+\begin{frame}{研究結論與後續工作}
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{研究結論}
+                \begin{itemize}
+                    \item 建立低成本多角度散射量測系統，同一樣品兩輪量測的 $C$ 差異多在 $4\%$ 以內。
+                    \item 在 $\tau=0.5$ 至 $8$ 間，$C$ 隨 $\tau$ 增加而下降；相同 $\tau$ 下，較大微球的 $C$ 較高。
+                    \item 兩角強度比保有粒徑資訊，但實驗與模擬仍有差異，且單一 $C$ 不足以同時辨識粒徑與濃度。
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{後續工作}
+                \begin{itemize}
+                    \item 多管重複配製與量測，檢驗配製誤差及樣品放置時間的影響。
+                    \item 遮黑裝置零件，並量測實際樣品濃度與比色槽壁反射，釐清實驗與模擬差異。
+                    \item 結合多組角度比或單角度強度，評估同時估算粒徑與濃度的可行性。
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \end{document}
