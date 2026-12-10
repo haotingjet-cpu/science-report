@@ -2,16 +2,19 @@
 
 \usepackage{luatexja}
 \usepackage{luatexja-fontspec}
+
+\usefonttheme{serif}
+\setmainfont{STIXTwoText}
 \setmainjfont[AutoFakeBold=2.5]{PMingLiU}
 
 \usetheme{PaloAlto}
 \usecolortheme{whale}
-\beamertemplatenavigationsymbolsempty
+\beamertemplatenavigationsymbolsempty%
 
-\title[簡短標題]{使用 LuaLaTeX 與 Beamer 製作專業簡報}
-\subtitle{高效排版與數學公式展示}
-\author{演講者姓名}
-\institute{所屬單位 / 實驗室}
+\title[米氏散射量測]{聚苯乙烯微球懸浮液的多角度光散射與蒙地卡羅模擬}
+\subtitle{物理專題報告}
+\author{翁浩庭、鄭沐臻}
+\institute{台北市立建國中學}
 \date{\today}
 
 \begin{document}
@@ -20,11 +23,87 @@
     \titlepage%
 \end{frame}
 
-\end{document}
 
-\begin{frame}{大綱}
+
+\section{摘要}
+
+\begin{frame}{摘要}
+本研究以氦氖雷射、TSL2591 光感模組與樂高自製多角度光強度測量裝置，
+測量粒徑為 $2.16\mu m$ 與 $0.492\mu m$ 的聚苯乙烯微球在光學厚度
+(Optical Thickness) $\tau$ 在 $0.5 \sim 8$ 之間時，
+散射角 ${30}^{\circ }$與 ${125}^{\circ }$ 的光強度比值 $ C $ ，
+並與蒙地卡羅模擬的結果作比較。結果顯示當粒徑相同時 $C$ 與 $\tau$ 呈現負相關，
+當 $\tau$ 相同時，粒徑為 $2.16\mu m$ 的 $C$ 約為 $0.492\mu m$ 
+的 $1.6\sim 2.4$ 倍，而垂直偏振蒙地卡羅模擬亦重現 $C$ 隨 $\tau$ 下降及粒徑差異的趨勢。
+不過，所有條件的實驗 $C$ 均高於模擬約 $13\%$ 至 $43\%$，顯示兩角度光強比仍保有粒徑資訊，
+而實驗與理想模型間的差異及其成因仍需進一步探討。
+\end{frame}
+
+\begin{frame}{目錄}
     \tableofcontents
 \end{frame}
+
+\section{研究動機}
+
+\begin{frame}{研究動機}
+    目前測溶液粒子皆使用\textbf{光散射法}，然而光散射法通常只能在稀薄溶液中進行測量，
+    此時光大多只被散射一次，角度分布就是\textbf{單一粒子的散射圖形}，但我們
+    想知道：從單次散射過渡到\textbf{多重散射}時，散射光的角度分布會怎麼改變？兩個角度的強度比是
+    否仍與粒徑有關？蒙地卡羅模擬能否重現實驗的結果？
+\end{frame}
+
+\section{研究目的}
+
+\begin{frame}{研究目的}
+    \begin{itemize}
+        \item 建立低成本的多角度光散射量測系統與數據處理流程。
+        \item 探討光學厚度 $\tau$ 對兩種粒徑（$0.49 \mu m$、$2.16 \mu m$）聚苯乙烯懸浮液兩角強度比 $C$ 的影響。
+        \item 比較實驗與蒙地卡羅模擬的結果。
+    \end{itemize}
+\end{frame}
+
+\section{研究理論}
+
+\begin{frame}{米氏散射}
+    \textbf{簡述}：光線進入球形粒徑與波長相近的粒子會散射
+
+\vspace{0.4em}
+    \textbf{適用條件}：均質球形粒子，$x = \dfrac{2\pi r}{\lambda} \gtrsim 1$
+
+    \vspace{0.4em}
+    \textbf{散射振幅} (Bohren & Huffman,1983)
+    \begin{align*}
+        S_1(\theta) &= \sum_{n=1}^{\infty} \frac{2n+1}{n(n+1)} \left( a_n \pi_n + b_n \tau_n \right) \\
+        S_2(\theta) &= \sum_{n=1}^{\infty} \frac{2n+1}{n(n+1)} \left( a_n \tau_n + b_n \pi_n \right)
+    \end{align*}
+    {\small $a_n, b_n$：米氏係數（由 $x$ 與相對折射率 $m$ 決定）；$\pi_n, \tau_n$：散射角 $\theta$ 函數}
+
+\end{frame}
+
+
+\section{研究方法}
+
+\begin{frame}{蒙地卡羅法}
+    蒙地卡羅法是使用程式作為理論的驗證。
+
+\vspace{0.6em}
+    首先，模擬光子射入方形比色管，先用\textbf{自由路徑分布}決定下次移動距離，
+    移動後碰到邊界時使用\textbf{$Fresnel$方程式}隨機決定反射或折射，
+    折射時使用\textbf{斯乃爾定律}決定離開時角度並記錄，若反射則繼續移動直到距離用光。
+
+\vspace{0.6em}
+    移動完後使用米氏散射給出的理論分布隨機決定下一次的移動方向，
+    將現有$Stokes$向量轉到接續的散射平面，使用穆勒矩陣找出散射後$Stokes$向量。
+    扣除部分權重，如果權重低於某閥值則隨機定是否繼續模擬否則結束。
+
+\end{frame}
+\begin{frame}{蒙地卡羅法流程圖}
+    \includegraphics[height=0.9\textheight]{image/流程圖.png}
+\end{frame}
+
+\end{document}
+
+
 
 \section{基本排版與區塊}
 
