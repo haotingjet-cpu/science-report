@@ -6,14 +6,20 @@
 \item 量測兩種粒徑的聚苯乙烯微球懸浮液在 $\tau=0.5$ 至 $8$ 時的兩角強度比 $C$；
 \item 以蒙地卡羅模擬計算相同條件下的角度分布與 $C$，並和實驗比較。
 \end{enumerate}
+% TODO(佔位圖 12/09)：正式圖完成後換掉
+\begin{figure}[hbp]
+    \centering
+    \placeholderbox{0.9\textwidth}{4.5cm}{\#8}
+    \caption{【待補】研究架構流程圖}
+\end{figure}
 
 \subsection*{二、米氏散射與異向性參數}
 % 移至附錄
-米氏散射描述在介質折射率為 $n$ 的空間中，波長為 $\lambda$ 的光線進入一粒徑為$d$的粒子，若符合 
+米氏散射描述在介質折射率（refractive index）為 $n$ 的空間中，波長為 $\lambda$ 的光線進入一粒徑為$d$的粒子，若符合 
 \begin{equation}
     \frac{2 \pi d n}{\lambda} \approx 1
 \end{equation}
-則會呈現散射強度隨散射角度產生變化，符合
+則會呈現散射強度隨散射角度（scattering angle）產生變化，符合
 \begin{align}
     \mathbf{E}_s &= \sum_{n=1}^{\infty} E_n \left( i a_n \mathbf{N}^{(3)}_{e1n} - b_n \mathbf{M}^{(3)}_{o1n} \right), & \mathbf{H}_s &= \frac{k}{\omega\mu} \sum_{n=1}^{\infty} E_n \left( i b_n \mathbf{N}^{(3)}_{o1n} + a_n \mathbf{M}^{(3)}_{e1n} \right) \\
     \mathbf{E}_1 &= \sum_{n=1}^{\infty} E_n \left( c_n \mathbf{M}^{(1)}_{o1n} - i d_n \mathbf{N}^{(1)}_{e1n} \right), & \mathbf{H}_1 &= -\frac{k_1}{\omega\mu_1} \sum_{n=1}^{\infty} E_n \left( d_n \mathbf{M}^{(1)}_{e1n} + i c_n \mathbf{N}^{(1)}_{o1n} \right)
@@ -27,8 +33,11 @@
 \end{align}
 公式中出現的 $\pi,\ \tau,\ z$ 多項式為米氏散射中的中間公式，詳細證明請參閱\hyperlink{subsec:mie}{附錄的米氏方程導證}。
 
-本研究使用 miepython 計算兩種微球的 Mie 參數。雷射真空波長為 $\lambda=632.8\,\mathrm{nm}$，聚苯乙烯與水的折射率分別約為 $n_{\mathrm{PS}}=1.58$、$n_{\mathrm{water}}=1.332$，相對折射率為 $m=n_{\mathrm{PS}}/n_{\mathrm{water}}$。尺寸參數為 $x=2\pi r n_{\mathrm{water}}/\lambda$。計算所得尺寸參數 $x$、散射效率 $Q_{\mathrm{sca}}$ 與異向性參數 $g=\langle\cos\theta\rangle$ 如下：
-\begin{center}
+本研究使用 miepython 計算兩種微球的 Mie 參數。雷射真空波長為 $\lambda=632.8\,\mathrm{nm}$，聚苯乙烯與水的折射率分別約為 $n_{\mathrm{PS}}=1.585$、$n_{\mathrm{water}}=1.332$，相對折射率（relative refractive index）為 $m=n_{\mathrm{PS}}/n_{\mathrm{water}}$。尺寸參數（size parameter）為 $x=2\pi r n_{\mathrm{water}}/\lambda$。計算所得尺寸參數 $x$、散射效率 $Q_{\mathrm{sca}}$ 與異向性參數 $g=\langle\cos\theta\rangle$ 如下：
+\begin{table}[H]
+\centering
+\caption{【待補表名】}
+\label{tab:mie}
 \begin{tabular}{cccc}
     \toprule
     粒徑 ($\mu$m) & $x$ & $Q_{\mathrm{sca}}$ & $g$ \\
@@ -37,16 +46,21 @@
     2.16 & 14.3 & 2.981 & 0.907 \\
     \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{image/mie_single.jpg}
+    \caption{【待補圖說】單次散射 Mie 角度分布（作者繪製）}\label{fig:mie-single}
+\end{figure}
 $g$ 越接近 $1$，散射光越集中於前向。
 
 \subsection*{三、穆勒矩陣與斯托克斯向量}
-穆勒矩陣與斯托克向量為描述帶偏振的米氏散射方法\parencite{stokes1852Composition,bohren1983Absorption}。
+穆勒矩陣（Mueller matrix）與斯托克向量（Stokes vector）為描述帶偏振的米氏散射方法\parencite{stokes1852Composition,bohren1983Absorption}。
 斯托克向量由四項所構成，分別是總光強度$(I)$、水平與垂直線偏振差$(Q)$、正負$45$度線偏振差$(U)$、右旋與左旋圓偏振差$(V)$。
 \begin{align}
     \mathbf{S} = {\left[I, Q, U, V\right]}^T
 \end{align}
-穆勒矩陣為瓊斯矩陣\parencite{jones1941NewCalculus}經過克羅內克積後的結果\parencite{azzam1977Ellipsometry}
+穆勒矩陣為瓊斯矩陣（Jones matrix）\parencite{jones1941NewCalculus}經過克羅內克積（Kronecker product）後的結果\parencite{azzam1977Ellipsometry}
 \begin{align}
     \mathbf{F} &= \mathbf{A} \left(\mathbf{J}\otimes\mathbf{J}^*\right) \mathbf{A}^{-1}\\
                &=\begin{bmatrix} F_{11}(\theta) & F_{12}(\theta) & 0 & 0 \\ F_{12}(\theta) & F_{11}(\theta) & 0 & 0 \\ 0 & 0 & F_{33}(\theta) & F_{34}(\theta) \\ 0 & 0 & -F_{34}(\theta) & F_{33}(\theta) \end{bmatrix}
@@ -54,7 +68,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 其中$F_{11}=\frac{1}{2}(|S_1|^2+|S_2|^2),\ F_{12}=\frac{1}{2}(|S_2|^2-|S_1|^2),\ F_{33}=\frac{1}{2}(S_1S_2^* + S_1^*S_2),\ F_{34}=\frac{i}{2}(S_1S_2^* - S_1^*S_2)$
 
 \subsubsection*{光子散射後的斯托克向量}
-如圖\ref{fig:crack}所示，$E_1$是$S_1$存在的平面而$E_2$是$S_1,\ S_2$的散射面，因穆勒矩陣定義在散射面上，所以必然有旋轉矩陣$R(\psi)$的存在，因此光子帶斯托克向量經過粒子散射後的結果為\parencite{ramellaRoman2005ThreeMC}：
+如圖\ref{fig:crack}所示，$E_1$是$S_1$存在的平面而$E_2$是$S_1,\ S_2$的散射面（scattering plane），因穆勒矩陣定義在散射面上，所以必然有旋轉矩陣$R(\psi)$的存在，因此光子帶斯托克向量經過粒子散射後的結果為\parencite{ramellaRoman2005ThreeMC}：
 \begin{equation}
     S_2(\theta)=F(\theta)R(\psi)S_1 \label{eq:monte_}
 \end{equation}
@@ -66,7 +80,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{image/模擬示意圖.jpg}
-    \caption{碰撞示意圖}\label{fig:crack}
+    \caption{碰撞示意圖（作者繪製）}\label{fig:crack}
 \end{figure}
 
 \subsection*{四、光學厚度}
@@ -74,18 +88,18 @@ $g$ 越接近 $1$，散射光越集中於前向。
 \[
 \tau = N Q_{sca} \pi r^2 L
 \]
-其中 $N$ 為粒子數量濃度（個/$\mathrm{cm}^3$；表中顆/mL 數值代入前須除以 $1000$），$Q_{sca}\pi r^2$ 為一顆粒子的散射截面，
+其中 $N$ 為粒子數量濃度（個/$\mathrm{cm}^3$），$Q_{sca}\pi r^2$ 為一顆粒子的散射截面（scattering cross section），
 $L=1\,\mathrm{cm}$ 為比色槽光徑。$\tau\ll1$ 時大多數光子最多只被散射一次，
 散射光的角度分布就是單一粒子的 Mie 相位函數；$\tau$ 增加後，光子被散
 射多次，方向逐漸被打亂，角度分布也被「壓平」。光子方向被打亂所需的距離
-，約為平均自由徑的 $\frac{1}{1 - g}$ 倍，稱為傳輸平均自由徑。g 越大，
+，約為平均自由徑（mean free path）的 $\frac{1}{1 - g}$ 倍，稱為傳輸平均自由徑（transport mean free path）。g 越大，
 需要的距離越長，因此在同一個 $\tau$ 下，大顆粒的角度分布應該被壓平得比
 較慢。這就是本研究預期 $C(\tau)$ 會因粒徑而不同的物理依據。
 
 \subsection*{五、單粒子溶液的平均自由徑}
 \input{pages/theory/free_path.tex}
 
-\subsection*{六、獨立散射條件}
+\subsection*{六、獨立散射（independent scattering）條件}
 本研究最濃樣品的粒子平均間距約為粒徑的 $11$ 倍；粒子表面間隙與水中波長之比，對 $0.492\,\mu\mathrm{m}$ 與 $2.16\,\mu\mathrm{m}$ 微球分別約為 $10$ 與 $46$，高於相依散射開始出現的約 $0.3$ 至 $0.5$ 門檻\parencite{baillis2000ThermalRadiation}。樣品體積分率僅 $0.039\%$，因此將粒子視為獨立散射體；光子可以經歷多次散射，但每次散射仍以單一粒子的 Mie 理論描述。
 
 \subsection*{七、主指標 $C$ 與角度選擇}
@@ -94,6 +108,11 @@ $L=1\,\mathrm{cm}$ 為比色槽光徑。$\tau\ll1$ 時大多數光子最多只�
 C=\frac{I(30^\circ)}{I(125^\circ)}.
 \]
 原先使用的 $I(41.8^\circ)/I(138.2^\circ)$ 僅作為對照。
+\begin{figure}[hbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{image/cuvette_geometry.jpg}
+    \caption{【待補圖說】比色槽俯視幾何：臂角與水中散射角（作者繪製）}\label{fig:cuvette-geometry}
+\end{figure}
 
 \subsection*{八、樣品配製}
 \textbf{(一) 母液數量濃度}\\
@@ -113,7 +132,7 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
 \label{tab:dilution}
 \small
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{c|rrrrrr}
+\begin{tabular}{lrrrrrr}
     \toprule
     $\tau$ & 0.5 & 1 & 2 & 4 & 6 & 8 \\
     \midrule
@@ -149,7 +168,7 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
     r_{p} = 0
 \end{equation}
 由此可知，反射光中平行於入射面的偏振成分被完全消除。
-對 $s$ 偏振分量使用菲涅耳方程\parencite{fresnel1821teintes}：
+對 $s$ 偏振分量使用菲涅耳方程\parencite[§2.7]{bohren1983Absorption}：
 \begin{equation}
 r_{s}=\frac{n_{1}\cos \theta _{1}-n_{2}\cos \theta _{2}}{n_{1}\cos \theta _{1}+n_{2}\cos \theta _{2}} 
 \end{equation}

@@ -11,6 +11,7 @@
 \usepackage{threeparttable}
 \usepackage{subcaption}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage{pdfpages}
 \usepackage{enumitem}
 \usepackage{titlesec}
@@ -21,6 +22,14 @@
 \usepackage{minted}
 \usepackage[backend=biber, style=apa]{biblatex} 
 \addbibresource{references.bib}
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\renewcommand{\thefigure}{\zhnum{figure}}
+\renewcommand{\thetable}{\zhnum{table}}
+\DeclareCaptionLabelFormat{zh}{#1#2}
+\captionsetup{labelformat=zh,labelsep=space}
+% TODO(佔位圖 12/09)：全部圖補齊後刪掉此巨集
+\newcommand{\placeholderbox}[3]{\fbox{\parbox[c][#2][c]{#1}{\centering\small 待補圖 #3}}}
 
 \setmainjfont[AutoFakeBold=2.5]{PMingLiU}
 
@@ -59,6 +68,7 @@
 \input{pages/theory.tex}
 \section*{肆、研究結果}
 \input{pages/results_ai.tex}
+\FloatBarrier
 
 \section*{伍、討論}
 \input{pages/discussion_ai.tex}
