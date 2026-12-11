@@ -21,6 +21,14 @@
 \usepackage{minted}
 \usepackage[backend=biber, style=apa]{biblatex} 
 \addbibresource{references.bib}
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\renewcommand{\thefigure}{\zhnum{figure}}
+\renewcommand{\thetable}{\zhnum{table}}
+\DeclareCaptionLabelFormat{zh}{#1#2}
+\captionsetup{labelformat=zh,labelsep=space}
+% TODO(佔位圖 12/09)：全部圖補齊後刪掉此巨集
+\newcommand{\placeholderbox}[3]{\fbox{\parbox[c][#2][c]{#1}{\centering\small 待補圖 #3}}}
 
 \setmainjfont[AutoFakeBold=2.5]{PMingLiU}
 

@@ -6,6 +6,12 @@
 \item 量測兩種粒徑的聚苯乙烯微球懸浮液在 $\tau=0.5$ 至 $8$ 時的兩角強度比 $C$；
 \item 以蒙地卡羅模擬計算相同條件下的角度分布與 $C$，並和實驗比較。
 \end{enumerate}
+% TODO(佔位圖 12/09)：正式圖完成後換掉
+\begin{figure}[hbp]
+    \centering
+    \placeholderbox{0.9\textwidth}{4.5cm}{\#8}
+    \caption{【待補】研究架構流程圖}
+\end{figure}
 
 \subsection*{二、米氏散射與異向性參數}
 % 移至附錄
@@ -27,7 +33,7 @@
 \end{align}
 公式中出現的 $\pi,\ \tau,\ z$ 多項式為米氏散射中的中間公式，詳細證明請參閱\hyperlink{subsec:mie}{附錄的米氏方程導證}。
 
-本研究使用 miepython 計算兩種微球的 Mie 參數。雷射真空波長為 $\lambda=632.8\,\mathrm{nm}$，聚苯乙烯與水的折射率分別約為 $n_{\mathrm{PS}}=1.58$、$n_{\mathrm{water}}=1.332$，相對折射率為 $m=n_{\mathrm{PS}}/n_{\mathrm{water}}$。尺寸參數為 $x=2\pi r n_{\mathrm{water}}/\lambda$。計算所得尺寸參數 $x$、散射效率 $Q_{\mathrm{sca}}$ 與異向性參數 $g=\langle\cos\theta\rangle$ 如下：
+本研究使用 miepython 計算兩種微球的 Mie 參數。雷射真空波長為 $\lambda=632.8\,\mathrm{nm}$，聚苯乙烯與水的折射率分別約為 $n_{\mathrm{PS}}=1.585$、$n_{\mathrm{water}}=1.332$，相對折射率為 $m=n_{\mathrm{PS}}/n_{\mathrm{water}}$。尺寸參數為 $x=2\pi r n_{\mathrm{water}}/\lambda$。計算所得尺寸參數 $x$、散射效率 $Q_{\mathrm{sca}}$ 與異向性參數 $g=\langle\cos\theta\rangle$ 如下：
 \begin{center}
 \begin{tabular}{cccc}
     \toprule
@@ -38,6 +44,11 @@
     \bottomrule
 \end{tabular}
 \end{center}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{image/mie_single.jpg}
+    \caption{【待補圖說】單次散射 Mie 角度分布（作者繪製）}\label{fig:mie-single}
+\end{figure}
 $g$ 越接近 $1$，散射光越集中於前向。
 
 \subsection*{三、穆勒矩陣與斯托克斯向量}
@@ -66,7 +77,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{image/模擬示意圖.jpg}
-    \caption{碰撞示意圖}\label{fig:crack}
+    \caption{碰撞示意圖（作者繪製）}\label{fig:crack}
 \end{figure}
 
 \subsection*{四、光學厚度}
@@ -74,7 +85,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 \[
 \tau = N Q_{sca} \pi r^2 L
 \]
-其中 $N$ 為粒子數量濃度（個/$\mathrm{cm}^3$；表中顆/mL 數值代入前須除以 $1000$），$Q_{sca}\pi r^2$ 為一顆粒子的散射截面，
+其中 $N$ 為粒子數量濃度（個/$\mathrm{cm}^3$），$Q_{sca}\pi r^2$ 為一顆粒子的散射截面，
 $L=1\,\mathrm{cm}$ 為比色槽光徑。$\tau\ll1$ 時大多數光子最多只被散射一次，
 散射光的角度分布就是單一粒子的 Mie 相位函數；$\tau$ 增加後，光子被散
 射多次，方向逐漸被打亂，角度分布也被「壓平」。光子方向被打亂所需的距離
@@ -94,6 +105,12 @@ $L=1\,\mathrm{cm}$ 為比色槽光徑。$\tau\ll1$ 時大多數光子最多只�
 C=\frac{I(30^\circ)}{I(125^\circ)}.
 \]
 原先使用的 $I(41.8^\circ)/I(138.2^\circ)$ 僅作為對照。
+% TODO(佔位圖 12/09)：正式圖完成後換掉
+\begin{figure}[hbp]
+    \centering
+    \placeholderbox{0.85\textwidth}{6cm}{\#1（含 \#2 \#5 \#11）}
+    \caption{【待補】比色槽俯視幾何：臂角與水中散射角、收光、偏振方向}
+\end{figure}
 
 \subsection*{八、樣品配製}
 \textbf{(一) 母液數量濃度}\\
@@ -149,7 +166,7 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
     r_{p} = 0
 \end{equation}
 由此可知，反射光中平行於入射面的偏振成分被完全消除。
-對 $s$ 偏振分量使用菲涅耳方程\parencite{fresnel1821teintes}：
+對 $s$ 偏振分量使用菲涅耳方程\parencite[§2.7]{bohren1983Absorption}：
 \begin{equation}
 r_{s}=\frac{n_{1}\cos \theta _{1}-n_{2}\cos \theta _{2}}{n_{1}\cos \theta _{1}+n_{2}\cos \theta _{2}} 
 \end{equation}

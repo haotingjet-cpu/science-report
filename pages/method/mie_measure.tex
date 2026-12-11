@@ -12,13 +12,13 @@
     \begin{subfigure}[b]{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{image/structure.jpg}
-        \caption{裝置實照}\label{fig:left}
+        \caption{裝置示意圖（作者繪製）}\label{fig:left}
     \end{subfigure}
     \hfill 
     \begin{subfigure}[b]{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{image/structure_image.jpg}
-        \caption{裝置示意圖}\label{fig:center}
+        \caption{裝置實照（作者拍攝）}\label{fig:center}
     \end{subfigure}
     \begin{subfigure}[b]{0.25\textwidth}
         \centering
@@ -35,7 +35,7 @@
 增益、$100\,\mathrm{ms}$ 補讀一筆，該筆不納入分析。依規格書，
 HIGH 與 MAX 的典型增益分別約為 LOW 的 $400$ 倍與 $9200$ 倍；
 同型晶片的 HIGH 增益範圍約為 $360$ 至 $440$ 倍，MAX 約為 $8500$ 
-至 $9900$ 倍（ams-OSRAM AG, 2023）。量測當天於不同時段各量一次純
+至 $9900$ 倍\parencite{amsOsram2023TSL2591}。量測當天於不同時段各量一次純
 水空白，並量測雷射關閉時的暗讀值。
 
 \subsubsection*{(三) 數據監測方式}
@@ -55,4 +55,11 @@ HIGH 與 MAX 的典型增益分別約為 LOW 的 $400$ 倍與 $9200$ 倍；
     \item 不確定度取三項平方和開根號：兩輪 $C$ 差的一半、改用另一次純水空白所造成差異的一半，以及角度整體偏移 $\pm0.5^\circ$ 所造成差異的一半。
 \end{enumerate}
 
-上述不確定度未包含裝置反光造成的系統誤差。比色槽周圍的樂高零件（管座、底座及旋轉臂靠近比色槽的部分）與隨旋轉臂移動的感測器線材，可能被樣品的散射光照亮，再將光反射進感測器。純水空白的散射光極弱，這些零件幾乎不會被照亮，因此扣除空白無法去除此項。由於前向散射遠強於後向，被照亮的主要是比色槽的前向側，預期會抬高小角度（如 $30^\circ$）的讀值而幾乎不影響 $125^\circ$，使 $C$ 偏高；光學厚度愈大，整支比色槽愈亮，影響也愈明顯。本研究尚未量測此項的大小，故不併入表一的不確定度，而於討論二與模擬結果一併說明。
+% TODO(佔位圖 12/09)：正式圖完成後換掉
+\begin{figure}[hbp]
+    \centering
+    \placeholderbox{0.9\textwidth}{5cm}{\#9}
+    \caption{【待補】數據處理示意：一輪原始讀值與角度格切割}
+\end{figure}
+
+上述不確定度未包含裝置反光造成的系統誤差。比色槽周圍的樂高零件（管座、底座及旋轉臂靠近比色槽的部分）與隨旋轉臂移動的感測器線材，可能被樣品的散射光照亮，再將光反射進感測器。純水空白的散射光極弱，這些零件幾乎不會被照亮，因此扣除空白無法去除此項。由於前向散射遠強於後向，被照亮的主要是比色槽的前向側，預期會抬高小角度（如 $30^\circ$）的讀值而幾乎不影響 $125^\circ$，使 $C$ 偏高；光學厚度愈大，整支比色槽愈亮，影響也愈明顯。本研究尚未量測此項的大小，故不併入表\ref{tab:result-c}的不確定度，而於討論二與模擬結果一併說明。
