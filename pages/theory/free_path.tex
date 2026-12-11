@@ -3,50 +3,26 @@
 % chktex-file 36
 
 \subsubsection*{(一) 平均自由徑}
-考慮厚度為 \(dz\)、截面積為 \(A\) 的極薄溶液層，此薄層內的總粒子數為 \(dN = n A \, dz\)，所有粒子提供的總有效散射面積為 \(dA_{\text{sca}} = \sigma_s \, dN = n \sigma_s A \, dz\)，
-光子穿過此薄層時發生散射的機率為\(-\frac{dI}{I}=\frac{dA_{\text{sca}}}{A}=n\sigma _{s}\,dz\)，依比爾-朗伯定律（Beer--Lambert law）\parencite{https://doi.org/10.1002/andp.18521620505}，可得未發生散射的彈道光強度隨距離的變化為
+考慮厚度 \(dz\)、截面積 \(A\) 的極薄溶液層，
+其內總粒子數為 \(dN = n A \, dz\)，總有效散射面積為 
+\(dA_{\text{sca}} = \sigma_s \, dN = n \sigma_s A \, dz\)。
+光子穿過此薄層發生散射的機率為 \(-\frac{dI}{I}=\frac{dA_{\text{sca}}}{A}=n\sigma_{s}\,dz\)，
+依比爾-朗伯定律（Beer--Lambert law）\parencite{https://doi.org/10.1002/andp.18521620505}，
+彈道光強度與未散射存活機率皆呈指數衰減：\(P_{\text{survive}}(z) = e^{-n \sigma_s z}\)。
+因此平均自由徑 \(l\)（自由路徑期望值）為：
 \begin{equation}
-    I(z)=I_{0}e^{-n\sigma _{s}z}
+    l = \int^{\infty}_{0} z\,p(z)\,dz = \frac{1}{n\sigma_s} = \frac{1}{n \pi a^2 Q_{\text{sca}}}
 \end{equation}
-此即光子前進距離 \(z\) 而未發生散射的存活機率：
-\begin{equation}
-    P_{\text{survive}}(z) = e^{-n \sigma_s z}
-\end{equation}
-因此平均自由徑 $l$ 即為自由路徑的期望值：
-\begin{equation}
-    l = \int^{\infty} _0 z\,p(z)\,dz=\frac{1}{n\sigma_s}
-\end{equation}
-其中 $\sigma_s=\pi a^2 Q_{\text{sca}}$，$Q_{\text{sca}}$ 已於式~\ref{eq:Qsca_proof}中得出，因此可得
-\begin{equation}
-    l = \frac{1}{n \pi \alpha^2 Q_{\text{sca}}}
-\end{equation}
+其中 \(\sigma_s=\pi a^2 Q_{\text{sca}}\)，而 \(Q_{\text{sca}}\) 已於式~\ref{eq:Qsca_proof} 中得出。
+ 
 \subsubsection*{(二) 自由路徑分布}
-\textcite{https://doi.org/10.1002/andp.18521620505} 的實驗指出，光穿過吸收溶液後的減弱倍率，等於穿過單位厚度時減弱倍率的厚度次方，即光隨穿過的距離呈指數衰減。將此套用於散射，視為光子未被散射的存活機率，假設光子前進 $x$ 後的存活機率 $P(x)$ 符合下列方程：
+承上，光子前進距離 \(x\) 後的存活機率滿足 \(\frac{dP(x)}{dx}=-\frac{1}{l}P(x)\)，其解為 \(P(x) = e^{-x/l}\)。因此，
+粒子剛好在 \(x\) 至 \(x+dx\) 發生第一次碰撞的機率密度函數（PDF）與累積分布函數（CDF）分別為：
 \begin{equation}
-    \frac{d P \left(x\right)}{dx}=-\frac{1}{\lambda} P(x)
+    f(x) = P(x)\cdot\frac{1}{l} = \frac{1}{l}e^{-x/l}\ (x\ge 0), \qquad F(s) = \int_{0}^{s} f(x)\,dx = 1-e^{-s/l} \in [0,1)
 \end{equation}
-其解為
+令 \(\zeta = F(s) \in [0,1)\) 求反函數得 \(s = -l\ln(1-\zeta)\)。
+若取均勻隨機數 \(R = 1-\zeta \in (0,1]\)，即可透過逆轉換抽樣法(Inverse Transform Sampling)得出光子再溶液中的自由路徑分布：
 \begin{equation}
-    P(x) = e^{\frac{-x}{\lambda}}
+    s = F^{-1}(R) = -l \ln(R) \label{eq:mean_free_path}
 \end{equation}
-據此可求出粒子恰在距離 \(x\) 至 \(x + dx\) 之間發生第一次碰撞的機率：
-\begin{equation}
-    f(x)=P(x)\cdot \frac{1}{\lambda }=\frac{1}{\lambda }e^{-x/\lambda }\quad (x\ge 0)
-\end{equation}
-
-積分後得累積分布函數（CDF）：
-\begin{equation}
-    F(s)=\int _{0}^{s}\frac{1}{\lambda }e^{-x/\lambda }\,dx=1-e^{-s/\lambda }
-\end{equation}
-易知 $F(s)$ 的值域嚴格落在 $[0,1)$。\\
-求反函數 $F^{-1}(\zeta),\ \zeta \in [0,1)$：
-\begin{align}
-    \zeta &= 1-e^{-s/\lambda } \\
-    s &= -\lambda \ln\left(1 - \zeta\right)
-\end{align}
-
-因此，若 $R = 1-\zeta,\ R \in (0,1]$ 為隨機數，則可透過
-\begin{equation}
-    s = F^{-1}\left(R\right) = -\lambda \ln \left(R\right) \label{eq:mean_free_path}
-\end{equation}
-得出粒子的自由路徑分布。 
