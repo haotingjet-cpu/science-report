@@ -29,7 +29,7 @@
 本研究使用 miepython 計算兩種微球的 Mie 參數。雷射真空波長為 $\lambda=632.8\,\mathrm{nm}$，聚苯乙烯與水的折射率分別約為 $n_{\mathrm{PS}}=1.585$、$n_{\mathrm{water}}=1.332$，相對折射率（relative refractive index）為 $m=n_{\mathrm{PS}}/n_{\mathrm{water}}$。尺寸參數（size parameter）為 $x=2\pi r n_{\mathrm{water}}/\lambda$。計算所得尺寸參數 $x$、散射效率 $Q_{\mathrm{sca}}$ 與異向性參數 $g=\langle\cos\theta\rangle$ 如下：
 \begin{table}[H]
 \centering
-\caption{兩種聚苯乙烯微球在水中的 Mie 參數（$\lambda=632.8\,\mathrm{nm}$）}
+\caption{兩種聚苯乙烯微球在水中的 Mie 參數（$\lambda=632.8\,\mathrm{nm}$；作者以 miepython 計算）}
 \label{tab:mie}
 \begin{tabular}{cccc}
     \toprule
@@ -73,7 +73,7 @@ $g$ 越接近 $1$，散射光越集中於前向。
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{image/模擬示意圖.jpg}
-    \caption{碰撞示意圖}\label{fig:crack}
+    \caption{碰撞示意圖（作者繪製）}\label{fig:crack}
 \end{figure}
 
 \subsection*{四、光學厚度}
@@ -107,20 +107,19 @@ C=\frac{I(30^\circ)}{I(125^\circ)}.
 \end{figure}
 
 \subsection*{八、樣品配製}
-\textbf{(一) 母液數量濃度}\\
+\subsubsection*{(一) 母液數量濃度}
 兩種聚苯乙烯微球母液的質量濃度皆為 $c=25\,\mathrm{mg/mL}=0.025\,\mathrm{g/mL}$。以聚苯乙烯密度 $\rho\approx1.05\,\mathrm{g/cm^3}$，並假設微球為直徑 $d$ 的球體，母液數量濃度由
 \[
 N_0=\frac{c}{\rho\,(\pi d^3/6)}
 \]
 換算，$0.492\,\mu\mathrm{m}$ 微球約為 $3.82\times10^{11}$ 顆/mL，$2.16\,\mu\mathrm{m}$ 微球約為 $4.51\times10^9$ 顆/mL。
 
-\medskip
-\noindent\textbf{(二) 稀釋與配製}\\
+\subsubsection*{(二) 稀釋與配製}
 每槽總體積為 $4000\,\mu\mathrm{L}$，以微量吸管取母液並加去離子水稀釋。各目標光學厚度所需的母液體積及對應數量濃度列於表中。$\tau=1$ 時，兩種微球的數量濃度分別約為 $7.5\times10^8$ 顆/mL 與 $9.2\times10^6$ 顆/mL。母液最少取用 $3.9\,\mu\mathrm{L}$；吸管最小刻度為 $0.1\,\mu\mathrm{L}$，僅刻度造成的相對誤差約為 $3\%$，實際取液誤差可能更大。另以純水配製空白樣品。
 
 \begin{table}[H]
 \centering
-\caption{不同目標光學厚度的母液用量與數量濃度}
+\caption{不同目標光學厚度的母液用量與數量濃度（作者整理）}
 \label{tab:dilution}
 \small
 \renewcommand{\arraystretch}{1.2}
@@ -139,7 +138,7 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
 \subsection*{九、布魯斯特角}
 當入射光以布魯斯特角射向介質界面時，反射光為偏振方向垂直於入射面的線偏振光。
 
-\subsection*{(一) 布魯斯特角角度大小}
+\subsubsection*{(一) 布魯斯特角角度大小}
 理論指出，在布魯斯特角下，反射光與折射光互相垂直。代入斯乃爾定律，令入射角為 $\theta_1$、折射角為 $\theta_2$：
 \begin{align}
     n_1\sin\left(\theta_1\right)&= n_2\sin\left(\theta_2\right)\\
@@ -150,7 +149,7 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
     \tan\left(\theta_1\right) = \frac{n_2}{n_1} \label{eq:bulu}
 \end{equation}
 
-\subsection*{(二) 證明此角度下的偏振狀態}
+\subsubsection*{(二) 證明此角度下的偏振狀態}
 若入射光為線偏振光，則可分解為垂直入射面 $(s)$ 與平行入射面 $(p)$ 的兩個分量；對 $p$ 偏振分量使用菲涅耳方程\parencite{born1999Principles,hecht2017Optics}，可知其反射係數 $r_{p}$ 為
 \begin{equation}
     r_{p}=\frac{n_{2}\cos \theta _{1}-n_{1}\cos \theta _{2}}{n_{2}\cos \theta _{1}+n_{1}\cos \theta _{2}}

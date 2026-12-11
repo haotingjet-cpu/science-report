@@ -1,6 +1,6 @@
 % 米氏散射：瓊斯矩陣、斯托克斯向量與穆勒矩陣（骨架；完整推導見 Bohren & Huffman (1983) 第二至四章）
 
-\subsubsection*{(六) 遠場與振幅散射矩陣（瓊斯矩陣）}
+\subsubsection*{(一) 遠場與振幅散射矩陣（瓊斯矩陣）}
 本節只列出結果，推導見 \textcite{bohren1983Absorption} 第三、四章；瓊斯矩陣的寫法源自 \textcite{jones1941NewCalculus}。
 
 在遠場（$kr \gg x^2$），散射場為橫向的局部平面波。以包含入射方向與散射方向的平面為散射面，將電場分解為平行（$\parallel$）與垂直（$\perp$）於散射面的分量，散射場與入射場的關係為
@@ -13,7 +13,7 @@
 \end{equation}
 球對任何通過球心的軸旋轉對稱，因此矩陣的非對角元為零，且 $S_1$、$S_2$ 只與散射角 $\theta$ 有關。$\parallel$ 與 $\perp$ 分量各自乘上 $S_2$、$S_1$；一般 $S_1 \neq S_2$，所以散射會改變偏振態。
 
-\subsubsection*{(七) 斯托克斯向量}
+\subsubsection*{(二) 斯托克斯向量}
 斯托克斯參數由 \textcite{stokes1852Composition} 提出，本節的定義與參考面旋轉依 \textcite{bohren1983Absorption} 第二章。斯托克斯參數定義為
 \begin{equation}
     \begin{aligned}
@@ -26,7 +26,7 @@
     \mathbf{S}' = \mathbf{R}(\alpha)\, \mathbf{S}, \qquad \mathbf{R}(\alpha) = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & \cos 2\alpha & \sin 2\alpha & 0 \\ 0 & -\sin 2\alpha & \cos 2\alpha & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} . \label{eq:rot}
 \end{equation}
 
-\subsubsection*{(八) 穆勒矩陣}
+\subsubsection*{(三) 穆勒矩陣}
 本節推導依 \textcite{bohren1983Absorption} 第三、四章；在蒙地卡羅模擬中逐次「先旋轉參考面、再乘穆勒矩陣」的做法見 \textcite{ramellaRoman2005ThreeMC} 與 \textcite{bartel2000MonteCarlo}。
 
 將式\eqref{eq:jones}代入式\eqref{eq:stokes_def}，得散射面座標下散射光與入射光斯托克斯向量的關係：
