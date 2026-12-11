@@ -1,3 +1,5 @@
+整體流程如圖\ref{fig:measure-flow}：左欄為每管樣品與純水空白的量測步驟，細節見 (一)；右欄為由原始讀值計算 $C$ 與不確定度的步驟，細節見 (四)。
+
 \subsubsection*{(一) 量測方式}
 \begin{enumerate}
     \item 架設暗室以阻隔環境光，將裝有樣品的方形比色槽放在以雙面膠標示的固定位置。
@@ -12,18 +14,18 @@
     \begin{subfigure}[b]{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{image/structure.jpg}
-        \caption{裝置示意圖（作者繪製）}\label{fig:left}
+        \caption{裝置示意圖}\label{fig:left}
     \end{subfigure}
     \hfill 
     \begin{subfigure}[b]{0.35\textwidth}
         \centering
         \includegraphics[width=\textwidth]{image/structure_image.jpg}
-        \caption{裝置實照（作者拍攝）}\label{fig:center}
+        \caption{裝置實照}\label{fig:center}
     \end{subfigure}
     \begin{subfigure}[b]{0.25\textwidth}
         \centering
         \includegraphics[width=\textwidth]{image/接線圖.jpg}
-        \caption{裝置接線圖（作者以 Cirkit Designer 繪製）}\label{fig:right}
+        \caption{裝置接線圖（以 Cirkit Designer 繪製）}\label{fig:right}
     \end{subfigure}
     \caption{量測裝置}\label{fig:both}
 \end{figure}
@@ -55,10 +57,12 @@ TSL2591 有兩個通道：全光譜通道 CH0（收可見光與紅外線）與�
     \item 不確定度考慮三個來源，各以兩個 $C$ 值之差的一半估計，再以平方和開根號合成：(1) 重複掃描：第一輪與第二輪的 $C$；(2) 空白選擇：分別扣除當天兩次量測的純水空白所得的 $C$；(3) 角度零點：角度整體向兩側各偏移 $0.5^\circ$（旋轉臂半格）所得的 $C$。$12$ 組中有 $9$ 組以角度項最大，低 $\tau$ 時尤其明顯，例如 $2.16\,\mu\mathrm{m}$、$\tau=0.5$ 的三項分別為 $0.03$、$0.97$ 與 $1.28$；原因是 $30^\circ$ 附近曲線較陡，角度稍有偏移，讀值即明顯改變。
 \end{enumerate}
 
+圖\ref{fig:data-processing} 以 $2.16\,\mu\mathrm{m}$、$\tau=4$ 的第 1 輪為例說明上述步驟。(a) 為整輪的可見光讀值，上軸為對應的臂角；橘點為 HIGH 增益、藍點為 MAX 增益的讀值，約第 $50\,\mathrm{s}$ 由 HIGH 切換為 MAX；灰色叉號為剔除的讀值，包括旋轉臂轉動中、離群及臂角 $0^\circ$ 至 $9^\circ$ 的讀值；虛線標示 $30^\circ$ 與 $125^\circ$，綠色區間為 (b) 的放大範圍。(b) 放大 $28^\circ$ 至 $32^\circ$：直線為旋轉臂換格的時刻，淡綠色為各格扣除前後 $0.1\,\mathrm{s}$ 後的有效時段，黑色橫線為該格保留讀值的中位數。
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{image/data_processing.jpg}
-    \caption{一輪原始讀值的處理示意（$2.16\,\mu\mathrm{m}$，$\tau=4$，第 1 輪）。\\(a) 整輪可見光讀值，上軸為臂角；橘點為 HIGH 增益、藍點為 MAX 增益，灰色叉號為剔除的讀值；虛線標示 $30^\circ$ 與 $125^\circ$，綠色區間為 (b) 的放大範圍。\\(b) $28^\circ$ 至 $32^\circ$ 放大：直線為旋轉臂換格時刻，淡綠色為各格扣除前後 $0.1\,\mathrm{s}$ 後的有效時段，黑色橫線為該格保留讀值的中位數。（作者繪製）}\label{fig:data-processing}
+    \caption{一輪原始讀值的處理示意（$2.16\,\mu\mathrm{m}$，$\tau=4$，第 1 輪）}\label{fig:data-processing}
 \end{figure}
 
 以下幾項未併入不確定度。每格讀值雜訊所推得的 $C$ 誤差僅為上述不確定度的 $4.5\%$ 至 $15\%$，以平方和併入後總值最多增加 $1.1\%$，故忽略。樣品配製誤差（見參、八）影響的是 $\tau$，而非 $C$。純水空白中有一部分光來自穿過比色槽的光束，這部分在樣品中已被粒子削弱，直接扣除會高估其貢獻；若假設空白全部來自這類光、只扣除其 $e^{-\tau}$ 倍，$\tau\geq4$ 時 $C$ 的改變不超過 $1.3\%$，$\tau\leq2$ 時為 $0.7\%$ 至 $7.7\%$，除 $2.16\,\mu\mathrm{m}$、$\tau=0.5$ 外均小於各自的不確定度。此外，每個條件僅配製一管，兩輪為同一管的連續量測，並非獨立重複實驗，因此上述數值為估計不確定度，不等同於統計標準差。
@@ -68,5 +72,5 @@ TSL2591 有兩個通道：全光譜通道 CH0（收可見光與紅外線）與�
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{image/measure_flow.png}
-    \caption{散射角度量測與數據處理流程。左欄為每管樣品與純水空白的量測步驟，右欄為由原始讀值計算 $C$ 與不確定度的步驟，各步驟細節見 (一) 與 (四)。（作者繪製）}\label{fig:measure-flow}
+    \caption{散射角度量測與數據處理流程}\label{fig:measure-flow}
 \end{figure}
