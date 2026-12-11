@@ -25,18 +25,40 @@
 
     \end{tabular}
 
-    {\footnotesize （TSL2591 照片取自 Adafruit 官方網站 https://www.adafruit.com/product/1980，其餘照片由作者拍攝）}
+    {\footnotesize （TSL2591 照片取自 Adafruit 官方網站 https://www.adafruit.com/product/1980）}
 \end{table}
 \subsubsection*{說明}
 \begin{itemize}
-    \item 氦氖雷射（He-Ne laser）：波長 $632.8\,\mathrm{nm}$，作為光源。
-    \item TSL2591 數位光感測模組（Adafruit）：收光面積 $0.28\,\mathrm{mm}^2$，使用全光譜 CH0 與紅外線 CH1，並以 CH0 減 CH1 作為散射強度。
+    \item 氦氖雷射（He-Ne laser）：波長 $632.8\,\mathrm{nm}$，標示功率 $5\,\mathrm{mW}$，光束直徑 $1\,\mathrm{mm}$，經參、十量測為垂直偏振，作為光源。
+    \item TSL2591 數位光感測模組（Adafruit）：收光面積 $0.28\,\mathrm{mm}^2$，使用全光譜 CH0 與紅外線 CH1，並以 CH0 減 CH1 作為散射強度；感測器前加裝遮光管（長 $11\,\mathrm{mm}$、開口寬 $6\,\mathrm{mm}$），水平收光半角為 $15.3^\circ$。
     \item Arduino Uno 微控制器：讀取感測器並將資料傳至電腦。
     \item 旋轉臂：以 LEGO Education MINDSTORMS EV3 零件組裝並由 EV3 馬達驅動，實測半徑 $110\,\mathrm{mm}$；感測器裝於臂端，每 $1^\circ$ 停留量測，臂角（arm angle）範圍為 $0^\circ$ 至 $140^\circ$。
     \item EV3 馬達模組：轉動旋轉臂
     \item 自動數據同步器：同步 ev3 轉動與紀錄數據的資訊
     \item 暗室 : 隔絕實驗室環境光
 \end{itemize}
+
+感測器前的遮光管如圖\ref{fig:tube}，以黑色泡棉圍住感光元件的左、右與下方三側，上方不遮擋；泡棉長 $11\,\mathrm{mm}$，左右兩側之間留 $6\,\mathrm{mm}$ 寬的開口。遮光管用來阻擋暗室內的雜散光，並限制感測器在水平方向只接收正前方小角度範圍內的光。光線能直接照到感光元件的最大水平偏角，由開口半寬與遮光管長度決定，稱為水平收光半角 $\alpha$：
+\[
+\alpha=\arctan\frac{3\,\mathrm{mm}}{11\,\mathrm{mm}}\approx15.3^\circ.
+\]
+蒙地卡羅模擬也以此角度判斷光子是否被感測器收到（見參、(六)）。
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image/tsl2591_front.jpg}
+        \caption{正面}
+    \end{subfigure}
+    \hspace{1em}
+    \begin{subfigure}[b]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{image/tsl2591_side.jpg}
+        \caption{側面}
+    \end{subfigure}
+    \caption{感測器遮光管}\label{fig:tube}
+\end{figure}
 
 \subsection*{二、樣品配製器材}
 \begin{table}[H]
@@ -64,15 +86,13 @@
         \hline
 
     \end{tabular}
-
-    {\footnotesize （照片由作者拍攝）}
 \end{table}
 
 \subsubsection*{說明}
 \begin{itemize}
     \item 聚苯乙烯微球 TM-P0500（拓渺 Tomicro）：實測粒徑 $492\,\mathrm{nm}$、變異係數（coefficient of variation, CV）$2.1\%$、母液質量濃度 $25\,\mathrm{mg/mL}$。
     \item 聚苯乙烯微球 TM-P1002（拓渺 Tomicro）：實測粒徑 $2.16\,\mu\mathrm{m}$、CV $3.1\%$、母液質量濃度 $25\,\mathrm{mg/mL}$。
-    \item Kartell PMMA 方形比色槽：四面透光，光徑 $10\,\mathrm{mm}$，盛裝樣品。
+    \item Kartell PMMA 方形比色槽：四面透光，內寬（光徑）$10\,\mathrm{mm}$、壁厚 $1.25\,\mathrm{mm}$，PMMA 折射率 $1.489$，盛裝樣品。
     \item 微量吸管兩支：取母液用吸管最小刻度為 $0.1\,\mu\mathrm{L}$，取水用吸管最小刻度為 $1\,\mu\mathrm{L}$。
 \end{itemize}
 
@@ -92,8 +112,6 @@
         \hline
 
     \end{tabular}
-
-    {\footnotesize （照片由作者拍攝）}
 \end{table}
 
 \subsubsection*{說明}
