@@ -44,13 +44,8 @@
             積分時間有 $100\,\mathrm{ms}$、$200\,\mathrm{ms}$、$\dots$、$600\,\mathrm{ms}$ 六種選擇，
             測量增益有 {LOW, MED, HIGH, MAX} 四種選擇，
             不同增益下 CH0, CH1 通道接收到的數據可以透過增益值 ($G$)進行換算，公式為
-            \(C_{\text{new}} = \frac{G_{\text{new}}}{G_{\text{old}}}C_{\text{old}}\)
-            ，其中各增益的值分別為
-
-            \(G_{\mathrm{LOW}}=1,\quad
-G_{\mathrm{MED}}=25,\quad
-G_{\mathrm{HIGH}}=428,\quad
-G_{\mathrm{MAX}}=9876\)
+            \(C_{\text{new}} = \frac{G_{\text{new}}T_{\text{new}}}{G_{\text{old}}T_{\text{old}}}C_{\text{old}}\)，
+            其中 $T$ 為積分時間，各增益的倍率見參、十一 (二)。
                 }
         
     \item 遮光管：加裝於感測器前（長 $11\,\mathrm{mm}$、開口寬 $6\,\mathrm{mm}$），水平收光半角為 $15.3^\circ$。
@@ -83,7 +78,7 @@ G_{\mathrm{MAX}}=9876\)
     \end{subfigure}
     \begin{subfigure}[b]{0.31\textwidth}
         \centering
-        \placeholderbox{\textwidth}{3cm}{收光半角示意圖}
+        \includegraphics[width=\textwidth]{image/tube_half_angle.jpg}
         \caption{收光半角示意圖}
     \end{subfigure}
     \caption{感測器遮光管}\label{fig:tube}

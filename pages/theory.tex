@@ -7,26 +7,28 @@
 \item 以蒙地卡羅模擬計算相同條件下的角度分布與 $C$，並和實驗比較。
 \end{enumerate}
 \subsection*{二、米氏散射與異向性參數}
-% 移至附錄
 米氏散射\parencite{https://doi.org/10.1002/andp.19083300302,bohren1983Absorption}描述在介質折射率（refractive index）為 $n$ 的空間中，波長為 $\lambda$ 的光線進入一粒徑為$d$的粒子，若符合 
 \begin{equation}
     \frac{2 \pi d n}{\lambda} \gtrsim 1
 \end{equation}
-則會呈現散射強度隨散射角度（scattering angle）產生變化，符合
-\begin{align}
-    \mathbf{E}_s &= \sum_{n=1}^{\infty} E_n \left( i a_n \mathbf{N}^{(3)}_{e1n} - b_n \mathbf{M}^{(3)}_{o1n} \right), & \mathbf{H}_s &= \frac{k}{\omega\mu} \sum_{n=1}^{\infty} E_n \left( i b_n \mathbf{N}^{(3)}_{o1n} + a_n \mathbf{M}^{(3)}_{e1n} \right) \\
-    \mathbf{E}_1 &= \sum_{n=1}^{\infty} E_n \left( c_n \mathbf{M}^{(1)}_{o1n} - i d_n \mathbf{N}^{(1)}_{e1n} \right), & \mathbf{H}_1 &= -\frac{k_1}{\omega\mu_1} \sum_{n=1}^{\infty} E_n \left( d_n \mathbf{M}^{(1)}_{e1n} + i c_n \mathbf{N}^{(1)}_{o1n} \right)
-\end{align}
-其中 $\mathbf{M}$、$\mathbf{N}$ 為
-\begin{align}
-    \mathbf{M}_{o1n} &= \cos\phi\, \pi_n z_n(\rho)\, \mathbf{e}_{\theta} - \sin\phi\, \tau_n z_n(\rho)\, \mathbf{e}_{\phi}\\
-    \mathbf{M}_{e1n} &= -\sin\phi\, \pi_n z_n(\rho)\, \mathbf{e}_{\theta} - \cos\phi\, \tau_n z_n(\rho)\, \mathbf{e}_{\phi} \\
-    \mathbf{N}_{e1n} &= \cos\phi\, n(n+1)\sin\theta\, \pi_n \frac{z_n(\rho)}{\rho}\, \mathbf{e}_r + \cos\phi\, \tau_n \frac{\left[\rho z_n(\rho)\right]'}{\rho}\, \mathbf{e}_{\theta} - \sin\phi\, \pi_n \frac{\left[\rho z_n(\rho)\right]'}{\rho}\, \mathbf{e}_{\phi} \\
-    \mathbf{N}_{o1n} &= \sin\phi\, n(n+1)\sin\theta\, \pi_n \frac{z_n(\rho)}{\rho}\, \mathbf{e}_r + \sin\phi\, \tau_n \frac{\left[\rho z_n(\rho)\right]'}{\rho}\, \mathbf{e}_{\theta} + \cos\phi\, \pi_n \frac{\left[\rho z_n(\rho)\right]'}{\rho}\, \mathbf{e}_{\phi}
-\end{align}
-公式中出現的 $\pi,\ \tau,\ z$ 多項式為米氏散射中的中間公式，詳細證明請參閱\hyperlink{subsec:mie}{附錄的米氏方程導證}。
+則會呈現散射強度隨散射角度（scattering angle）產生變化，符合\parencite[第四章]{bohren1983Absorption}
+\begin{equation}
+    S_1(\theta) = \sum_{n=1}^{\infty} \frac{2n+1}{n(n+1)} \left( a_n \pi_n + b_n \tau_n \right), \qquad S_2(\theta) = \sum_{n=1}^{\infty} \frac{2n+1}{n(n+1)} \left( a_n \tau_n + b_n \pi_n \right) \label{eq:S1S2}
+\end{equation}
+其中 $S_1$、$S_2$ 為垂直與平行散射面的振幅散射函數（amplitude scattering function），$\pi_n$、$\tau_n$ 為角函數，$a_n$、$b_n$ 為米氏散射係數：
+\begin{gather}
+    \pi_n = \frac{P_n^1(\cos\theta)}{\sin\theta}, \qquad \tau_n = \frac{dP_n^1(\cos\theta)}{d\theta} \\
+    a_n = \frac{m\, \psi_n(mx)\, \psi_n^{\prime}(x) - \psi_n(x)\, \psi_n^{\prime}(mx)}{m\, \psi_n(mx)\, \xi_n^{\prime}(x) - \xi_n(x)\, \psi_n^{\prime}(mx)}, \qquad
+    b_n = \frac{\psi_n(mx)\, \psi_n^{\prime}(x) - m\, \psi_n(x)\, \psi_n^{\prime}(mx)}{\psi_n(mx)\, \xi_n^{\prime}(x) - m\, \xi_n(x)\, \psi_n^{\prime}(mx)}
+\end{gather}
+$x$ 為尺寸參數（size parameter），$m$ 為相對折射率（relative refractive index），$\psi_n(\rho)=\rho\,j_n(\rho)$、$\xi_n(\rho)=\rho\,h_n^{(1)}(\rho)$ 為 Riccati--Bessel 函數。散射效率 $Q_{\mathrm{sca}}$、垂直偏振光在水平散射面上的相位函數 $p(\theta)$ 與異向性參數 $g$ 分別為
+\begin{gather}
+    Q_{\mathrm{sca}} = \frac{2}{x^2} \sum_{n=1}^{\infty}(2n+1)\left(|a_n|^2+|b_n|^2\right) \label{eq:Qsca_proof} \\
+    p(\theta)=\frac{|S_1(\theta)|^2}{\pi x^2 Q_{\mathrm{sca}}}, \qquad
+    g=\langle\cos\theta\rangle=\frac{1}{x^2 Q_{\mathrm{sca}}}\int_0^{\pi}\left(|S_1|^2+|S_2|^2\right)\cos\theta\sin\theta\,d\theta
+\end{gather}
 
-本研究使用 miepython 計算兩種微球的 Mie 參數。雷射真空波長為 $\lambda=632.8\,\mathrm{nm}$，聚苯乙烯與水的折射率分別約為 $n_{\mathrm{PS}}=1.585$、$n_{\mathrm{water}}=1.332$，相對折射率（relative refractive index）為 $m=n_{\mathrm{PS}}/n_{\mathrm{water}}$。尺寸參數（size parameter）為 $x=2\pi r n_{\mathrm{water}}/\lambda$。計算所得尺寸參數 $x$、散射效率 $Q_{\mathrm{sca}}$ 與異向性參數 $g=\langle\cos\theta\rangle$ 如下：
+本研究使用 miepython 計算兩種微球的 Mie 參數。雷射真空波長為 $\lambda=632.8\,\mathrm{nm}$，聚苯乙烯與水的折射率分別約為 $n_{\mathrm{PS}}=1.585$、$n_{\mathrm{water}}=1.332$，相對折射率為 $m=n_{\mathrm{PS}}/n_{\mathrm{water}}$。尺寸參數為 $x=2\pi r n_{\mathrm{water}}/\lambda$。計算所得尺寸參數 $x$、散射效率 $Q_{\mathrm{sca}}$ 與異向性參數 $g=\langle\cos\theta\rangle$ 如下：
 \begin{table}[H]
 \centering
 \caption{兩種聚苯乙烯微球在水中的 Mie 參數（$\lambda=632.8\,\mathrm{nm}$；以 miepython 計算）}
@@ -58,12 +60,17 @@
     \mathbf{F} &= \mathbf{A} \left(\mathbf{J}\otimes\mathbf{J}^*\right) \mathbf{A}^{-1}\\
                &=\begin{bmatrix} F_{11}(\theta) & F_{12}(\theta) & 0 & 0 \\ F_{12}(\theta) & F_{11}(\theta) & 0 & 0 \\ 0 & 0 & F_{33}(\theta) & F_{34}(\theta) \\ 0 & 0 & -F_{34}(\theta) & F_{33}(\theta) \end{bmatrix}
 \end{align}
-其中$F_{11}=\frac{1}{2}(|S_1|^2+|S_2|^2),\ F_{12}=\frac{1}{2}(|S_2|^2-|S_1|^2),\ F_{33}=\frac{1}{2}(S_1S_2^* + S_1^*S_2),\ F_{34}=\frac{i}{2}(S_1S_2^* - S_1^*S_2)$\parencite[式 4.77]{bohren1983Absorption}。
+其中
+\begin{equation}
+    \mathbf{A}=\begin{bmatrix} 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & -1 \\ 0 & 1 & 1 & 0 \\ 0 & i & -i & 0 \end{bmatrix}, \qquad
+    \mathbf{J}=\begin{bmatrix} S_2(\theta) & 0 \\ 0 & S_1(\theta) \end{bmatrix}
+\end{equation}
+$S_1$、$S_2$ 見式~\eqref{eq:S1S2}，$F_{11}=\frac{1}{2}(|S_1|^2+|S_2|^2),\ F_{12}=\frac{1}{2}(|S_2|^2-|S_1|^2),\ F_{33}=\frac{1}{2}(S_1S_2^* + S_1^*S_2),\ F_{34}=\frac{i}{2}(S_1S_2^* - S_1^*S_2)$\parencite[式 4.77]{bohren1983Absorption}。
 
 \subsubsection*{光子散射後的斯托克斯向量}
-如圖\ref{fig:crack}所示，$E_1$是$S_1$存在的平面而$E_2$是$S_1,\ S_2$的散射面（scattering plane），因穆勒矩陣定義在散射面上，所以必然有旋轉矩陣$R(\psi)$的存在，因此光子帶斯托克斯向量經過粒子散射後的結果為\parencite{ramellaRoman2005ThreeMC,bartel2000MonteCarlo}：
+如圖\ref{fig:crack}所示，$E_1$是$\vec{S}_1$存在的平面而$E_2$是$\vec{S}_1,\ \vec{S}_2$的散射面（scattering plane），因穆勒矩陣定義在散射面上，所以必然有旋轉矩陣$R(\psi)$的存在，因此光子帶斯托克斯向量經過粒子散射後的結果為\parencite{ramellaRoman2005ThreeMC,bartel2000MonteCarlo}：
 \begin{equation}
-    S_2(\theta)=F(\theta)R(\psi)S_1 \label{eq:monte_}
+    \vec{S}_2=\mathbf{F}(\theta)R(\psi)\vec{S}_1 \label{eq:monte_}
 \end{equation}
 其中，$R(\psi)$為旋轉矩陣
 \begin{equation}
@@ -115,7 +122,7 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
 換算，$0.492\,\mu\mathrm{m}$ 微球約為 $3.82\times10^{11}$ 顆/mL，$2.16\,\mu\mathrm{m}$ 微球約為 $4.51\times10^9$ 顆/mL。
 
 \subsubsection*{(二) 稀釋與配製}
-每槽總體積為 $4000\,\mu\mathrm{L}$，以微量吸管取母液並加去離子水稀釋。各目標光學厚度所需的母液體積及對應數量濃度列於表二。$\tau=1$ 時，兩種微球的數量濃度分別約為 $7.5\times10^8$ 顆/mL 與 $9.2\times10^6$ 顆/mL。母液最少取用 $3.9\,\mu\mathrm{L}$；吸管最小刻度為 $0.1\,\mu\mathrm{L}$，僅刻度造成的相對誤差約為 $3\%$，實際取液誤差可能更大。另以純水配製空白樣品。
+每槽總體積為 $4000\,\mu\mathrm{L}$，以微量吸管取母液並加去離子水稀釋。各目標光學厚度所需的母液體積及對應數量濃度列於表二。$\tau=1$ 時，兩種微球的數量濃度分別約為 $7.5\times10^8$ 顆/mL 與 $9.2\times10^6$ 顆/mL。母液最少取用 $3.9\,\mu\mathrm{L}$；吸管最小刻度為 $0.1\,\mu\mathrm{L}$，僅刻度造成的相對誤差約為 $3\%$，實際取液誤差可能更大。另以純水配製空白樣品。樣品於 $10$ 月 $15$ 日配製，$10$ 月 $24$ 日量測；量測前先大力搖晃，使沉降的微球重新分散，再靜置並輕彈槽壁去除氣泡。
 
 \begin{table}[H]
 \centering
@@ -138,35 +145,15 @@ N_0=\frac{c}{\rho\,(\pi d^3/6)}
 \subsection*{九、布魯斯特角}
 當入射光以布魯斯特角射向介質界面時，反射光為偏振方向垂直於入射面的線偏振光。
 
-\subsubsection*{(一) 布魯斯特角角度大小}
-理論指出，在布魯斯特角下，反射光與折射光互相垂直。代入斯乃爾定律，令入射角為 $\theta_1$、折射角為 $\theta_2$：
-\begin{align}
-    n_1\sin\left(\theta_1\right)&= n_2\sin\left(\theta_2\right)\\
-    &= n_2\sin\left(90^\circ-\theta_1\right)
-\end{align}
-整理上式可得\parencite[§2.7]{bohren1983Absorption}
+理論指出，在布魯斯特角下，反射光與折射光互相垂直。代入斯乃爾定律，令入射角為 $\theta_1$、折射角為 $\theta_2=90^\circ-\theta_1$，整理可得\parencite[§2.7]{bohren1983Absorption}
 \begin{equation}
     \tan\left(\theta_1\right) = \frac{n_2}{n_1} \label{eq:bulu}
 \end{equation}
-
-\subsubsection*{(二) 證明此角度下的偏振狀態}
-若入射光為線偏振光，則可分解為垂直入射面 $(s)$ 與平行入射面 $(p)$ 的兩個分量；對 $p$ 偏振分量使用菲涅耳方程\parencite[§2.7]{bohren1983Absorption}，可知其反射係數 $r_{p}$ 為
+對平行入射面 $(p)$ 的偏振分量使用菲涅耳方程，並代入上述條件，可得
 \begin{equation}
-    r_{p}=\frac{n_{2}\cos \theta _{1}-n_{1}\cos \theta _{2}}{n_{2}\cos \theta _{1}+n_{1}\cos \theta _{2}}
+    r_{p}=\frac{n_{2}\cos \theta _{1}-n_{1}\cos \theta _{2}}{n_{2}\cos \theta _{1}+n_{1}\cos \theta _{2}}=0
 \end{equation}
-代入布魯斯特角條件 $\theta_2 = 90^\circ-\theta_1$，可得
-\begin{equation}
-    r_{p} = 0
-\end{equation}
-由此可知，反射光中平行於入射面的偏振成分被完全消除。
-對 $s$ 偏振分量使用菲涅耳方程\parencite[§2.7]{bohren1983Absorption}：
-\begin{equation}
-r_{s}=\frac{n_{1}\cos \theta _{1}-n_{2}\cos \theta _{2}}{n_{1}\cos \theta _{1}+n_{2}\cos \theta _{2}} 
-\end{equation}
-\begin{equation}
-    r_s \neq 0
-\end{equation}
-因此，反射光中垂直於入射面的偏振成分不會被消除。
+由此可知，反射光中平行於入射面的偏振成分被完全消除，而垂直於入射面 $(s)$ 的偏振成分不會被消除。
 
 \subsection*{十、校準雷射槍偏振角度}
 \input{pages/method/calibration.tex}
@@ -177,3 +164,6 @@ r_{s}=\frac{n_{1}\cos \theta _{1}-n_{2}\cos \theta _{2}}{n_{1}\cos \theta _{1}+n
 
 \subsection*{十二、蒙地卡羅模擬}
 \input{pages/method/monte_carlo.tex}
+
+\subsection*{十三、生成式 AI 使用聲明}
+本研究使用生成式 AI（Claude，Anthropic）輔助撰寫程式，包括蒙地卡羅模擬程式與數據處理程式，並協助整理和潤飾；程式設定與輸出結果均由作者檢查。
