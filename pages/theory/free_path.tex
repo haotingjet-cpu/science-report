@@ -17,12 +17,12 @@
  
 \subsubsection*{(二) 自由路徑分布}
 承上，光子前進距離 \(x\) 後的存活機率滿足 \(\frac{dP(x)}{dx}=-\frac{1}{l}P(x)\)，其解為 \(P(x) = e^{-x/l}\)。因此，
-粒子剛好在 \(x\) 至 \(x+dx\) 發生第一次碰撞的機率密度函數（PDF）與累積分布函數（CDF）分別為：
+粒子剛好在 \(x\) 至 \(x+dx\) 發生第一次碰撞的機率密度函數（PDF）與累積分布函數（CDF）分別為\parencite{bartel2000MonteCarlo}：
 \begin{equation}
     f(x) = P(x)\cdot\frac{1}{l} = \frac{1}{l}e^{-x/l}\ (x\ge 0), \qquad F(s) = \int_{0}^{s} f(x)\,dx = 1-e^{-s/l} \in [0,1)
 \end{equation}
 令 \(\zeta = F(s) \in [0,1)\) 求反函數得 \(s = -l\ln(1-\zeta)\)。
-若取均勻隨機數 \(R = 1-\zeta \in (0,1]\)，即可透過逆轉換抽樣法(Inverse Transform Sampling)得出光子再溶液中的自由路徑分布：
+若取均勻隨機數 \(R = 1-\zeta \in (0,1]\)，即可透過逆轉換抽樣法(Inverse Transform Sampling)得出光子再溶液中的自由路徑分布\parencite{ramellaRoman2005ThreeMC}：
 \begin{equation}
     s = F^{-1}(R) = -l \ln(R) \label{eq:mean_free_path}
 \end{equation}

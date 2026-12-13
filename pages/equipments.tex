@@ -41,10 +41,10 @@
                         \item 紅外線通道 CH1
                     \end{itemize}}
             測量時有積分時間和測量增益，分別代表曝光時間和敏感度，
-            積分時間有 100ms ,200ms, $\dots$,600ms 六種選擇，
+            積分時間有 $100\,\mathrm{ms}$、$200\,\mathrm{ms}$、$\dots$、$600\,\mathrm{ms}$ 六種選擇，
             測量增益有 {LOW, MED, HIGH, MAX} 四種選擇，
             不同增益下 CH0, CH1 通道接收到的數據可以透過增益值 ($G$)進行換算，公式為
-            \(C_{\text{new}} = \frac{G_{\text{new}}}{G_{\text{old}}}C_{\text{new}}\)
+            \(C_{\text{new}} = \frac{G_{\text{new}}}{G_{\text{old}}}C_{\text{old}}\)
             ，其中各增益的值分別為
 
             \(G_{\mathrm{LOW}}=1,\quad
@@ -56,16 +56,17 @@ G_{\mathrm{MAX}}=9876\)
     \item 遮光管：加裝於感測器前（長 $11\,\mathrm{mm}$、開口寬 $6\,\mathrm{mm}$），水平收光半角為 $15.3^\circ$。
     \item Arduino Uno 微控制器：讀取感測器並將資料傳至電腦。
     \item 旋轉臂：以 LEGO Education MINDSTORMS EV3 零件組裝並由 EV3 馬達驅動，實測半徑 $110\,\mathrm{mm}$；感測器裝於臂端，每 $1^\circ$ 停留量測，臂角（arm angle）範圍為 $0^\circ$ 至 $140^\circ$。
-    \item EV3 馬達模組：轉動旋轉臂
-    \item 自動數據同步器：同步 ev3 轉動與紀錄數據的資訊
-    \item 暗室 : 隔絕實驗室環境光
+    \item EV3 馬達模組：轉動旋轉臂。
+    \item 自動數據同步器：受 EV3 主機觸發，在電腦上按下 Enter，於記錄的數據中標記旋轉臂換格的時刻。
+    \item 暗室：隔絕實驗室環境光。
+    \item EV3 主機：執行 EV3 程式，控制馬達使旋轉臂每 $1^\circ$ 轉動並停留，並在每次轉動時觸發自動數據同步器。
 \end{itemize}
 
 感測器前的遮光管如圖\ref{fig:tube}，以黑色泡棉圍住感光元件的左、右與下方三側，上方不遮擋；泡棉長 $11\,\mathrm{mm}$，左右兩側之間留 $6\,\mathrm{mm}$ 寬的開口。遮光管用來阻擋暗室內的雜散光，並限制感測器在水平方向只接收正前方小角度範圍內的光。光線能直接照到感光元件的最大水平偏角，由開口半寬與遮光管長度決定，稱為水平收光半角 $\alpha$：
 \[
 \alpha={\tan}^{-1}\left(\frac{3\,\mathrm{mm}}{11\,\mathrm{mm}}\right)\approx15.3^\circ.
 \]
-蒙地卡羅模擬也以此角度判斷光子是否被感測器收到（見參、(六)）。
+蒙地卡羅模擬也以此角度判斷光子是否被感測器收到（見參、十二(六)）。
 
 \begin{figure}[H]
     \centering
@@ -104,7 +105,7 @@ G_{\mathrm{MAX}}=9876\)
         \centering \includegraphics[width=2.9cm, align=c]{image/比色管.jpg}  \tabularnewline % TODO(佔位圖 12/09)：小量程吸管照片 
         \hline
 
-         \centering 名稱 &  \centering 微量儀液劑(100-1000$\mu l$) & \centering 微量儀液劑(0.5-10$\mu l$) & \tabularnewline 
+         \centering 名稱 &  \centering 微量吸管(100--1000\,$\mu\mathrm{L}$) & \centering 微量吸管(0.5--10\,$\mu\mathrm{L}$) & \tabularnewline 
         
         \hline
         \centering 圖片 & 
@@ -144,9 +145,10 @@ G_{\mathrm{MAX}}=9876\)
 
 \subsubsection*{說明}
 \begin{itemize}
-    \item 部分偏振雷射筆: 任意角度皆有偏振的雷射筆，用於提供入射光
-    \item 偏振片: 線偏振偏振片
-    \item 支撐架: 固定雷射筆使其入射角維持在布魯斯特角（Brewster's angle）
+    \item 部分偏振雷射筆：任意角度皆有偏振的雷射筆，用於提供入射光。
+    \item 偏振片：線偏振偏振片。
+    \item 水盆：盛裝靜止的水，以水面作為布魯斯特角的反射面。
+    \item 支撐架：固定雷射筆使其入射角維持在布魯斯特角（Brewster's angle）。
 \end{itemize}
 
 
