@@ -20,7 +20,8 @@
 \usepackage{graphbox}
 \usepackage{array}
 \usepackage{minted}
-\usepackage[backend=biber, style=apa]{biblatex} 
+\usepackage[backend=biber, style=apa6, eprint=false]{biblatex}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{\step[fieldsource=eid, fieldtarget=pages]}\map{\pertype{manual}\step[fieldsource=type, fieldtarget=titleaddon]}\map[overwrite]{\step[fieldsource=entrykey, match=\regexp{19083300302}, final]\step[fieldset=number, fieldvalue={1873; B. Crossland, Trans.}]}}}% APA 6：文章編號放頁碼；資料表類型放 [ ]；Mie 英譯本補譯者（apa6 的 report 不印 translator）
 \addbibresource{references.bib}
 \renewcommand{\figurename}{圖}
 \renewcommand{\tablename}{表}
