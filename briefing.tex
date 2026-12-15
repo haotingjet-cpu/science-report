@@ -1,4 +1,4 @@
-\documentclass[aspectratio=169, 12pt]{beamer}
+\documentclass[aspectratio=43, 12pt]{beamer}
 
 \usepackage{luatexja}
 \usepackage{luatexja-fontspec}
@@ -32,7 +32,9 @@
 測量粒徑為 $2.16\mu m$ 與 $0.492\mu m$ 的聚苯乙烯微球在光學厚度
 (Optical Thickness) $\tau$ 在 $0.5 \sim 8$ 之間時，
 散射角 ${30}^{\circ }$與 ${125}^{\circ }$ 的光強度比值 $ C $ ，
-並與蒙地卡羅模擬的結果作比較。結果顯示當粒徑相同時 $C$ 與 $\tau$ 呈現負相關，
+並與蒙地卡羅模擬的結果作比較。
+
+結果顯示當粒徑相同時 $C$ 與 $\tau$ 呈現負相關，
 當 $\tau$ 相同時，粒徑為 $2.16\mu m$ 的 $C$ 約為 $0.492\mu m$ 
 的 $1.6\sim 2.4$ 倍，而垂直偏振蒙地卡羅模擬亦重現 $C$ 隨 $\tau$ 下降及粒徑差異的趨勢。
 不過，所有條件的實驗 $C$ 均高於模擬約 $13\%$ 至 $43\%$，顯示兩角度光強比仍保有粒徑資訊，
@@ -48,8 +50,13 @@
 \begin{frame}{研究動機}
     目前測溶液粒子皆使用\textbf{光散射法}，然而光散射法通常只能在稀薄溶液中進行測量，
     此時光大多只被散射一次，角度分布就是\textbf{單一粒子的散射圖形}，但我們
-    想知道：從單次散射過渡到\textbf{多重散射}時，散射光的角度分布會怎麼改變？兩個角度的強度比是
-    否仍與粒徑有關？蒙地卡羅模擬能否重現實驗的結果？
+    想知道：
+    \vspace{1em}
+    \begin{enumerate}
+        \item 從單次散射過渡到\textbf{多重散射}時，散射光的角度分布會怎麼改變？
+        \item 兩個角度的強度比是否仍與粒徑有關？
+        \item 蒙地卡羅模擬能否重現實驗的結果？
+    \end{enumerate}
 \end{frame}
 
 \section{研究目的}
@@ -499,46 +506,3 @@
 \end{frame}
 
 \end{document}
-
-
-
-\section{基本排版與區塊}
-
-\begin{frame}{條列式與重點區塊}
-    Beamer 適合結構化的技術與學術報告：
-    \begin{itemize}
-        \item 第一點：原生支援系統字型，無需轉檔。
-        \item 第二點：無縫整合 \LaTeX{} 數學環境，如 $E = mc^2$。
-    \end{itemize}
-
-    \begin{block}{一般提示區塊 (Block)}
-        用於強調定理、定義或核心概念。
-    \end{block}
-
-    \begin{alertblock}{警告區塊 (Alert Block)}
-        用於提醒潛在錯誤或關鍵限制條件。
-    \end{alertblock}
-\end{frame}
-
-\section{雙欄排版與動畫}
-
-\begin{frame}{雙欄佈局與逐項顯示}
-    \begin{columns}[T]
-        \begin{column}{0.48\textwidth}
-            \textbf{左側欄位}
-            \begin{enumerate}
-                \item<1-> 第一步：建立架構（第 1 步出現）
-                \item<2-> 第二步：填入數據（第 2 步出現）
-                \item<3-> 第三步：編譯輸出（第 3 步出現）
-            \end{enumerate}
-        \end{column}
-        
-        \begin{column}{0.48\textwidth}
-            \textbf{右側欄位}
-            \only<2->{
-                當點擊到第二步時，此段文字或圖片才會顯示。
-            }
-        \end{column}
-    \end{columns}
-\end{frame}
-
