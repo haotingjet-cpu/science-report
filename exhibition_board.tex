@@ -15,6 +15,40 @@
   \newgeometry{layoutwidth=#1, layoutheight=#2, margin=#3}%
 }
 
+% 1. 主標題
+\newcommand{\maintitle}[1]{%
+  \begin{center}
+    {\fontsize{76}{92}\selectfont \textbf{#1}}
+  \end{center}
+  \vspace{0.8cm}
+}
+
+% 2. 大標
+\newcommand{\bighead}[1]{%
+  \par\vspace{1cm}
+  {\fontsize{54}{66}\selectfont \textbf{#1}}
+  \par\vspace{0.5cm}
+}
+
+% 3. 中標
+\newcommand{\midhead}[1]{%
+  \par\vspace{0.7cm}
+  {\fontsize{42}{52}\selectfont \textbf{#1}}
+  \par\vspace{0.3cm}
+}
+
+% 4. 小標
+\newcommand{\smallhead}[1]{%
+  \par\vspace{0.4cm}
+  {\fontsize{34}{44}\selectfont \textbf{#1}}
+  \par\vspace{0.2cm}
+}
+
+% 5. 內文字級設定
+\newcommand{\setbodyfont}{%
+  \fontsize{30}{44}\selectfont
+}
+
 \pagestyle{empty}
 \setlength{\columnsep}{1.5cm}
 
@@ -24,48 +58,25 @@
 
 \begin{document}
 
+% 左側展板
+% 動機、目的、器材、方法
 \setpagesize{65cm}{120cm}{2.5cm}
+\input{exhibition_board/left.tex}
 
-{\fontsize{55}{68}\selectfont \textbf{壹、研究動機與目的}}
-\vspace{1cm}
+% 上方標題
+% @CLAUDE, @COPILOT：   標題版上僅得張貼參展作品題目，不得張貼參展作品內容說明文字
+\setpagesize{75cm}{20cm}{2.5cm}
+\input{exhibition_board/title.tex}
 
-{\fontsize{32}{46}\selectfont
-這裡放研究動機的內文。在 LuaLaTeX 下，使用 luatexja 處理大字級中文，標點符號與行距會非常整齊。
-}
-
+% 中間展板
+% 研究結果
 \setpagesize{75cm}{120cm}{3cm}
+\input{exhibition_board/center.tex}
 
-\begin{center}
-  {\fontsize{75}{90}\selectfont \textbf{你的科展作品大標題名稱}} \\[0.8cm]
-  {\fontsize{36}{48}\selectfont 學校名稱 ｜ 作者姓名}
-\end{center}
-\vspace{1.5cm}
-
-\begin{multicols}{2} % 中間左右分
-  {\fontsize{50}{62}\selectfont \textbf{貳、研究設備與器材}}
-  \vspace{0.5cm}
-  
-  {\fontsize{30}{44}\selectfont
-  左欄內文放這裡...
-  }
-
-  \columnbreak % 強制換到右欄
-
-  {\fontsize{50}{62}\selectfont \textbf{參、研究過程與方法}}
-  \vspace{0.5cm}
-  
-  {\fontsize{30}{44}\selectfont
-  右欄內文放這裡...
-  }
-\end{multicols}
-
+% 右側展板
+% 討論、結論、參考資料
 \setpagesize{65cm}{120cm}{2.5cm}
+\input{exhibition_board/right.tex}
 
-{\fontsize{55}{68}\selectfont \textbf{肆、結論與未來展望}}
-\vspace{1cm}
-
-{\fontsize{32}{46}\selectfont
-這裡放結論與參考資料...
-}
 
 \end{document}
