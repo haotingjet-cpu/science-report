@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage{luatexja}
+\usepackage{luatexja-fontspec}
+\setmainjfont[AutoFakeBold=2.5]{PMingLiU}
+\setmainfont{STIXTwoText}
+
+\usepackage{geometry}
+\usepackage{multicol} 
+\usepackage{graphicx} 
+
+\newcommand{\setpagesize}[3]{%
+  \newpage
+  \pagewidth=#1
+  \pageheight=#2
+  \newgeometry{layoutwidth=#1, layoutheight=#2, margin=#3}%
+}
+
+\pagestyle{empty}
+\setlength{\columnsep}{1.5cm}
+
+% 科展規定
+% 左中右三版，高皆為120cm，寬分別是 |65cm |75cm |65cm |
+
+
+\begin{document}
+
+\setpagesize{65cm}{120cm}{2.5cm}
+
+{\fontsize{55}{68}\selectfont \textbf{壹、研究動機與目的}}
+\vspace{1cm}
+
+{\fontsize{32}{46}\selectfont
+這裡放研究動機的內文。在 LuaLaTeX 下，使用 luatexja 處理大字級中文，標點符號與行距會非常整齊。
+}
+
+\setpagesize{75cm}{120cm}{3cm}
+
+\begin{center}
+  {\fontsize{75}{90}\selectfont \textbf{你的科展作品大標題名稱}} \\[0.8cm]
+  {\fontsize{36}{48}\selectfont 學校名稱 ｜ 作者姓名}
+\end{center}
+\vspace{1.5cm}
+
+\begin{multicols}{2} % 中間左右分
+  {\fontsize{50}{62}\selectfont \textbf{貳、研究設備與器材}}
+  \vspace{0.5cm}
+  
+  {\fontsize{30}{44}\selectfont
+  左欄內文放這裡...
+  }
+
+  \columnbreak % 強制換到右欄
+
+  {\fontsize{50}{62}\selectfont \textbf{參、研究過程與方法}}
+  \vspace{0.5cm}
+  
+  {\fontsize{30}{44}\selectfont
+  右欄內文放這裡...
+  }
+\end{multicols}
+
+\setpagesize{65cm}{120cm}{2.5cm}
+
+{\fontsize{55}{68}\selectfont \textbf{肆、結論與未來展望}}
+\vspace{1cm}
+
+{\fontsize{32}{46}\selectfont
+這裡放結論與參考資料...
+}
+
+\end{document}
