@@ -20,7 +20,7 @@ async function main() {
   const pdfBytes = new Uint8Array(await pdfFile.arrayBuffer());
   const loadingTask = getDocument({
     data: new Uint8Array(pdfBytes),
-    isEvalSupported: false,
+    // isEvalSupported: false,
   });
   const pdfDocument = await loadingTask.promise;
   const pageCount = pdfDocument.numPages;
