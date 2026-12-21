@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>科展展板 PDF 顯示器</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/viewer.js"></script>
+  </head>
+  <body>
+    <main class="screen">
+      <div class="board" aria-label="科展展板四頁預覽">
+        <section class="page page-left" aria-label="第 1 頁：左側展板">
+          <canvas></canvas>
+        </section>
+        <section class="page page-title" aria-label="第 2 頁：中間上方標題">
+          <canvas></canvas>
+        </section>
+        <section class="page page-center" aria-label="第 3 頁：中間展板">
+          <canvas></canvas>
+        </section>
+        <section class="page page-right" aria-label="第 4 頁：右側展板">
+          <canvas></canvas>
+        </section>
+      </div>
+      <p class="status" role="status">正在載入展板 PDF…</p>
+    </main>
+  </body>
+</html>

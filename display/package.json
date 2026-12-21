@@ -1,0 +1,11 @@
+{
+  "name": "exhibition-board-display",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "display": "bun run ./server.ts"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  }
+}
