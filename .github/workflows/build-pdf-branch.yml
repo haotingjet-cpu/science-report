@@ -16,10 +16,10 @@ jobs:
       - name: 檢出程式碼
         uses: actions/checkout@v4
 
-      - name: 安裝 Pygments
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-pygments
+    #   - name: 安裝 Pygments
+    #     run: |
+    #       sudo apt-get update
+    #       sudo apt-get install -y python3-pygments
 
       - name: 編譯 LaTeX 文件
         uses: xu-cheng/latex-action@v3
@@ -30,7 +30,6 @@ jobs:
             exhibition_board.tex
           latexmk_use_lualatex: true
           latexmk_shell_escape: true
-          extra_system_packages: python3-pygments
 
       # 整理要發佈的檔案（只保留 build/ 裡面的三個 PDF，過濾掉 .aux/.log 等暫存檔）
       - name: 篩選編譯好的 PDF
