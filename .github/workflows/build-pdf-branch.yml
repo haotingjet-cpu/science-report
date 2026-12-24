@@ -28,7 +28,9 @@ jobs:
             briefing.tex
             report.tex
             exhibition_board.tex
-          latexmkrc: true
+          latexmk_use_lualatex: true
+          latexmk_shell_escape: true
+          extra_system_packages: python3-pygments
 
       # 整理要發佈的檔案（只保留 build/ 裡面的三個 PDF，過濾掉 .aux/.log 等暫存檔）
       - name: 篩選編譯好的 PDF
