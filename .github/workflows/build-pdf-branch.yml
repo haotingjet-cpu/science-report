@@ -16,11 +16,6 @@ jobs:
       - name: 檢出程式碼
         uses: actions/checkout@v4
 
-    #   - name: 安裝 Pygments
-    #     run: |
-    #       sudo apt-get update
-    #       sudo apt-get install -y python3-pygments
-
       - name: 編譯 LaTeX 文件
         uses: xu-cheng/latex-action@v3
         with:
@@ -31,18 +26,15 @@ jobs:
           latexmk_use_lualatex: true
           latexmk_shell_escape: true
 
-      # 整理要發佈的檔案（只保留 build/ 裡面的三個 PDF，過濾掉 .aux/.log 等暫存檔）
       - name: 篩選編譯好的 PDF
         run: |
           mkdir output_pdfs
           cp build/*.pdf output_pdfs/
 
-      # 將 output_pdfs 資料夾的內容推送到獨立的 pdf-output 分支
       - name: 推送 PDF 到 pdf-output 分支
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: pdf-output
           publish_dir: ./output_pdfs
-          # 每次用最新的 PDF 覆蓋該分支，避免二進位檔讓倉庫體積無限膨脹
           force_orphan: true
