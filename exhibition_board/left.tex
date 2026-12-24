@@ -1,69 +1,77 @@
 \setbodyfont
 
-\bighead{壹、研究動機與目的}
+\bighead{壹、研究動機}
 
-光散射量測不必為微粒加上螢光標記，使用光源與感測器即可取得樣品的光學訊號，因此具有快速、器材相對簡單的優點。多角度光散射量測不同方向的散射強度，粒子大小不同，角度分布也不同，故可望用來分析水中微粒，例如微塑膠。
+光散射（light scattering）法不需要前處理，元件也便宜，常用來分析水中微粒的大小，
+例如微塑膠（microplastics）。多角度光散射利用不同角度的散射強度辨識粒徑，但多半在
+稀薄的樣品中進行：此時光大多只被散射一次，角度分布就是單一粒子的散射圖形。樣品變濃
+後，光會在樣品中被散射多次（multiple scattering），散射方向逐漸偏離原始特性，角度分布也跟著變平。我們
+想知道：從單次散射過渡到多重散射時，散射光的角度分布會怎麼改變？兩個角度的強度比是
+否仍與粒徑有關？蒙地卡羅模擬（Monte Carlo simulation）能否重現實驗的結果？
 
-然而，許多粒徑分析建立在稀薄樣品的單次散射條件：光子與粒子作用一次後離開樣品，所測得的角度分布接近單一粒子的散射特徵。樣品濃度提高時，光子可能連續散射多次，傳播方向逐漸被打亂，原本突出的前向散射峰也會變平。此時，只看單次散射特徵能否判讀粒徑，便需要進一步檢驗。
+\bighead{貳、研究目的}
 
-本研究以兩種粒徑的聚苯乙烯（PS）微球懸浮液作為樣品，調整光學厚度 $\tau$，觀察多重散射對角度分布的影響；並以兩個臂角的淨光強比 $C$ 作為比較指標，檢視其是否仍保有粒徑資訊，最後以蒙地卡羅模擬和實驗結果互相比較。
-
-\begin{itemize}
+\begin{enumerate}
     \item 建立低成本、多角度的光散射量測系統與資料處理流程。
     \item 比較粒徑 $0.492$、$2.16\,\mu\mathrm{m}$，以及 $\tau=0.5$ 至 $8$ 時 $C$ 的變化。
     \item 檢驗垂直偏振蒙地卡羅模擬能否重現實驗趨勢，並分析兩者差異。
-\end{itemize}
+\end{enumerate}
 
-\bighead{貳、研究設備及器材}
+\bighead{參、研究設備及器材}
 
 \noindent
-\begin{minipage}[t]{0.24\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[width=0.9\linewidth]{image/暗室.jpg}\\
-    {\fontsize{20}{24}\selectfont 遮蔽環境光的暗室}
+\begin{minipage}[t]{0.44\linewidth}
+    \begin{itemize}
+        \item 暗室：降低環境光，實驗標準：光強小於 $10^{-3}\,\text{lux}$。
+        \item 氦氖雷射：光源，波長 $632.8 nm$，垂直偏振。
+        \item TSL2591：光感測器，感測範圍：$188 \,\mu \text{lux} \sim 8.8 \times 10^4 \,\text{lux}$。
+        \item 感測器旋轉臂：轉動光感測器，旋轉範圍：$0^\circ \sim 140^\circ$。
+        \item 方形比色槽：四面透光，內寬（光徑）$10\,\mathrm{mm}$、壁厚 $1.25\,\mathrm{mm}$，PMMA 折射率 $1.489$，盛裝樣品。
+    \end{itemize}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.24\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[width=0.9\linewidth]{image/雷射槍.jpg}\\
-    {\fontsize{20}{24}\selectfont 氦氖雷射}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.24\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[width=0.9\linewidth]{image/tsl2591.jpg}\\
-    {\fontsize{20}{24}\selectfont TSL2591 光感測器}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.24\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[width=0.9\linewidth]{image/Arduino.JPG}\\
-    {\fontsize{20}{24}\selectfont Arduino Uno}
+\begin{minipage}[t]{0.55\linewidth}
+    \noindent
+    \begin{minipage}[t]{0.24\linewidth}
+        \vspace{0pt}\centering
+        \includegraphics[width=0.9\linewidth]{image/暗室.jpg}\\
+        {\fontsize{20}{24}\selectfont 遮蔽環境光的暗室}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\linewidth}
+        \vspace{0pt}\centering
+        \includegraphics[width=0.9\linewidth]{image/雷射槍.jpg}\\
+        {\fontsize{20}{24}\selectfont 氦氖雷射}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\linewidth}
+        \vspace{0pt}\centering
+        \includegraphics[width=0.9\linewidth]{image/tsl2591.jpg}\\
+        {\fontsize{20}{24}\selectfont TSL2591 光感測器}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.24\linewidth}
+        \vspace{0pt}\centering
+        \includegraphics[width=0.9\linewidth]{image/Arduino.JPG}\\
+        {\fontsize{20}{24}\selectfont Arduino Uno}
+    \end{minipage}
+
+    \par\vspace{0.35cm}
+    \noindent
+    \begin{minipage}[t]{0.36\linewidth}
+        \vspace{0pt}\centering
+        \includegraphics[width=0.90\linewidth]{image/旋轉臂.jpg}\\
+        {\fontsize{20}{24}\selectfont 感測器旋轉臂}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.26\linewidth}
+        \vspace{0pt}\centering
+        \includegraphics[width=0.90\linewidth]{image/ev3.jpg}\\
+        {\fontsize{20}{24}\selectfont EV3 馬達模組}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.28\linewidth}
+        \vspace{0pt}\centering
+        \includegraphics[width=0.90\linewidth]{image/比色管.jpg}\\
+        {\fontsize{20}{24}\selectfont 方形比色槽}
+    \end{minipage}
 \end{minipage}
 
-
-\par\vspace{0.35cm}
-\noindent
-\begin{minipage}[t]{0.30\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[width=0.90\linewidth]{image/旋轉臂.jpg}\\
-    {\fontsize{20}{24}\selectfont 感測器旋轉臂}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.30\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[width=0.90\linewidth]{image/ev3.jpg}\\
-    {\fontsize{20}{24}\selectfont EV3 馬達模組}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.30\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[width=0.90\linewidth]{image/比色管.jpg}\\
-    {\fontsize{20}{24}\selectfont 方形比色槽}
-\end{minipage}\hfill
-
-\begin{itemize}
-    \item 光源與偵測：波長 $632.8\,\mathrm{nm}$ 的氦氖雷射照射樣品；TSL2591 以全光譜通道 CH0 減紅外線通道 CH1 作為可見光讀值，Arduino 將數據傳至電腦。
-    \item 角度掃描：EV3 馬達帶動半徑 $110\,\mathrm{mm}$ 的旋轉臂，使感測器每 $1^\circ$ 停留約 $2$ 秒；EV3 主機控制步進並同步標記角度，暗室隔絕環境光。
-    \item 樣品：使用粒徑 $0.492$ 與 $2.16\,\mu\mathrm{m}$ 的 PS 微球，置於光徑 $10\,\mathrm{mm}$ 的方形比色槽中；另以純水作空白並扣除背景。
-\end{itemize}
-
-\bighead{參、研究過程或方法}
+\bighead{肆、研究過程或方法}
 
 \noindent
 \begin{minipage}[t]{0.43\linewidth}
@@ -82,19 +90,25 @@
 
     {\fontsize{28}{34}\selectfont\bfseries 蒙地卡羅模擬}
 
-    以垂直偏振光子作為模擬個體，依自由路徑隨機移動；每次散射時依米氏散射特性更新光子方向與偏振狀態。光子碰到比色槽界面時，依反射、折射條件決定後續路徑；離開樣品並進入感測器收光範圍的光子則納入角度分布統計。最後以與實驗相同的臂角計算 $C$，比較模擬與量測結果。
+    模擬垂直偏振光在水中的散射情形，光子射入容器後，按照自由路徑長度分布隨機移動，
+    每個光子攜帶一斯托克斯向量 $S={\left[I, Q, U, V\right]}^T$ ，
+    散射時以溶液粒子的米氏散射各角度光強 $\frac{1}{2} ({|S_1(\theta)|}^2 + {|S_2(\theta)|}^2)$ 作為角度隨機的權重以選取新移動角度，
+    使用粒子在該角度的穆勒矩陣對光子的斯托克斯向量進行更新。移動時若發現會離開容器，
+    則使用菲涅爾(Fresnel)公式隨機決定反射或折射，若反射則按物理定律持續移動，
+    若折射離開容器則根據 Snell 定律計算其離開介質後的傳播方向，並記錄其資訊。
+
 \end{minipage}\hfill
 \begin{minipage}[t]{0.55\linewidth}
     \vspace{0pt}
     \centering
     {\fontsize{24}{30}\selectfont\bfseries 實驗流程}
 
-    \includegraphics[width=0.78\linewidth]{image/measure_flow.png}\\
+    \includegraphics[width=0.85\linewidth]{image/measure_flow.png}\\
     {\fontsize{20}{24}\selectfont 量測與資料處理}
 
     \vspace{0.35cm}
     {\fontsize{24}{30}\selectfont\bfseries 模擬流程}
 
-    \includegraphics[width=0.78\linewidth]{image/mc_flow.jpg}\\
+    \includegraphics[width=0.9\linewidth]{image/mc_flow.jpg}\\
     {\fontsize{20}{24}\selectfont 光子傳輸與散射模擬}
 \end{minipage}
