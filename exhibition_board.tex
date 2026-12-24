@@ -1,13 +1,19 @@
 \documentclass{article}
 \usepackage{luatexja}
 \usepackage{luatexja-fontspec}
+\usepackage{unicode-math}
 \setmainjfont[AutoFakeBold=2.5]{PMingLiU}
 \setmainfont{STIXTwoText}
+\setmathfont{STIXTwoMath-Regular}
 
 \usepackage{geometry}
 \usepackage{multicol} 
 \usepackage{graphicx} 
 \usepackage{caption}
+\usepackage{enumitem}
+
+\setlist[itemize]{leftmargin=*, labelsep=0.3em}
+\setlength{\parindent}{0pt} 
 
 \newcommand{\setpagesize}[3]{%
   \newpage
