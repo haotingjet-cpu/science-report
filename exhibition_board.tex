@@ -5,7 +5,8 @@
 
 \setmainjfont[
   Path = fonts/,
-  AutoFakeBold = 2.5
+  AutoFakeBold = 2.5,
+  UprightFeatures = {FakeBold = 0.6}
 ]{mingliu.ttc}
 
 \setmainfont{STIXTwoText}
@@ -33,9 +34,7 @@
 }
 
 \newcommand{\maintitle}[1]{%
-{\fontsize{76}{92}\selectfont \textbf{#1}}
-
-  \vspace{0.8cm}
+  {\centering\fontsize{84}{100}\selectfont \textbf{#1}\par}
 }
 
 \definecolor{navy}{HTML}{1E4E8C}
@@ -43,69 +42,93 @@
 \definecolor{accent}{HTML}{0284C7}     
 \definecolor{gold}{HTML}{D97706}       
 
+% 標題框的內距與框後間距
+\newlength{\headpad}
+\newlength{\headgap}
+\setlength{\headpad}{0.12cm}
+\setlength{\headgap}{0.4cm}
+
+% 標題前的留白會自動伸展，讓各節平均分布；緊接在大標後面的中標不伸展
+\newif\ifafterbig
 \newcommand{\bighead}[1]{%
-  \par\vspace{0.7cm}
+  \par\vspace{0.8cm plus 1.6fill}
   \begin{tcolorbox}[
+    before skip=0pt,
+    after skip=0pt,
     colback=navy,
     colframe=navy,
     coltext=white,
     arc=12pt,
     boxrule=0pt,
-    top=0.45cm,
-    bottom=0.45cm,
+    boxsep=0pt,
+    top=\headpad,
+    bottom=\dimexpr\headpad+0.25cm\relax,
     left=0.5cm,
     right=0.5cm,
     halign=center,
     valign=center
   ]
-    {\fontsize{54}{66}\selectfont \textbf{#1}}
+    {\fontsize{58}{64}\selectfont \textbf{#1}}
   \end{tcolorbox}
-  \par\vspace{0.5cm}
+  \par\vspace{\headgap}
+  \global\afterbigtrue
 }
 
 \newcommand{\midhead}[1]{%
-  \par\vspace{0.5cm}
+  \par\ifafterbig\else\vspace{0.6cm plus 1fill}\fi\global\afterbigfalse
   \begin{tcolorbox}[
+    before skip=0pt,
+    after skip=0pt,
     colback=skybg,
     colframe=accent,
     coltext=navy,
     arc=6pt,
     boxrule=0pt,
     leftrule=8pt,         
-    top=0.3cm,
-    bottom=0.3cm,
+    boxsep=0pt,
+    top=\headpad,
+    bottom=\dimexpr\headpad+0.2cm\relax,
     left=0.45cm,
     right=0.4cm,
     halign=left,
     valign=center
   ]
-    {\fontsize{42}{52}\selectfont \textbf{#1}}
+    {\fontsize{42}{46}\selectfont \textbf{#1}}
   \end{tcolorbox}
-  \par\vspace{0.3cm}
+  \par\vspace{\headgap}
 }
 
 \newcommand{\smallhead}[1]{%
-  \par\vspace{0.4cm}
-  {\color{navy}\fontsize{34}{44}\selectfont \textbf{#1}}
   \par\vspace{0.3cm}
+  {\color{navy}\fontsize{34}{40}\selectfont \textbf{#1}}
+  \par\vspace{0.1cm}
   {\color{gold}\hrule height 2.5pt}
-  \par\vspace{0.5cm}
+  \par\vspace{0.3cm}
 }
 
 % 5. 內文字級設定
 \newcommand{\setbodyfont}{%
-  \fontsize{28}{39}\selectfont
-}
-
-% 中間與右側展板的內文，比左側大一點
-\newcommand{\setbodyfontlarge}{%
   \fontsize{36}{54}\selectfont
 }
 
+% 左側展板內容較多，內文略小
+\newcommand{\setbodyfontleft}{%
+  \fontsize{30}{45}\selectfont
+}
+
 % 6. 圖說（單行置中）
-\newcommand{\figcap}[1]{{\fontsize{26}{34}\selectfont #1}}
+\newcommand{\figcap}[1]{{\fontsize{30}{40}\selectfont #1}}
 % 器材照片與流程圖下方的短標籤
-\newcommand{\photocap}[1]{{\fontsize{22}{28}\selectfont #1}}
+\newcommand{\photocap}[1]{{\fontsize{27}{34}\selectfont #1\par}}
+
+% 器材照片：檔名、名稱、規格
+\newcommand{\equip}[3]{%
+  \begin{minipage}[t]{0.138\linewidth}
+    \vspace{0pt}\centering
+    \includegraphics[height=5.2cm]{image/#1}\\[0.15cm]
+    \photocap{#2\ifx\relax#3\relax\else\\#3\fi}
+  \end{minipage}%
+}
 
 \pagestyle{empty}
 \setlength{\columnsep}{1.5cm}

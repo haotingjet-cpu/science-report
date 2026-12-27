@@ -1,4 +1,4 @@
-\setbodyfont
+\setbodyfontleft
 
 \bighead{摘要}
 
@@ -31,7 +31,6 @@
 
 \noindent
 \begin{minipage}[t]{0.485\linewidth}
-    \setbodyfont
     \begin{itemize}
         \item 暗室：降低環境光，實驗標準：光強小於 $10^{-3}\,\text{lux}$。
         \item 氦氖雷射：光源，波長 $632.8\,\mathrm{nm}$，垂直偏振。
@@ -41,7 +40,6 @@
     \end{itemize}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.485\linewidth}
-    \setbodyfont
     \begin{itemize}
         \item Arduino Uno：讀取感測器並將資料傳至電腦。
         \item 聚苯乙烯微球：粒徑 $0.492\,\mu\mathrm{m}$（CV $2.1\%$）與 $2.16\,\mu\mathrm{m}$（CV~$3.1\%$）。
@@ -50,115 +48,59 @@
     \end{itemize}
 \end{minipage}
 
-\vspace{0.4cm}
+\vspace{0.4cm plus 0.4fill}
 \noindent
-\begin{minipage}[t]{0.135\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[height=4.8cm]{image/暗室.jpg}\\
-    \photocap{暗室}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.15\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[height=4.8cm]{image/雷射槍.jpg}\\
-    \photocap{氦氖雷射}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.145\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[height=4.8cm]{image/tsl2591.jpg}\\
-    \photocap{TSL2591 光感測器\\（圖源：Adafruit）}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.13\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[height=4.8cm]{image/Arduino.JPG}\\
-    \photocap{Arduino Uno}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.15\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[height=4.8cm]{image/旋轉臂.jpg}\\
-    \photocap{感測器旋轉臂}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.125\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[height=4.8cm]{image/ev3.jpg}\\
-    \photocap{EV3 馬達模組}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.12\linewidth}
-    \vspace{0pt}\centering
-    \includegraphics[height=4.8cm]{image/比色管.jpg}\\
-    \photocap{方形比色槽}
-\end{minipage}
+\equip{暗室.jpg}{暗室}{}\hfill
+\equip{雷射槍.jpg}{氦氖雷射}{}\hfill
+\equip{tsl2591.jpg}{光感測器 TSL2591}{圖源：Adafruit}\hfill
+\equip{Arduino.JPG}{Arduino Uno}{}\hfill
+\equip{旋轉臂.jpg}{感測器旋轉臂}{}\hfill
+\equip{ev3.jpg}{EV3 馬達模組}{}\hfill
+\equip{比色管.jpg}{方形比色槽}{}
 
 \bighead{參、研究過程或方法}
 
-\smallhead{一、雷射偏振方向量測}
+\midhead{一、雷射偏振方向量測}
 
 \noindent
-\begin{minipage}[c]{0.53\linewidth}
-    \setbodyfont
-    散射光的角度分布與入射光的偏振方向有關，因此先以布魯斯特角（Brewster's angle）確認氦氖雷射的偏振方向。
-    \begin{enumerate}
-        \item 雷射筆以布魯斯特角（約 $53^\circ$）射向靜止水面，反射光只剩垂直於入射面的偏振。
-        \item 旋轉偏振片直到反射光無法通過，此時偏振片的偏振方向平行於入射面，完成校準。
-        \item 將校準後的偏振片放在氦氖雷射前，旋轉到雷射無法通過，雷射的偏振方向即與偏振片垂直。
-    \end{enumerate}
-    \raggedright 結果：氦氖雷射為\textbf{垂直偏振}，模擬的初始斯托克斯向量設為 $\mathbf{S}={\left[1,-1,0,0\right]}^T$。
+\begin{minipage}[c]{0.615\linewidth}
+散射光的角度分布與入射光的偏振方向有關，因此先以布魯斯特角（\mbox{Brewster's angle}）確認氦氖雷射的偏振方向。
+\begin{enumerate}
+\item 雷射筆以布魯斯特角（約 $53^\circ$）射向靜止水面，反射光只剩垂直於入射面的偏振。
+\item 旋轉偏振片直到反射光無法通過，此時偏振片的偏振方向平行於入射面，完成校準。
+\item 將校準後的偏振片放在氦氖雷射前，旋轉到雷射無法通過，雷射的偏振方向即與偏振片垂直。
+\end{enumerate}
+結果：氦氖雷射為\textbf{垂直偏振}，模擬的初始斯托克斯向量設為 $\mathbf{S}={\left[1,-1,0,0\right]}^T$。
 \end{minipage}\hfill
-\begin{minipage}[c]{0.215\linewidth}
+\begin{minipage}[c]{0.175\linewidth}
     \centering
-    \includegraphics[width=\linewidth]{image/brewster_geometry.jpg}\\
-    \photocap{布魯斯特角：圓點為垂直入射面、\\雙箭頭為入射面內的偏振}
+    \includegraphics[height=8.1cm]{image/brewster_geometry.jpg}\\
+    \photocap{圓點：垂直入射面的偏振\\雙箭頭：入射面內的偏振}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.225\linewidth}
+\begin{minipage}[c]{0.185\linewidth}
     \centering
-    \includegraphics[width=\linewidth, trim=100 0 60 75, clip]{image/角度測量 實驗照.jpg}\\
-    \photocap{以水面反射光校準偏振片}
+    \includegraphics[height=8.1cm, trim=100 0 60 75, clip]{image/角度測量 實驗照.jpg}\\
+    \photocap{以水面反射光\\校準偏振片}
 \end{minipage}
 
-\smallhead{二、樣品配製}
+\midhead{二、樣品配製}
 
 光學厚度 $\tau=NQ_{\mathrm{sca}}\pi r^2L$ 表示光穿過樣品時平均被散射的次數，$N$ 為粒子數量濃度，$Q_{\mathrm{sca}}$ 為散射效率，$r$ 為粒子半徑，$L=1\,\mathrm{cm}$ 為光徑。依目標 $\tau$ 算出母液用量，以去離子水稀釋至 $4000\,\mu\mathrm{L}$；兩種粒徑各配 $\tau=0.5$、$1$、$2$、$4$、$6$、$8$ 六管，另以純水作為空白。量測前搖晃使微球重新分散，再靜置並輕彈槽壁去除氣泡。
 
-\vspace{0.3cm}
+\midhead{三、散射角度量測與資料處理}
+
 \noindent
-\begin{minipage}[t]{0.585\linewidth}
-    \vspace{0pt}
-    \setbodyfont
-    \smallhead{三、散射角度量測與資料處理}
-
-    將樣品固定於暗室中的標記位置，校正旋轉臂零點後，由 $0^\circ$ 掃描至 $140^\circ$，每隔 $1^\circ$ 停留量測約 $2$ 秒；每管樣品連續掃描兩輪，另量測純水空白。
-
-    處理資料時，排除飽和讀值及旋轉臂移動期間的曝光，依角度標記整理各格讀值、校正增益，再扣除純水空白，得到各臂角的淨光強 $I_{\mathrm{net}}$。
-
-    以前向臂角 $30^\circ$ 與後向臂角 $125^\circ$ 的淨光強比作為指標 $C$，比較角度分布及不同粒徑、光學厚度下的變化：
-
-    \begin{equation}
-        C=\frac{I_{\mathrm{net}}(30^\circ)}{I_{\mathrm{net}}(125^\circ)}.
-    \end{equation}
-
-    \begin{center}
-        \includegraphics[width=0.42\linewidth]{image/structure.jpg}\hfill
-        \includegraphics[width=0.46\linewidth]{image/structure_image.jpg}\\
-        \photocap{量測裝置示意圖（左）與實照（右）}
-    \end{center}
-
-    \smallhead{四、蒙地卡羅模擬}
-
-    模擬垂直偏振光在水中的散射情形，光子射入容器後，按照自由路徑長度分布隨機移動，
-    每個光子攜帶一斯托克斯向量 $\mathbf{S}={\left[I, Q, U, V\right]}^T$ ，
-    散射時以溶液粒子的米氏散射各角度光強 $\frac{1}{2} ({|S_1(\theta)|}^2 + {|S_2(\theta)|}^2)$ 乘上 $\sin\theta$ 作為角度隨機的權重以選取新移動角度，
-    使用粒子在該角度的穆勒矩陣對光子的斯托克斯向量進行更新。移動時若發現會離開容器，
-    則使用菲涅耳（Fresnel）公式隨機決定反射或折射，若反射則按物理定律持續移動，
-    若折射離開容器則根據 Snell 定律計算其離開介質後的傳播方向，並記錄其資訊。
-
-    每個條件以 $6$ 組亂數種子各追蹤 $3\times10^7$ 個光子。
-\end{minipage}\hfill
-\begin{minipage}[t]{0.395\linewidth}
-    \vspace{0.6cm}
+\begin{minipage}[c]{0.485\linewidth}
     \centering
-    \includegraphics[width=\linewidth]{image/measure_flow.png}\\
-    \photocap{量測與資料處理流程}
-
-    \vspace{0.5cm}
-    \includegraphics[width=\linewidth]{image/mc_flow.jpg}\\
-    \photocap{單一光子的傳輸與散射模擬流程}
+    \includegraphics[height=14.5cm]{image/structure.jpg}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.485\linewidth}
+    \centering
+    \includegraphics[height=14.5cm]{image/structure_image.jpg}
 \end{minipage}
+
+\vspace{0.4cm plus 0.4fill}
+將樣品固定於暗室中的標記位置，校正旋轉臂零點後，由 $0^\circ$ 掃描至 $140^\circ$，每隔 $1^\circ$ 停留量測約 $2$ 秒；每管樣品連續掃描兩輪，另量測純水空白。
+處理資料時，排除飽和讀值及旋轉臂移動期間的曝光，依角度標記整理各格讀值、校正增益，再扣除純水空白，得到各臂角的淨光強 $I_{\mathrm{net}}$。
+
+以前向臂角 $30^\circ$ 與後向臂角 $125^\circ$ 的淨光強比作為指標 $C=I_{\mathrm{net}}(30^\circ)/I_{\mathrm{net}}(125^\circ)$，比較角度分布及不同粒徑、光學厚度下的變化。
