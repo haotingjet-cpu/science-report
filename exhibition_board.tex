@@ -17,6 +17,9 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{xurl}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
 
 \setlist[itemize]{leftmargin=*, labelsep=0.3em}
 \setlist{itemsep=0.1cm, parsep=0pt, topsep=0.15cm}
@@ -29,33 +32,64 @@
   \newgeometry{layoutwidth=#1, layoutheight=#2, margin=#3}%
 }
 
-% 1. 主標題
 \newcommand{\maintitle}[1]{%
-  \begin{center}
-    {\fontsize{76}{92}\selectfont \textbf{#1}}
-  \end{center}
+{\fontsize{76}{92}\selectfont \textbf{#1}}
+
   \vspace{0.8cm}
 }
 
-% 2. 大標
+\definecolor{navy}{HTML}{1E4E8C}
+\definecolor{skybg}{HTML}{F0F5FA}
+\definecolor{accent}{HTML}{0284C7}     
+\definecolor{gold}{HTML}{D97706}       
+
 \newcommand{\bighead}[1]{%
   \par\vspace{0.7cm}
-  {\fontsize{54}{66}\selectfont \textbf{#1}}
+  \begin{tcolorbox}[
+    colback=navy,
+    colframe=navy,
+    coltext=white,
+    arc=12pt,
+    boxrule=0pt,
+    top=0.45cm,
+    bottom=0.45cm,
+    left=0.5cm,
+    right=0.5cm,
+    halign=center,
+    valign=center
+  ]
+    {\fontsize{54}{66}\selectfont \textbf{#1}}
+  \end{tcolorbox}
   \par\vspace{0.5cm}
 }
 
-% 3. 中標
 \newcommand{\midhead}[1]{%
   \par\vspace{0.5cm}
-  {\fontsize{42}{52}\selectfont \textbf{#1}}
+  \begin{tcolorbox}[
+    colback=skybg,
+    colframe=accent,
+    coltext=navy,
+    arc=6pt,
+    boxrule=0pt,
+    leftrule=8pt,         
+    top=0.3cm,
+    bottom=0.3cm,
+    left=0.45cm,
+    right=0.4cm,
+    halign=left,
+    valign=center
+  ]
+    {\fontsize{42}{52}\selectfont \textbf{#1}}
+  \end{tcolorbox}
   \par\vspace{0.3cm}
 }
 
-% 4. 小標
 \newcommand{\smallhead}[1]{%
   \par\vspace{0.4cm}
-  {\fontsize{34}{44}\selectfont \textbf{#1}}
-  \par\vspace{0.2cm}
+  {\color{navy}\fontsize{34}{44}\selectfont \textbf{#1}}
+  \par\vspace{0.3cm}
+  {\color{gold}\hrule height 2.5pt}
+  \par\vspace{0.5cm}
 }
 
 % 5. 內文字級設定
