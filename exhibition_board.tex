@@ -19,7 +19,6 @@
 \usepackage{enumitem}
 \usepackage{xurl}
 \usepackage{xcolor}
-\usepackage[most]{tcolorbox}
 
 
 \setlist[itemize]{leftmargin=*, labelsep=0.3em}
@@ -38,72 +37,26 @@
 }
 
 \definecolor{navy}{HTML}{1E4E8C}
-\definecolor{skybg}{HTML}{F0F5FA}
-\definecolor{accent}{HTML}{0284C7}     
-\definecolor{gold}{HTML}{D97706}       
 
-% 標題框的內距與框後間距
-\newlength{\headpad}
+% 標題前的留白會自動伸展；緊接在大標後面的中標不伸展
+\newif\ifafterbig
 \newlength{\headgap}
-\setlength{\headpad}{0.12cm}
 \setlength{\headgap}{0.4cm}
 
-% 標題前的留白會自動伸展，讓各節平均分布；緊接在大標後面的中標不伸展
-\newif\ifafterbig
+% 大標：素色長條
 \newcommand{\bighead}[1]{%
   \par\vspace{0.8cm plus 1.6fill}
-  \begin{tcolorbox}[
-    before skip=0pt,
-    after skip=0pt,
-    colback=navy,
-    colframe=navy,
-    coltext=white,
-    arc=12pt,
-    boxrule=0pt,
-    boxsep=0pt,
-    top=\headpad,
-    bottom=\dimexpr\headpad+0.25cm\relax,
-    left=0.5cm,
-    right=0.5cm,
-    halign=center,
-    valign=center
-  ]
-    {\fontsize{58}{64}\selectfont \textbf{#1}}
-  \end{tcolorbox}
-  \par\vspace{\headgap}
+  {\setlength{\fboxsep}{0.3cm}%
+   \noindent\colorbox{navy}{\color{white}\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\fontsize{56}{62}\selectfont\textbf{#1}}}\par}
+  \vspace{\headgap}
   \global\afterbigtrue
 }
 
+% 中標：粗體字，不加框
 \newcommand{\midhead}[1]{%
   \par\ifafterbig\else\vspace{0.6cm plus 1fill}\fi\global\afterbigfalse
-  \begin{tcolorbox}[
-    before skip=0pt,
-    after skip=0pt,
-    colback=skybg,
-    colframe=accent,
-    coltext=navy,
-    arc=6pt,
-    boxrule=0pt,
-    leftrule=8pt,         
-    boxsep=0pt,
-    top=\headpad,
-    bottom=\dimexpr\headpad+0.2cm\relax,
-    left=0.45cm,
-    right=0.4cm,
-    halign=left,
-    valign=center
-  ]
-    {\fontsize{42}{46}\selectfont \textbf{#1}}
-  \end{tcolorbox}
-  \par\vspace{\headgap}
-}
-
-\newcommand{\smallhead}[1]{%
-  \par\vspace{0.3cm}
-  {\color{navy}\fontsize{34}{40}\selectfont \textbf{#1}}
-  \par\vspace{0.1cm}
-  {\color{gold}\hrule height 2.5pt}
-  \par\vspace{0.3cm}
+  {\noindent\color{navy}\fontsize{40}{48}\selectfont\textbf{#1}\par}
+  \vspace{0.25cm}
 }
 
 % 5. 內文字級設定
