@@ -14,10 +14,12 @@
 \usepackage{geometry}
 \usepackage{graphicx} 
 \usepackage{caption}
+\usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{xurl}
 
 \setlist[itemize]{leftmargin=*, labelsep=0.3em}
+\setlist{itemsep=0.1cm, parsep=0pt, topsep=0.15cm}
 \setlength{\parindent}{0pt} 
 
 \newcommand{\setpagesize}[3]{%
@@ -37,14 +39,14 @@
 
 % 2. 大標
 \newcommand{\bighead}[1]{%
-  \par\vspace{1cm}
+  \par\vspace{0.7cm}
   {\fontsize{54}{66}\selectfont \textbf{#1}}
   \par\vspace{0.5cm}
 }
 
 % 3. 中標
 \newcommand{\midhead}[1]{%
-  \par\vspace{0.7cm}
+  \par\vspace{0.5cm}
   {\fontsize{42}{52}\selectfont \textbf{#1}}
   \par\vspace{0.3cm}
 }
@@ -58,8 +60,18 @@
 
 % 5. 內文字級設定
 \newcommand{\setbodyfont}{%
-  \fontsize{30}{44}\selectfont
+  \fontsize{28}{39}\selectfont
 }
+
+% 中間與右側展板的內文，比左側大一點
+\newcommand{\setbodyfontlarge}{%
+  \fontsize{36}{54}\selectfont
+}
+
+% 6. 圖說（單行置中）
+\newcommand{\figcap}[1]{{\fontsize{26}{34}\selectfont #1}}
+% 器材照片與流程圖下方的短標籤
+\newcommand{\photocap}[1]{{\fontsize{22}{28}\selectfont #1}}
 
 \pagestyle{empty}
 \setlength{\columnsep}{1.5cm}
@@ -71,7 +83,7 @@
 \begin{document}
 
 % 左側展板
-% 動機、目的、器材、方法
+% 摘要、前言（動機、目的、文獻回顧）、器材、方法
 \setpagesize{65cm}{120cm}{2.5cm}
 \input{exhibition_board/left.tex}
 

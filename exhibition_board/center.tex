@@ -1,28 +1,63 @@
-\setbodyfont
+\setbodyfontlarge
 
-\bighead{伍、研究結果}
+\bighead{肆、研究結果}
 
-\midhead{兩角強度比隨光學厚度增加而下降}
+\midhead{由原始讀值得到角度曲線}
 
-\begin{equation}
-    C=\frac{I_{\mathrm{net}}(30^\circ)}{I_{\mathrm{net}}(125^\circ)}
-\end{equation}
-兩種粒徑的 $C$ 都隨 $\tau$ 增加而降低。從 $\tau=0.5$ 到 $8$，$0.492\,\mu\mathrm{m}$ 微球的 $C$ 由 $12.06$ 降至 $1.92$；$2.16\,\mu\mathrm{m}$ 微球則由 $21.71$ 降至 $3.81$。相同 $\tau$ 下，較大微球的 $C$ 約為較小微球的 $1.6$ 至 $2.4$ 倍。
+\begin{minipage}[c]{0.46\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{image/data_processing.jpg}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\linewidth}
+    \setbodyfontlarge
+    左圖為 $2.16\,\mu\mathrm{m}$、$\tau=4$ 第 1 輪的讀值。
+    \begin{itemize}
+        \item (a) 整輪掃描：橘點為 HIGH 增益，藍點為 MAX 增益，灰色叉號為剔除的讀值。
+        \item (b) 放大 $28^\circ$ 至 $32^\circ$：每格只取旋轉臂靜止時的讀值，黑色橫線為中位數。
+    \end{itemize}
+    HIGH 讀值乘以實測倍率 $7.48$ 換算為 MAX 等效讀值，再扣除純水空白，得到淨強度。$30^\circ$ 與 $125^\circ$ 都以 MAX 量得，因此 $C$ 不受增益換算影響。
+\end{minipage}
 
-\begin{center}
-    \includegraphics[width=0.88\linewidth]{image/result_C_tau.jpg}\\
-    {\small 實驗與蒙地卡羅模擬的 $C$ 隨 $\tau$ 變化；實心點為實驗，空心點為模擬。}
-\end{center}
+\vspace{0.8cm}
+\begin{minipage}[t]{0.485\linewidth}
+    \setbodyfontlarge
+    \midhead{兩角強度比隨光學厚度增加而下降}
 
-\midhead{多重散射使角度分布趨於平坦}
+    兩種粒徑的 $C$ 都隨 $\tau$ 增加而降低。從 $\tau=0.5$ 到 $8$，$0.492\,\mu\mathrm{m}$ 微球的 $C$ 由 $12.06$ 降至 $1.92$；$2.16\,\mu\mathrm{m}$ 微球則由 $21.71$ 降至 $3.81$。相同 $\tau$ 下，較大微球的 $C$ 約為較小微球的 $1.6$ 至 $2.4$ 倍。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+    \setbodyfontlarge
+    \midhead{多重散射使角度分布趨於平坦}
 
-隨 $\tau$ 增加，前向散射峰降低，約 $90^\circ$ 的低谷逐漸填平。$\tau=8$ 時，小微球的角度分布已接近平坦；大微球仍保有部分前向峰，與其較高的 $C$ 一致。
+    隨 $\tau$ 增加，前向散射峰降低，約 $90^\circ$ 的低谷逐漸填平。$\tau=8$ 時，小微球的角度分布已接近平坦；大微球仍保有部分前向峰，與其較高的 $C$ 一致。
+\end{minipage}
 
-\begin{center}
-    \includegraphics[width=0.88\linewidth]{image/result_Itheta.jpg}\\
-    {\small 兩種粒徑在不同 $\tau$ 下的實驗角度分布 $I(\theta)/I(125^\circ)$。}
-\end{center}
+\vspace{0.8cm}
+\begin{minipage}[t]{0.485\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{image/result_C_tau.jpg}\\
+    \figcap{$C$ 隨 $\tau$ 的變化；實心點為實驗，空心點為模擬。}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{image/result_Itheta.jpg}\\
+    \figcap{不同 $\tau$ 下的實驗角度分布 $I(\theta)/I(125^\circ)$。}
+\end{minipage}
 
+\vspace{0.6cm}
 \midhead{模擬重現趨勢，但數值仍有差距}
 
-垂直偏振蒙地卡羅模擬同樣呈現 $C$ 隨 $\tau$ 下降、較大粒徑 $C$ 較高的趨勢。12 組條件中，實驗 $C$ 均高於模擬約 $13\%$ 至 $43\%$。
+垂直偏振蒙地卡羅模擬同樣呈現 $C$ 隨 $\tau$ 下降、較大粒徑 $C$ 較高的趨勢。12 組條件中，實驗 $C$ 均高於模擬約 $13\%$ 至 $43\%$：$\tau\leq1$ 時高約 $13\%$ 至 $24\%$，$\tau\geq2$ 時高約 $18\%$ 至 $43\%$。
+
+將模擬強度乘上同一個儀器倍率後與實驗淨強度比較，$\tau\geq2$ 時，$125^\circ$ 的實驗／模擬比為 $0.86$ 至 $1.02$，接近 $1$；$30^\circ$ 則為 $1.16$ 至 $1.31$。因此 $C$ 偏高主要來自前向的 $30^\circ$。
+
+\begin{minipage}[t]{0.485\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{image/result_abs.jpg}\\
+    \figcap{散射光淨強度 $I(\theta)$；實線為實驗，虛線為模擬乘上同一個儀器倍率。}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{image/result_shape.jpg}\\
+    \figcap{實驗與模擬的形狀比 $R(\theta)$，以 $125^\circ$ 為基準；$R=1$ 表示形狀一致。灰帶為 $1\pm0.1$，綠色區域為自該臂角起都落在灰帶內的範圍。}
+\end{minipage}
