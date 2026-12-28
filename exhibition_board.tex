@@ -19,6 +19,8 @@
 \usepackage{enumitem}
 \usepackage{xurl}
 \usepackage{xcolor}
+\usepackage{afterpage}
+\usepackage{tikz}
 \usepackage[most]{tcolorbox}
 
 \setlist[itemize]{leftmargin=*, labelsep=0.3em}
@@ -33,7 +35,9 @@
 }
 
 \newcommand{\maintitle}[1]{%
-  {\centering\fontsize{84}{100}\selectfont \textbf{#1}\par}
+  {\centering\color{white}\fontsize{100}{135}\selectfont
+   \ltjsetparameter{kanjiskip=0.12em plus 0.05em minus 0.05em}%
+   \textbf{#1}\par}%
 }
 
 \definecolor{navy}{HTML}{1E4E8C}
