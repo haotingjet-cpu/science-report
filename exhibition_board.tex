@@ -54,8 +54,8 @@
     boxsep=0pt,
     left=0.3cm,
     right=0.3cm,
-    top=0.3cm,
-    bottom=0.3cm,
+    top=0.25cm,
+    bottom=0.5cm,
     width=\linewidth,
     halign=center,
     before skip=0pt,
@@ -70,9 +70,9 @@
 
 % 中標：粗體字，不加框
 \newcommand{\midhead}[1]{%
-  \par\ifafterbig\else\vspace{0.6cm plus 1fill}\fi\global\afterbigfalse
+  \par\ifafterbig\vspace{0.2cm}\else\vspace{0.3cm plus 1fill}\fi\global\afterbigfalse
   {\noindent\color{navy}\fontsize{40}{48}\selectfont\textbf{#1}\par}
-  \vspace{0.25cm}
+  \vspace{0.3cm}
 }
 
 % 5. 內文字級設定
