@@ -13,17 +13,17 @@
 \setmathfont{STIXTwoMath-Regular}
 
 \usepackage{geometry}
-\usepackage{graphicx} 
+\usepackage{graphicx}
 \usepackage{caption}
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{xurl}
 \usepackage{xcolor}
-
+\usepackage[most]{tcolorbox}
 
 \setlist[itemize]{leftmargin=*, labelsep=0.3em}
 \setlist{itemsep=0.1cm, parsep=0pt, topsep=0.15cm}
-\setlength{\parindent}{0pt} 
+\setlength{\parindent}{0pt}
 
 \newcommand{\setpagesize}[3]{%
   \newpage
@@ -46,11 +46,27 @@
 % 大標：素色長條
 \newcommand{\bighead}[1]{%
   \par\vspace{0.8cm plus 1.6fill}
-  {\setlength{\fboxsep}{0.3cm}%
-   \noindent\colorbox{navy}{\color{white}\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\fontsize{56}{62}\selectfont\textbf{#1}}}\par}
+  \begin{tcolorbox}[
+    colback=navy,
+    colframe=navy,
+    coltext=white,
+    arc=8pt,
+    boxsep=0pt,
+    left=0.3cm,
+    right=0.3cm,
+    top=0.3cm,
+    bottom=0.3cm,
+    width=\linewidth,
+    halign=center,
+    before skip=0pt,
+    after skip=0pt
+  ]
+    \fontsize{56}{62}\selectfont\textbf{#1}
+  \end{tcolorbox}
   \vspace{\headgap}
   \global\afterbigtrue
 }
+
 
 % 中標：粗體字，不加框
 \newcommand{\midhead}[1]{%
